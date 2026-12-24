@@ -190,3 +190,45 @@ test("the card lines are in the language of the reply, and nothing empty is poin
   assert.match(suggestions[0].note, /[\u0600-\u06FF]/);
   assert.equal(reply, "أكيد.");
 });
+
+// Kept last: the failures set the models aside
+test("when no model answers, the listings asked for are still shown", async () => {
+  await call("DELETE", "/chat/history", acc.b);
+  answer = () => new Response("down", { status: 500 });
+  const res = await say(acc.b, "بدي قاعة بالمفرق");
+  assert.equal(res.json.data.mode, "unavailable");
+  assert.deepEqual(res.json.data.suggestions.map((g) => g.category), ["venues"]);
+  assert.equal(res.json.data.suggestions[0].listings[0].id, hallId);
+  // Nothing is saved, so the message can be sent again
+  assert.deepEqual((await call("GET", "/chat/history", acc.b)).json.data.messages, []);
+});
+
+test("two requests for the same day keep two lines", async () => {
+  await call("DELETE", "/chat/history", acc.a);
+  const ids = [];
+  for (let i = 0; i < 2; i++) {
+    const res = await call("POST", "/bookings", i ? acc.b : acc.a, { listingId: hallId, eventDate: day(95), guestCount: 50, message: "Ours." });
+    ids.push(res.json.data.booking.id);
+  }
+  const second = await call("POST", "/bookings", acc.a, { listingId: hallId, eventDate: day(96), guestCount: 50, message: "Ours too." });
+  await prisma.bookingRequest.update({ where: { id: second.json.data.booking.id }, data: { eventDate: new Date(day(95)), listingId: null } });
+  for (const bookingId of [ids[0], second.json.data.booking.id, ids[0]]) await call("POST", "/chat/booked", acc.a, { bookingId, language: "ar" });
+  const { messages } = (await call("GET", "/chat/history", acc.a)).json.data;
+  assert.equal(messages.length, 2);
+});
+
+test("the total does not borrow a hall that is too small", async () => {
+  await call("DELETE", "/chat/history", acc.b);
+  answer = model("تمام.", { city: "المفرق", guests: 1000, budget: 2000, addServices: ["venues", "videography"] });
+  const res = await call("POST", "/chat", acc.b, { message: "بدي قاعة وفيديو", language: "ar" });
+  assert.doesNotMatch(res.json.data.suggestions.map((g) => g.note).join(" "), /340/);
+});
+
+test("services in the wrong shape do not break the answer, and a garbled one asks to try again", async () => {
+  const fresh = await register("shapes"); // the others are near their per-minute limit
+  answer = model("تمام.", { addServices: "venues" });
+  assert.equal((await say(fresh, "مرحبا")).json.data.reply, "تمام.");
+  answer = () => new Response(JSON.stringify({ choices: [{ message: { content: "{ broken" } }] }), { status: 200 });
+  const res = await say(fresh, "مرحبا");
+  assert.match(res.json.data.reply, /جرّب/);
+});
