@@ -8,7 +8,7 @@ const { claimsBooking } = require("./ai/bookingGuard");
 const { applyUpdates, parseModelOutput, cityKey } = require("./ai/details");
 const { rank, wantedServices, noteFor, costOf, totalNote } = require("./ai/recommend");
 const { readRequest } = require("./ai/intent");
-const { tidyReply } = require("./ai/tidy");
+const { tidyReply, dropPointer } = require("./ai/tidy");
 const { searchPublicListings, listActiveCategories, PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -16,8 +16,8 @@ const HISTORY_LIMIT = 50;
 
 // Used when a model's reply had to be rejected
 const NO_PRICES = {
-  ar: "الأسعار الحقيقية بتلاقيها على البطاقات تحت لما تحكيلي شو الخدمة، وعلى صفحة «استكشف».",
-  en: "The real prices are on the cards below once you name a service, and on the Explore page.",
+  ar: "الأسعار الحقيقية كلها على صفحة «استكشف». ولما تحكيلي شو الخدمة بتطلعلك البطاقات تحت.",
+  en: "All real prices are on the Explore page. Name a service and its cards show below.",
 };
 const NO_BOOKING = {
   ar: "ما بحجز لحالي. اكبس «احجز» على البطاقة وأكد الطلب بنفسك، وبتتابعه من «حجوزاتي».",
@@ -161,7 +161,10 @@ async function answer(messages, language, known, bookings) {
         const output = parseModelOutput(text);
         if (!output) return false;
         // A service named in the message is recorded even when the model missed it
-        const named = [...new Set([...(output.updates.addServices || []), ...request.services])];
+        // A model list that shares nothing with the words ("بيزين" read as catering) is dropped
+        const theirServices = output.updates.addServices || [];
+        const misread = request.services.length && !theirServices.some((slug) => request.services.includes(slug));
+        const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
         const updates = named.length ? { ...output.updates, addServices: named } : output.updates;
         const details = applyUpdates(known, updates, now, messages.at(-1).content);
         rejected = { details, updates };
@@ -195,16 +198,18 @@ async function reply(userId, { message, language }) {
   if (!result) return { reply: null, mode: "unavailable", details: known, suggestions: [] };
   const { reply: text, details, updates } = result;
   // The answer still goes out if the listings cannot be read
-  const suggestions = await suggestionsFor(updates || {}, readRequest(message), details, /[\u0600-\u06FF]/.test(message) ? "ar" : language).catch((error) => {
+  const suggestions = await suggestionsFor(updates || {}, readRequest(message), details, /[\u0600-\u06FF]/.test(text) ? "ar" : "en").catch((error) => {
     console.error("[ai] listings lookup failed:", error.message);
     return [];
   });
+  const empty = suggestions.length && suggestions.every((group) => !group.listings.length);
+  const said = empty ? dropPointer(text) : text;
   const now = Date.now();
   await prisma.$transaction([
     prisma.chatMessage.createMany({
       data: [
         { userId, role: "USER", content: message, createdAt: new Date(now) },
-        { userId, role: "ASSISTANT", content: text, updates, suggestions, createdAt: new Date(now + 1) },
+        { userId, role: "ASSISTANT", content: said, updates, suggestions, createdAt: new Date(now + 1) },
       ],
     }),
     prisma.chatEventMemory.upsert({
@@ -213,7 +218,7 @@ async function reply(userId, { message, language }) {
       update: { details },
     }),
   ]);
-  return { reply: text, mode: "live", details, suggestions };
+  return { reply: said, mode: "live", details, suggestions };
 }
 
-module.exports = { history, clear, reply, noteBooking };
+module.exports = { history, clear, reply, noteBooking, NO_PRICES };
