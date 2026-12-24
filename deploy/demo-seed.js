@@ -1,4 +1,4 @@
-// Adds clearly marked test listings once. Never runs without DEMO_PASSWORD.
+// Adds one test admin, one test customer and clearly marked test listings, once. Never runs without DEMO_PASSWORD.
 const bcrypt = require("bcryptjs");
 const { PrismaClient } = require("@prisma/client");
 
@@ -11,13 +11,22 @@ const LISTINGS = [
   ["djs-music", "دي جي نغم (تجريبي)", "DJ Nagham (test)", "Irbid", 150, null],
 ];
 
+const ACCOUNTS = [
+  ["admin@demo.test", "أدمن تجريبي", "ADMIN"],
+  ["customer@demo.test", "زبون تجريبي", "CUSTOMER"],
+];
+
 async function main() {
   const password = process.env.DEMO_PASSWORD;
   if (!password) return;
   const prisma = new PrismaClient();
   try {
-    if (await prisma.user.findUnique({ where: { email: "provider1@demo.test" } })) return;
     const passwordHash = await bcrypt.hash(password, 10);
+    for (const [email, name, role] of ACCOUNTS) {
+      // Existing accounts are left as they are
+      await prisma.user.upsert({ where: { email }, update: {}, create: { email, name, role, passwordHash } });
+    }
+    if (await prisma.user.findUnique({ where: { email: "provider1@demo.test" } })) return;
     const categories = Object.fromEntries((await prisma.category.findMany()).map((c) => [c.slug, c.id]));
     for (const [index, [slug, titleAr, titleEn, city, price, capacity]] of LISTINGS.entries()) {
       const user = await prisma.user.create({
