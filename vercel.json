@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix backend && npm ci --prefix plannit",
+  "buildCommand": "sh deploy/build.sh",
+  "outputDirectory": "plannit/dist",
+  "functions": { "api/index.js": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
