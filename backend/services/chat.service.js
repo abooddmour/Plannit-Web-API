@@ -5,10 +5,10 @@ const { createRouter } = require("./ai/router");
 const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
 const { claimsBooking } = require("./ai/bookingGuard");
-const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf } = require("./ai/details");
+const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor } = require("./ai/named");
-const { readRequest } = require("./ai/intent");
+const { readRequest, readEvent } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -57,6 +57,10 @@ async function recentMessages(userId, limit) {
 async function savedDetails(userId) {
   const row = await prisma.chatEventMemory.findUnique({ where: { userId } });
   return row?.details || {};
+}
+
+function saveDetails(userId, details) {
+  return prisma.chatEventMemory.upsert({ where: { userId }, create: { userId, details }, update: { details } });
 }
 
 async function history(userId) {
@@ -114,8 +118,21 @@ async function bookingsOf(userId) {
   return rows.map((row) => ({ status: row.status, date: row.eventDate.toISOString().slice(0, 10) }));
 }
 
+// The tapped choices as changes to the event: a tapped service list replaces the saved one
+function fromPicks({ services, ...fields } = {}) {
+  if (!services) return fields;
+  return { ...fields, addServices: services, removeServices: SERVICES.filter((s) => !services.includes(s)) };
+}
+
+// An event with a budget (or tapped choices) but no service yet gets a starting set at once,
+// instead of one more question before anything is shown
+function starterFor(updates, details, tapped) {
+  if (details.services?.length || updates.removeServices || (!tapped && updates.budget == null)) return null;
+  return STARTER_SERVICES[details.eventType] || null;
+}
+
 // -> { reply, details } or null when no model could answer
-async function answer(messages, language, known, bookings) {
+async function answer(messages, language, known, bookings, picked = {}) {
   const now = new Date();
   let accepted;
   let claimed = false;
@@ -140,6 +157,9 @@ async function answer(messages, language, known, bookings) {
         const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
+        Object.assign(updates, picked); // what was tapped wins over what the model read
+        const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
+        if (occasion) updates.eventType = occasion;
         const details = applyUpdates(known, updates, now, messages.at(-1).content);
         rejected = { details, updates };
         const reply = tidyReply(output.reply, updates.addServices);
@@ -166,24 +186,35 @@ async function answer(messages, language, known, bookings) {
   return { details: known, ...rejected, reply: fallback[replyIn] };
 }
 
-async function reply(userId, { message, language }) {
-  const [earlier, known, bookings] = await Promise.all([
+async function reply(userId, { message, language, picks }) {
+  const picked = fromPicks(picks);
+  const [earlier, saved, bookings] = await Promise.all([
     recentMessages(userId, MAX_MESSAGES - 1),
     savedDetails(userId),
     bookingsOf(userId),
   ]);
-  const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings);
+  // Recorded before the model is asked, so its memory line already has them
+  const known = picks ? applyUpdates(saved, picked) : saved;
+  const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings, picked);
   // Saved only with its answer: a failed message can be sent again without repeating it
   if (!result) {
     // The listings asked for do not depend on a model
     const request = readRequest(message);
-    const wanted = request.services.length ? { addServices: request.services } : {};
-    const { groups: suggestions } = await listingsFor(wanted, request, applyUpdates(known, wanted, new Date(), message), message, languageOf(message, language));
-    return { reply: null, mode: "unavailable", details: known, suggestions };
+    const wanted = picks ? picked : request.services.length ? { addServices: request.services } : {};
+    const details = applyUpdates(known, wanted, new Date(), message);
+    const starter = starterFor(wanted, details, Boolean(picks));
+    if (starter) details.services = starter;
+    const { groups: suggestions } = await listingsFor(wanted, { ...request, all: Boolean(picks || starter) }, details, message, languageOf(message, language));
+    // Tapped choices are facts, not guesses: keep them for the next message
+    if (picks) await saveDetails(userId, details);
+    return { reply: null, mode: "unavailable", details: picks ? details : known, suggestions };
   }
   const { reply: text, details, updates } = result;
   const replyIn = languageOf(message, language);
-  const { named, groups: suggestions } = await listingsFor(updates || {}, readRequest(message), details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
+  const starter = starterFor(updates || {}, details, Boolean(picks));
+  if (starter) details.services = starter;
+  const request = { ...readRequest(message), all: Boolean(picks || starter) };
+  const { named, groups: suggestions } = await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
   const empty = suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
   const said = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
@@ -195,11 +226,7 @@ async function reply(userId, { message, language }) {
         { userId, role: "ASSISTANT", content: said, updates, suggestions, createdAt: new Date(now + 1) },
       ],
     }),
-    prisma.chatEventMemory.upsert({
-      where: { userId },
-      create: { userId, details },
-      update: { details },
-    }),
+    saveDetails(userId, details),
   ]);
   return { reply: said, mode: "live", details, suggestions };
 }

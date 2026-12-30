@@ -32,6 +32,13 @@ const SERVICES = [
   "venues", "photography", "videography", "dresses", "menswear", "beauty-makeup", "decor", "catering",
   "cakes-sweets", "flowers", "djs-music", "studios", "planners", "invitations", "transportation",
 ];
+// What an event usually needs first, shown when the customer has not named a service yet
+const STARTER_SERVICES = {
+  wedding: ["venues", "photography", "decor"],
+  engagement: ["venues", "photography", "decor"],
+  birthday: ["venues", "cakes-sweets", "decor"],
+  graduation: ["venues", "photography", "cakes-sweets"],
+};
 const CITY_AR = {
   amman: "عمّان", irbid: "إربد", zarqa: "الزرقاء", balqa: "البلقاء", madaba: "مادبا", karak: "الكرك",
   tafilah: "الطفيلة", maan: "معان", aqaba: "العقبة", jerash: "جرش", ajloun: "عجلون", mafraq: "المفرق",
@@ -212,4 +219,4 @@ const languageOf = (message, fallback = "ar") => (isArabic(message) ? "ar" : /[a
 // An Arabic text may carry a few English words and the other way round
 const mostlyArabic = (text) => (text.match(/[\u0600-\u06FF]/g) || []).length > (text.match(/[a-z]/gi) || []).length;
 
-module.exports = { mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES };
+module.exports = { mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES, STARTER_SERVICES };

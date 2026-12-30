@@ -18,6 +18,9 @@ export default function ChatSuggestions({ groups, details, onBooked }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [booking, setBooking] = useState(null);
+  const [expanded, setExpanded] = useState({});
+  // Many services at once would bury the chat: one card each, the rest a tap away
+  const short = groups.length > 2;
 
   return (
     <div className="mt-2 ms-10 w-[calc(100%-2.5rem)] max-w-md space-y-3">
@@ -28,7 +31,7 @@ export default function ChatSuggestions({ groups, details, onBooked }) {
         return (
         <section key={group.category} dir={ar ? "rtl" : "ltr"} className="space-y-2">
           <p dir="auto" className="whitespace-pre-line text-xs font-bold text-gray-600 dark:text-purple-200">{group.note}</p>
-          {group.listings.map((listing) => {
+          {(short && !expanded[group.category] ? group.listings.slice(0, 1) : group.listings).map((listing) => {
             const title = listingTitle(listing, language);
             return (
               <article
@@ -60,6 +63,15 @@ export default function ChatSuggestions({ groups, details, onBooked }) {
               </article>
             );
           })}
+          {short && !expanded[group.category] && group.listings.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setExpanded((open) => ({ ...open, [group.category]: true }))}
+              className="text-xs font-bold text-[#8c3ddd] dark:text-fuchsia-300"
+            >
+              {ar ? `خيارات كمان (${group.listings.length - 1})` : `More options (${group.listings.length - 1})`}
+            </button>
+          )}
         </section>
         );
       })}

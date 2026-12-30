@@ -39,6 +39,22 @@ const wanted = (text, pattern) =>
   );
 const SHOW = new RegExp(`${ar("فرجيني|فرجينا|ورجيني|اعرض|اعرضلي|احجز|احجزلي|احجزلنا|ازرار|زر|ارخص|غيرها|غيرهم|خيارات|المجموع|بيطلع كله")}|${en("show|book|cheaper|cheapest|options|total")}`);
 
+// The customer's own occasion, said with "my" or "our" ("خطوبتي قربت"). Used only when no
+// occasion is known yet and the model recorded none, so a question about halls stays a question.
+const EVENT_WORDS = [
+  ["engagement", new RegExp(`${ar("خطوبت(?:ي|نا)")}|${en("(?:my|our) engagement")}`)],
+  ["wedding", new RegExp(`${ar("عرس(?:ي|نا)|زفاف(?:ي|نا)")}|${en("(?:my|our) wedding")}`)],
+  ["graduation", new RegExp(`${ar("تخرج(?:ي|نا)")}|${en("(?:my|our) graduation")}`)],
+  ["birthday", new RegExp(`${ar("عيد ميلادي|عيد ميلادنا")}|${en("(?:my|our) birthday")}`)],
+];
+
+/** The one occasion the message names, or null when there is none or more than one. */
+function readEvent(message) {
+  const text = fold(message);
+  const found = EVENT_WORDS.filter(([, pattern]) => pattern.test(text));
+  return found.length === 1 ? found[0][0] : null;
+}
+
 /** @returns {{services: string[], show: boolean}} */
 function readRequest(message) {
   const text = fold(message);
@@ -48,4 +64,4 @@ function readRequest(message) {
   };
 }
 
-module.exports = { readRequest };
+module.exports = { readRequest, readEvent };

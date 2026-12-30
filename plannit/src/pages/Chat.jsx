@@ -8,6 +8,8 @@ import { useLanguage } from "../context/LanguageContext";
 import { CosmicStarfield } from "../components/CosmicBackdrop";
 import AiNotice, { useAiConsent } from "../components/chat/AiNotice";
 import ChatSuggestions from "../components/chat/ChatSuggestions";
+import ChoicePanel from "../components/chat/ChoicePanel";
+import NextSteps from "../components/chat/NextSteps";
 import EventSummary from "../components/EventSummary";
 import LanguageButton from "../components/LanguageButton";
 import ThemeButton from "../components/ThemeButton";
@@ -59,6 +61,8 @@ export default function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [historyReady, setHistoryReady] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  // The tap panel: null = closed by default (it shows by itself on a new chat), false = dismissed
+  const [panel, setPanel] = useState(null);
   const [servicesDrawerOpen, setServicesDrawerOpen] = useState(false);
   const [listings, setListings] = useState(null); // null = loading
 
@@ -77,8 +81,14 @@ export default function Chat() {
   };
 
   useEffect(() => {
+    // A long answer is read from its first line, not from under the last card
+    const latest = messages[messages.length - 1];
+    if (!panel && !isLoading && latest.sender === "ai" && latest.suggestions?.length > 1) {
+      document.getElementById(`chat-${latest.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, panel]);
 
   // The saved conversation is shown under the greeting
   useEffect(() => {
@@ -131,7 +141,7 @@ export default function Chat() {
     };
   }, [servicesDrawerOpen]);
 
-  const handleSend = async (preset) => {
+  const handleSend = async (preset, picks) => {
     const raw = typeof preset === "string" ? preset : inputValue;
     const text = raw.trim();
     if (!text || sendingRef.current || !historyReady || !consented) return;
@@ -143,6 +153,7 @@ export default function Chat() {
     setMessages((prev) => [...prev, userMsg]);
     setInputValue("");
     setTemplatesOpen(false);
+    setPanel(false);
     setIsLoading(true);
 
     const addAnswer = (fields) => {
@@ -151,16 +162,16 @@ export default function Chat() {
     };
 
     try {
-      const result = await sendChat(text, language);
+      const result = await sendChat(text, language, picks);
       if (chat === chatRef.current && result.details) setDetails(result.details);
       addAnswer(
         result.mode === "live"
           ? { text: result.reply, suggestions: result.suggestions }
-          : { kind: "unavailable", retryPrompt: text, suggestions: result.suggestions }
+          : { kind: "unavailable", retryPrompt: text, retryPicks: picks, suggestions: result.suggestions }
       );
     } catch (err) {
       console.error(err);
-      addAnswer({ kind: err?.status === 429 ? "busy" : "error", retryPrompt: text });
+      addAnswer({ kind: err?.status === 429 ? "busy" : "error", retryPrompt: text, retryPicks: picks });
     } finally {
       if (chat === chatRef.current) {
         sendingRef.current = false;
@@ -195,7 +206,13 @@ export default function Chat() {
     setIsLoading(false);
     setMessages([{ id: nextId.current++, sender: "ai", kind: "greeting", time: nowTime() }]);
     setDetails({});
+    setPanel(null);
   };
+
+  const ready = historyReady && consented && !isLoading;
+  const fresh = messages.length === 1;
+  const panelOpen = ready && (panel ? true : panel === null && fresh);
+  const last = messages[messages.length - 1];
 
   const backTarget = user?.role === "provider" ? "/provider" : "/home";
 
@@ -254,6 +271,7 @@ export default function Chat() {
           {messages.map((msg) => (
             <div
               key={msg.id}
+              id={`chat-${msg.id}`}
               className={`flex flex-col ${msg.sender === "ai" ? "items-start" : "items-end"}`}
             >
               <div
@@ -288,7 +306,7 @@ export default function Chat() {
                   {msg.retryPrompt && (
                     <button
                       type="button"
-                      onClick={() => handleSend(msg.retryPrompt)}
+                      onClick={() => handleSend(msg.retryPrompt, msg.retryPicks)}
                       className="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold"
                     >
                       <RefreshIcon className="w-3.5 h-3.5" />
@@ -324,15 +342,38 @@ export default function Chat() {
               </div>
             </div>
           )}
+          {ready && !panelOpen && !fresh && last.sender === "ai" && !last.retryPrompt && (
+            <NextSteps language={language} details={details} onSend={handleSend} onOpen={(step) => setPanel(step)} />
+          )}
+          {panelOpen && (
+            <ChoicePanel
+              key={panel || "new"}
+              language={language}
+              details={details}
+              start={panel || "eventType"}
+              disabled={isLoading}
+              onSubmit={handleSend}
+              onClose={() => setPanel(false)}
+            />
+          )}
           <div ref={endRef} />
         </main>
 
         {/* Functional Quick Action Bar (Latest Services + Saved) */}
-        <div className="px-4 pb-2 pt-1 flex gap-3 shrink-0">
+        <div className="px-4 pb-2 pt-1 flex gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setPanel(panelOpen ? false : "eventType")}
+            disabled={!ready}
+            aria-expanded={panelOpen}
+            className="whitespace-nowrap px-3 bg-gradient-to-r from-[#6036de] to-[#c026d3] py-2.5 rounded-xl text-xs font-extrabold text-white shadow-sm transition active:scale-95 disabled:opacity-50"
+          >
+            {language === "ar" ? "✨ اختار بالكبس" : "✨ Choose"}
+          </button>
           <button
             type="button"
             onClick={() => setServicesDrawerOpen(true)}
-            className="flex-1 bg-white dark:bg-[#190f36] py-2.5 rounded-xl text-xs font-bold text-gray-700 dark:text-purple-100 shadow-sm border border-gray-200/80 dark:border-purple-500/25 flex justify-between px-4 items-center hover:border-[#8c3ddd] transition"
+            className="flex-1 bg-white dark:bg-[#190f36] py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-gray-700 dark:text-purple-100 shadow-sm border border-gray-200/80 dark:border-purple-500/25 flex justify-between px-2.5 items-center hover:border-[#8c3ddd] transition"
           >
             {t.latestServ}
             <ChevronRightIcon className="w-4 h-4 text-[#8c3ddd] dark:text-fuchsia-300 rtl:rotate-180" />
@@ -340,7 +381,7 @@ export default function Chat() {
           <button
             type="button"
             onClick={() => navigate("/saved")}
-            className="flex-1 bg-white dark:bg-[#190f36] py-2.5 rounded-xl text-xs font-bold text-gray-700 dark:text-purple-100 shadow-sm border border-gray-200/80 dark:border-purple-500/25 flex justify-between px-4 items-center hover:border-[#8c3ddd] transition"
+            className="flex-1 bg-white dark:bg-[#190f36] py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-gray-700 dark:text-purple-100 shadow-sm border border-gray-200/80 dark:border-purple-500/25 flex justify-between px-2.5 items-center hover:border-[#8c3ddd] transition"
           >
             {t.savedQuick}
             <ChevronRightIcon className="w-4 h-4 text-[#8c3ddd] dark:text-fuchsia-300 rtl:rotate-180" />

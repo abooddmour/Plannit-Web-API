@@ -6,8 +6,8 @@ import { apiRequest } from "./http";
  * @returns {Promise<{ reply: string | null, mode: "live" | "unavailable" }>}
  * @throws {ApiError} when the request itself fails (offline, signed out, too many messages)
  */
-export function sendChat(message, language) {
-  return apiRequest("/chat", { method: "POST", body: { message, language }, timeout: 30000 });
+export function sendChat(message, language, picks) {
+  return apiRequest("/chat", { method: "POST", body: { message, language, picks }, timeout: 30000 });
 }
 
 /** @returns {Promise<{ messages: { id: string, role: "user" | "assistant", content: string, createdAt: string, suggestions?: object[] }[], details: object }>} */

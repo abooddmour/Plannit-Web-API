@@ -6,8 +6,10 @@ const SHOWN = 3;
 const SEARCH_FIELDS = ["addServices", "city", "budget", "guests", "date"];
 
 /** The services to look up after this message: the ones it named, or all if it changed the search. */
-function wantedServices(updates, details) {
+// `all`: the customer chose several services at once (or got the starting set): show each of them
+function wantedServices(updates, details, all = false) {
   const known = details.services || [];
+  if (all) return known;
   const named = (updates.addServices || []).filter((s) => known.includes(s));
   if (named.length) return named.slice(0, 2);
   return SEARCH_FIELDS.some((field) => updates[field] != null) ? known.slice(0, 2) : [];

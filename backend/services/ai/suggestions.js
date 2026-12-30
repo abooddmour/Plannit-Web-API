@@ -47,7 +47,7 @@ async function namedGroups(message, updates, details, language) {
 
 // Real listings for what this message was looking for, one group for each service
 async function suggestionsFor(updates, request, details, language) {
-  let services = wantedServices(updates, details);
+  let services = wantedServices(updates, details, request.all);
   if (!services.length && request.show) services = (details.services || []).slice(0, 2);
   if (!services.length) return [];
   const [{ categories }, taken] = await Promise.all([listActiveCategories(), takenHalls(details.date)]);
