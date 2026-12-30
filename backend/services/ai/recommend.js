@@ -13,8 +13,20 @@ function wantedServices(updates, details) {
   return SEARCH_FIELDS.some((field) => updates[field] != null) ? known.slice(0, 2) : [];
 }
 
+// A hall priced by guest count: the price of the smallest size that holds them
+function tierFor(listing, guests) {
+  if (!guests || !listing.services) return null;
+  const sizes = listing.services
+    .map((s) => ({ guests: Number(/(\d+)\s*شخص/.exec(s.name)?.[1]), cost: Number(s.min) }))
+    .filter((s) => s.guests && s.cost)
+    .sort((a, b) => a.guests - b.guests);
+  return sizes.find((s) => s.guests >= guests) || null;
+}
+
 // What the service would cost, or null when the listing does not say
 function costOf(listing, guests) {
+  const tier = tierFor(listing, guests);
+  if (tier) return tier.cost;
   if (listing.pricingType === "CUSTOM_QUOTE" || listing.pricingType === "PER_HOUR") return null;
   const amount = listing.priceAmount ?? listing.priceMin;
   if (amount == null) return null;
@@ -45,10 +57,43 @@ function rank(listings, { city, guests, budget }) {
     else if (above.length) chosen = above;
     if (status === "found") status = within.length ? "within" : above.length ? "nearest" : "found";
   }
+  // Cheapest first, but the best rated option that fits is always one of the cards
+  const shown = chosen.slice(0, SHOWN);
+  const rated = (l) => l.rating ?? 0;
+  const best = chosen.reduce((top, l) => (rated(l) > rated(top) ? l : top), chosen[0]);
+  const bestShown = Math.max(...shown.map(rated));
+  if (rated(best) > bestShown) shown[shown.length - 1] = best;
   return {
     status,
-    listings: chosen.slice(0, SHOWN).map(({ cost, ...l }) => ({ ...l, over: budget && cost > budget ? cost - budget : null })),
+    listings: shown.map(({ cost, services, ...l }) => ({ ...l, over: budget && cost > budget ? cost - budget : null })),
   };
+}
+
+const APPROXIMATE = {
+  ar: "الأسعار تقريبية، بتتأكد مع المحل قبل الحجز.",
+  en: "Prices are approximate; confirm with the business before booking.",
+};
+
+/** What the cards cannot say themselves: the cost for this many guests, the best rating, estimates */
+function extrasFor(listings, language, { guests } = {}, costs = new Map()) {
+  const ar = language === "ar";
+  const lines = [];
+  // Only where the card's own price is not already the price for these guests
+  const forGuests = listings.filter((l) => guests && costs.get(l.id) != null && costs.get(l.id) !== Number(l.priceAmount));
+  if (forGuests.length) {
+    const each = forGuests.map((l) => `${ar ? l.titleAr || l.titleEn : l.titleEn || l.titleAr} ${costs.get(l.id)}`);
+    lines.push(ar ? `لـ${guests} معزوم تقريباً (دينار): ${each.join("، ")}.` : `For ${guests} guests, about (JOD): ${each.join(", ")}.`);
+  }
+  const rated = listings.filter((l) => l.rating != null);
+  if (rated.length > 1) {
+    const best = rated.reduce((top, l) => (l.rating > top.rating ? l : top));
+    if (rated.some((l) => l.rating < best.rating)) {
+      const title = ar ? best.titleAr || best.titleEn : best.titleEn || best.titleAr;
+      lines.push(ar ? `أعلى تقييم بينهم «${title}» (${best.rating} على Google Maps).` : `The best rated of these is "${title}" (${best.rating} on Google Maps).`);
+    }
+  }
+  if (listings.some((l) => l.priceApproximate)) lines.push(APPROXIMATE[ar ? "ar" : "en"]);
+  return lines.map((line) => `\n${line}`).join("");
 }
 
 /** One honest line above the cards. */
@@ -90,4 +135,4 @@ function totalNote(cheapest, budget, language, missing = []) {
   return `Cheapest total together: ${total} JOD${rest}${without}.`;
 }
 
-module.exports = { rank, wantedServices, noteFor, costOf, totalNote };
+module.exports = { rank, wantedServices, noteFor, costOf, tierFor, totalNote, extrasFor, APPROXIMATE };

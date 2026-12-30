@@ -3,8 +3,8 @@
 const { prisma } = require("../../lib/prisma");
 const { searchPublicListings, listActiveCategories } = require("../marketplace.service");
 const { cityKey, resolveDate } = require("./details");
-const { rank, wantedServices, noteFor, costOf, totalNote } = require("./recommend");
-const { namedIn, factsAbout, readDate, readGuests } = require("./named");
+const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
+const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan } = require("./named");
 
 // Halls that already have an accepted booking on that day
 async function takenHalls(date) {
@@ -18,6 +18,13 @@ async function takenHalls(date) {
 
 const ALL_TAKEN = { ar: "كل القاعات المطابقة محجوزة بهداك اليوم. جرّب تاريخ تاني.", en: "Every matching hall is booked that day. Try another date." };
 
+// The price lists, read only where they are used; they never go out with a card
+async function withServices(listings) {
+  const rows = await prisma.listing.findMany({ where: { id: { in: listings.map((l) => l.id) } }, select: { id: true, services: true } });
+  const byId = new Map(rows.map((r) => [r.id, r.services]));
+  return listings.map((l) => ({ ...l, services: byId.get(l.id) }));
+}
+
 // Facts about the listings the message names. When one cannot be booked for this event,
 // the usual choices for its category follow it.
 async function namedGroups(message, updates, details, language) {
@@ -27,7 +34,12 @@ async function namedGroups(message, updates, details, language) {
   // The day asked about, even when the model did not record it
   const asked = { ...details, date: resolveDate(readDate(message)) || details.date, guests: readGuests(message) || details.guests };
   const taken = await takenHalls(asked.date);
-  const groups = named.map((listing) => factsAbout(listing, asked, taken, language));
+  const priced = await withServices(named);
+  const groups = priced.map((listing) => factsAbout(listing, asked, taken, language, message));
+  if (asksCheaper(message)) {
+    const rivals = await withServices(listings.filter((l) => l.category.slug === named[0].category.slug && !taken.has(l.id)));
+    return [...groups.map(({ blocked: _, ...group }) => group), cheaperThan(priced[0], rivals, asked, language)];
+  }
   const blocked = groups.find((group) => group.blocked);
   const others = blocked ? await suggestionsFor({ addServices: [blocked.category] }, {}, { ...asked, services: [blocked.category] }, language) : [];
   return [...groups.map(({ blocked: _, ...group }) => group), ...others];
@@ -45,7 +57,9 @@ async function suggestionsFor(updates, request, details, language) {
     return searched.get(slug);
   };
   const load = async (slug) => {
-    const { listings } = await searchPublicListings({ category: slug, page: 1, limit: 200 });
+    const found = await searchPublicListings({ category: slug, page: 1, limit: 200 });
+    // Halls are priced by guest count
+    const listings = slug === "venues" ? await withServices(found.listings) : found.listings;
     const free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
     // Booked out where the user wants it: say that, rather than offering another city
     const inCity = (list) => list.filter((l) => !details.city || cityKey(l.city) === details.city);
@@ -57,7 +71,7 @@ async function suggestionsFor(updates, request, details, language) {
       const category = categories.find((c) => c.slug === slug) || { slug, nameAr: slug, nameEn: slug };
       const { listings, allTaken } = await search(slug);
       const found = rank(listings, details);
-      const note = allTaken ? ALL_TAKEN[language] : noteFor(found, details, category, language);
+      const note = allTaken ? ALL_TAKEN[language] : noteFor(found, details, category, language) + extrasFor(found.listings, language, details, new Map(listings.map((l) => [l.id, costOf(l, details.guests)])));
       return { category: slug, note, listings: found.listings };
     })
   );
@@ -69,7 +83,9 @@ async function suggestionsFor(updates, request, details, language) {
       const fits = ["within", "nearest", "found"].includes(found.status);
       const category = categories.find((c) => c.slug === slug);
       const name = category ? (language === "ar" ? category.nameAr : category.nameEn) : slug;
-      return { name, cost: fits && found.listings[0] ? costOf(found.listings[0], details.guests) : null };
+      const costs = (await search(slug)).listings;
+      const first = fits && found.listings[0] ? costs.find((l) => l.id === found.listings[0].id) : null;
+      return { name, cost: first ? costOf(first, details.guests) : null };
     })
   );
   const total = totalNote(

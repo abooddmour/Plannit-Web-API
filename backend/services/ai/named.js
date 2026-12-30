@@ -1,13 +1,14 @@
 // A listing the user asks about by name ("is Jasmine Hall free that day?"). The server
 // answers from the database: a model never sees listing text, so it can only guess.
-const { fold } = require("./details");
-const { costOf } = require("./recommend");
+const { fold, cityKey } = require("./details");
+const { costOf, tierFor, rank, APPROXIMATE } = require("./recommend");
 
 // Titles as people say them: without a bracketed note such as "(test)"
 const spoken = (title) => fold(String(title || "").replace(/\s*[([][^)\]]*[)\]]\s*$/, ""));
 
 // "النخيل" for "قاعة النخيل": only right after a word that shows a hall or a booking is meant
 const shortName = (name) => name.replace(/^(?:قاعه|صاله)\s+|\s+(?:hall|venue)$/, "");
+const TAIL = /(?:\s+-\s+.*|\s+(?:للاحتفالات|للافراح|للمناسبات|للتصوير|halls?|studio))$/;
 const BEFORE_SHORT = "(?:قاعه|صاله|احجز(?:لي|لنا)?|book(?: the)?)\\s+";
 
 // The listings whose Arabic or English name is written in the message
@@ -17,6 +18,9 @@ function namedIn(message, listings) {
     const name = spoken(title);
     if (name.length < 5) return false;
     if (text.includes(name)) return true;
+    // "صالة الشرق" for "صالة الشرق للاحتفالات"
+    const plain = name.replace(TAIL, "");
+    if (plain !== name && plain.length >= 8 && text.includes(plain)) return true;
     const short = shortName(name);
     if (short === name || short.length < 4) return false;
     const escaped = short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -53,7 +57,7 @@ function readGuests(message) {
 }
 
 /** One card group: the facts about that listing. It gets a card only if it can still be booked. */
-function factsAbout(listing, { guests, date }, taken, language) {
+function factsAbout(listing, { guests, date }, taken, language, message = "") {
   const ar = language === "ar";
   const title = ar ? listing.titleAr || listing.titleEn : listing.titleEn || listing.titleAr;
   const small = Boolean(guests && listing.capacity && listing.capacity < guests);
@@ -64,7 +68,14 @@ function factsAbout(listing, { guests, date }, taken, language) {
     const short = small ? (ar ? `، يعني ما بتكفي لـ ${guests}` : `, not enough for ${guests}`) : "";
     facts.push(ar ? `بتساع ${listing.capacity} شخص${short}` : `holds ${listing.capacity} people${short}`);
   }
-  if (cost !== null) facts.push(ar ? `سعرها ${cost} دينار` : `costs ${cost} JOD`);
+  if (cost !== null) {
+    const about = listing.priceApproximate ? (ar ? "تقريباً " : "about ") : "";
+    const tier = tierFor(listing, guests);
+    const covers = tier ? (ar ? ` لـ${tier.guests} شخص` : ` for ${tier.guests} guests`) : listing.priceFor && ar ? ` (${listing.priceFor})` : "";
+    const from = !tier && listing.pricingType === "STARTING_FROM" ? (ar ? "يبدأ من " : "from ") : "";
+    facts.push(ar ? `السعر ${from}${about}${cost} دينار${covers}` : `costs ${from}${about}${cost} JOD`);
+  }
+  if (listing.rating != null) facts.push(ar ? `تقييمها على Google Maps ${listing.rating}` : `rated ${listing.rating} on Google Maps`);
   if (date && listing.category.slug === "venues") {
     if (booked) facts.push(ar ? `محجوزة يوم ${date}` : `already booked on ${date}`);
     else facts.push(ar ? `ما عليها حجز مقبول يوم ${date}، والتأكيد من صاحبها` : `no accepted booking on ${date}; the provider confirms`);
@@ -72,10 +83,57 @@ function factsAbout(listing, { guests, date }, taken, language) {
   if (!facts.length) facts.push(ar ? "التفاصيل بصفحة الإعلان" : "see its page for details");
   return {
     category: listing.category.slug,
-    note: `«${title}»: ${facts.join(ar ? "، " : ", ")}.`,
-    listings: small || booked ? [] : [{ ...listing, over: null }],
+    note: `«${title}»: ${facts.join(ar ? "، " : ", ")}.${serviceLines(listing, message, language)}`,
+    listings: small || booked ? [] : [{ ...listing, services: undefined, over: null }],
     blocked: small || booked,
   };
+}
+
+const ASKS_SERVICES = /خدم|اسعار|قديش|بكم|بكج|باقه|باقات|عندهم|عندها|عنده|بيقدم|منيو|services|prices|menu|package|offer/;
+const MAX_SERVICES = 8;
+
+// The business's own price list, when the question is about it. Rows the question names come first.
+function serviceLines(listing, message, language) {
+  const text = fold(message);
+  const all = listing.services || [];
+  const words = text.split(/[^a-z0-9\u0621-\u064A]+/).filter((w) => w.length > 2);
+  const own = fold(`${listing.titleAr} ${listing.titleEn}`);
+  const hit = all.filter((s) => words.some((w) => !own.includes(w) && !ASKS_SERVICES.test(w) && fold(s.name).includes(w.replace(/^ال/, ""))));
+  if (!hit.length && !ASKS_SERVICES.test(text)) return "";
+  const rows = (hit.length ? hit : all).slice(0, MAX_SERVICES);
+  if (!rows.length) return "";
+  const ar = language === "ar";
+  const line = (s) => {
+    const price = s.min === s.max ? `${s.min}` : `${s.min}–${s.max}`;
+    const unsure = s.unconfirmed ? (ar ? " (توفرها بده تأكيد)" : " (availability to confirm)") : "";
+    return `\n• ${s.name}: ${price} ${ar ? "دينار" : "JOD"} ${s.unit}${unsure}`;
+  };
+  const more = !hit.length && all.length > rows.length ? (ar ? `\nوفي كمان ${all.length - rows.length} بصفحة المحل.` : `\n${all.length - rows.length} more on its page.`) : "";
+  return `${rows.map(line).join("")}${more}${listing.priceApproximate ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : ""}`;
+}
+
+const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|cheaper/.test(fold(message));
+
+// Cheaper than the one named, in the same city and category, and not rated lower
+function cheaperThan(listing, rivals, details, language) {
+  const ar = language === "ar";
+  const title = (l) => (ar ? l.titleAr || l.titleEn : l.titleEn || l.titleAr);
+  const limit = costOf(listing, details.guests);
+  const pool = rivals.filter((l) => {
+    const cost = costOf(l, details.guests);
+    return l.id !== listing.id && cityKey(l.city) === cityKey(listing.city) && limit !== null && cost !== null && cost < limit
+      && (!details.guests || !l.capacity || l.capacity >= details.guests);
+  });
+  const same = pool.filter((l) => listing.rating == null || (l.rating ?? 0) >= listing.rating);
+  const found = rank(same.length ? same : pool, { guests: details.guests }).listings;
+  const note = !pool.length
+    ? ar ? `ما لقيت أرخص من «${title(listing)}» بنفس القسم.` : `Nothing in this category is cheaper than "${title(listing)}".`
+    : same.length
+      ? ar ? `أرخص من «${title(listing)}» وتقييمها مش أقل:` : `Cheaper than "${title(listing)}" and rated at least as high:`
+      : ar ? `في أرخص من «${title(listing)}»، بس تقييمها أقل أو مش معروف:` : `Cheaper than "${title(listing)}", but rated lower or not rated:`;
+  const about = (l) => `\n• ${title(l)}: ${costOf({ ...l, services: rivals.find((r) => r.id === l.id)?.services }, details.guests)} ${ar ? "دينار" : "JOD"}${l.rating == null ? "" : ar ? `، تقييمها ${l.rating}` : `, rated ${l.rating}`}`;
+  const approximate = found.some((l) => l.priceApproximate) ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : "";
+  return { category: listing.category.slug, note: `${note}${found.map(about).join("")}${approximate}`, listings: found };
 }
 
 const INTRO = { ar: "هاد الجواب من معلومات الموقع نفسه.", en: "This is what the site itself says." };
@@ -84,4 +142,4 @@ const INTRO = { ar: "هاد الجواب من معلومات الموقع نفس
 const BOOK_INTRO = { ar: "ما بحجز لحالي. هاي معلوماتها من الموقع، وإذا مناسبة اكبس «احجز» وأكد الطلب بنفسك.", en: "I don't book by myself. This is what the site says; if it suits you, press Book and confirm." };
 const introFor = (message, language) => (/احجز|\bbook\b/i.test(message) ? BOOK_INTRO : INTRO)[language];
 
-module.exports = { namedIn, factsAbout, readDate, readGuests, introFor };
+module.exports = { namedIn, factsAbout, readDate, readGuests, introFor, asksCheaper, cheaperThan };

@@ -292,6 +292,14 @@ model Listing {
   priceMin      Decimal?      @db.Decimal(12, 2)
   priceMax      Decimal?      @db.Decimal(12, 2)
   currency      String        @default("JOD")
+  // An estimate the business has not published: always shown as approximate
+  priceApproximate Boolean    @default(false)
+  // What the price covers, e.g. "hall booking for 100 guests"
+  priceFor      String?
+  // Google Maps rating, when one is known
+  rating        Decimal?      @db.Decimal(2, 1)
+  // [{ name, min, max, unit, unconfirmed? }] in JOD
+  services      Json?
   // Maximum number of guests, when it applies (venues, catering, ...)
   capacity      Int?
   contactPhone  String?

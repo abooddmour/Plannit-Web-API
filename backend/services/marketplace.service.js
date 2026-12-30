@@ -89,6 +89,9 @@ const publicCardSelect = {
   priceMin: true,
   priceMax: true,
   currency: true,
+  priceApproximate: true,
+  priceFor: true,
+  rating: true,
   capacity: true,
   category: { select: categorySelect },
   images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
@@ -122,6 +125,7 @@ function formatPublicListing(listing) {
     priceAmount: moneyOrNull(listing.priceAmount),
     priceMin: moneyOrNull(listing.priceMin),
     priceMax: moneyOrNull(listing.priceMax),
+    rating: listing.rating == null ? null : Number(listing.rating),
     category: formatCategory(listing.category),
     providerName: providerProfile?.businessName || null,
     // Admin-managed businesses take no PLANNIT bookings: customers contact them directly

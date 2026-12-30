@@ -1,0 +1,4 @@
+ALTER TABLE "Listing" ADD COLUMN "priceApproximate" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN "priceFor" TEXT,
+ADD COLUMN "rating" DECIMAL(2,1),
+ADD COLUMN "services" JSONB;

@@ -528,6 +528,12 @@ export function listingAddress(listing, language) {
 }
 
 export function listingPrice(listing, language) {
+  const price = exactPrice(listing, language);
+  if (!listing.priceApproximate) return price;
+  return `${price} ${language === "ar" ? "(تقريبي)" : "(approx.)"}`;
+}
+
+function exactPrice(listing, language) {
   const text = providerText(language);
   const currency = listing.currency || LISTING_CURRENCY;
   const money = (amount) => formatMoney(amount, currency, language);
