@@ -8,6 +8,7 @@ const { claimsBooking } = require("./ai/bookingGuard");
 const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor } = require("./ai/named");
+const { nothingShown, planProblem } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
@@ -152,9 +153,11 @@ function fromPicks({ services, ...fields } = {}) {
 }
 
 // An event with a budget (or tapped choices) but no service yet gets a starting set at once,
-// instead of one more question before anything is shown
+// instead of one more question before anything is shown. It does not matter which of the two
+// was said last.
 function starterFor(updates, details, tapped) {
-  if (details.services?.length || updates.removeServices || (!tapped && updates.budget == null)) return null;
+  const justSaid = updates.budget != null || Boolean(updates.eventType && details.budget);
+  if (details.services?.length || updates.removeServices || (!tapped && !justSaid)) return null;
   return STARTER_SERVICES[details.eventType] || null;
 }
 
@@ -256,7 +259,14 @@ async function reply(userId, { message, language, picks }) {
   // A tapped plan, or a model that recites the list again, gets the short line
   const recited = picks || text.length > 220 || /\n\s*[-•*\d]/.test(text);
   const planned = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
-  const said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
+  let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
+  // The reply must match what is under it: nothing yet, or a plan that does not fit
+  if (!status && !named) {
+    const honest = suggestions.length
+      ? suggestions.length > 1 && planProblem(suggestions, details, replyIn)
+      : await nothingShown({ reply: said, message, updates: updates || {}, details, language: replyIn });
+    if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
+  }
   const now = Date.now();
   await prisma.$transaction([
     prisma.chatMessage.createMany({

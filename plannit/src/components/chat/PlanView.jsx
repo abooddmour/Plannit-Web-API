@@ -119,7 +119,7 @@ export default function PlanView({ groups, details, onBooked }) {
               <p className="flex items-center gap-1.5 text-xs font-extrabold text-gray-600 dark:text-purple-200">
                 <span aria-hidden="true">{meta?.icon}</span>
                 {meta?.[language] || group.name}
-                {chosen && chosen.id === group.listings[0]?.id && REASONS[group.reason] && (
+                {chosen && chosen.id === group.listings[0]?.id && !group.warning && REASONS[group.reason] && (
                   <span className="ms-auto rounded-full bg-purple-50 dark:bg-purple-500/20 px-2 py-0.5 text-[10px] text-[#6b2bc0] dark:text-purple-100">{REASONS[group.reason][i]}</span>
                 )}
               </p>
