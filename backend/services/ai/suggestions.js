@@ -4,6 +4,7 @@ const { prisma } = require("../../lib/prisma");
 const { searchPublicListings, listActiveCategories } = require("../marketplace.service");
 const { cityKey, resolveDate } = require("./details");
 const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
+const { priceFor, choose } = require("./plan");
 const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan } = require("./named");
 
 // Halls that already have an accepted booking on that day
@@ -48,7 +49,7 @@ async function namedGroups(message, updates, details, language) {
 // Real listings for what this message was looking for, one group for each service
 async function suggestionsFor(updates, request, details, language) {
   let services = wantedServices(updates, details, request.all);
-  if (!services.length && request.show) services = (details.services || []).slice(0, 2);
+  if (!services.length && request.show) services = details.services || [];
   if (!services.length) return [];
   const [{ categories }, taken] = await Promise.all([listActiveCategories(), takenHalls(details.date)]);
   const searched = new Map();
@@ -58,23 +59,54 @@ async function suggestionsFor(updates, request, details, language) {
   };
   const load = async (slug) => {
     const found = await searchPublicListings({ category: slug, page: 1, limit: 200 });
-    // Halls are priced by guest count
-    const listings = slug === "venues" ? await withServices(found.listings) : found.listings;
+    // The price lists: halls are priced by guest count, others by occasion
+    const listings = await withServices(found.listings);
     const free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
     // Booked out where the user wants it: say that, rather than offering another city
     const inCity = (list) => list.filter((l) => !details.city || cityKey(l.city) === details.city);
     const allTaken = inCity(listings).length > 0 && !inCity(free).length;
     return { listings: allTaken ? [] : free, allTaken };
   };
-  const groups = await Promise.all(
+  const found = await Promise.all(
     services.map(async (slug) => {
       const category = categories.find((c) => c.slug === slug) || { slug, nameAr: slug, nameEn: slug };
       const { listings, allTaken } = await search(slug);
-      const found = rank(listings, details);
-      const note = allTaken ? ALL_TAKEN[language] : noteFor(found, details, category, language) + extrasFor(found.listings, language, details, new Map(listings.map((l) => [l.id, costOf(l, details.guests)])));
-      return { category: slug, note, listings: found.listings };
+      const ranked = rank(listings, details);
+      // Everything the recommendation may come from: the same city and size rules as the cards
+      const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
+      const pool = (inCity.length ? inCity : listings)
+        .filter((l) => ranked.status === "too_small" || !details.guests || !l.capacity || l.capacity >= details.guests)
+        .map((l) => ({ ...l, ...priceFor(l, details) }));
+      return { slug, category, listings, allTaken, ranked, pool };
     })
   );
+  const picks = choose(found.map((g) => ({ slug: g.slug, options: g.pool })), details.budget);
+  const groups = found.map(({ slug, category, listings, allTaken, ranked, pool }) => {
+    const note = allTaken ? ALL_TAKEN[language] : noteFor(ranked, details, category, language) + extrasFor(ranked.listings, language, details, new Map(listings.map((l) => [l.id, costOf(l, details.guests)])));
+    const pick = picks.get(slug);
+    const byId = new Map(pool.map((o) => [o.id, o]));
+    // The recommended one first, then up to two others
+    const others = ranked.listings.filter((l) => l.id !== pick?.id).slice(0, 2);
+    const shown = [...(pick ? [byId.get(pick.id)] : []), ...others.map((l) => byId.get(l.id) || { ...l, ...priceFor(l, details) })];
+    const problem = allTaken || ["none", "other_city", "too_small"].includes(ranked.status);
+    return {
+      category: slug,
+      name: language === "ar" ? category.nameAr : category.nameEn,
+      note,
+      warning: problem ? (allTaken ? ALL_TAKEN[language] : noteFor(ranked, details, category, language)) : null,
+      reason: pick?.reason || null,
+      budget: details.budget || null,
+      guests: details.guests || null,
+      listings: shown.map(({ services: _, cost, what, tier, suitable, over, ...l }) => ({
+        ...l,
+        cost,
+        what: what || null,
+        tier: tier || null,
+        suitable,
+        over: details.budget && cost > details.budget ? cost - details.budget : null,
+      })),
+    };
+  });
   // The total counts every service of the event, not only the ones shown now, and only
   // listings that fit: cheapest first, so the first card is the cheapest one that does
   const priced = await Promise.all(

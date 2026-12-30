@@ -10,6 +10,7 @@ import AiNotice, { useAiConsent } from "../components/chat/AiNotice";
 import ChatSuggestions from "../components/chat/ChatSuggestions";
 import ChoicePanel from "../components/chat/ChoicePanel";
 import NextSteps from "../components/chat/NextSteps";
+import PlanView from "../components/chat/PlanView";
 import EventSummary from "../components/EventSummary";
 import LanguageButton from "../components/LanguageButton";
 import ThemeButton from "../components/ThemeButton";
@@ -83,7 +84,7 @@ export default function Chat() {
   useEffect(() => {
     // A long answer is read from its first line, not from under the last card
     const latest = messages[messages.length - 1];
-    if (!panel && !isLoading && latest.sender === "ai" && latest.suggestions?.length > 1) {
+    if (!panel && !isLoading && latest.sender === "ai" && latest.suggestions?.[0]?.name) {
       document.getElementById(`chat-${latest.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -316,9 +317,12 @@ export default function Chat() {
                 </div>
               </div>
 
-              {msg.suggestions?.length > 0 && (
-                <ChatSuggestions groups={msg.suggestions} details={details} onBooked={handleBooked} />
-              )}
+              {msg.suggestions?.length > 0 &&
+                (msg.suggestions[0].name ? (
+                  <PlanView groups={msg.suggestions} details={details} onBooked={handleBooked} />
+                ) : (
+                  <ChatSuggestions groups={msg.suggestions} details={details} onBooked={handleBooked} />
+                ))}
 
               <span className="text-[10px] text-gray-400 dark:text-purple-300/55 mt-1 px-10">
                 {msg.time}

@@ -12,14 +12,15 @@ function wantedServices(updates, details, all = false) {
   if (all) return known;
   const named = (updates.addServices || []).filter((s) => known.includes(s));
   if (named.length) return named.slice(0, 2);
-  return SEARCH_FIELDS.some((field) => updates[field] != null) ? known.slice(0, 2) : [];
+  // A change to the budget or the guests touches the whole plan
+  return SEARCH_FIELDS.some((field) => updates[field] != null) ? known : [];
 }
 
 // A hall priced by guest count: the price of the smallest size that holds them
 function tierFor(listing, guests) {
   if (!guests || !listing.services) return null;
   const sizes = listing.services
-    .map((s) => ({ guests: Number(/(\d+)\s*شخص/.exec(s.name)?.[1]), cost: Number(s.min) }))
+    .map((s) => ({ name: s.name, guests: Number(/(\d+)\s*شخص/.exec(s.name)?.[1]), cost: Number(s.min) }))
     .filter((s) => s.guests && s.cost)
     .sort((a, b) => a.guests - b.guests);
   return sizes.find((s) => s.guests >= guests) || null;

@@ -90,3 +90,23 @@ test("an occasion said plainly is kept even when the model records nothing", asy
   const res = await chat(await newUser(), "خطوبتي قربت ومحتارة");
   assert.equal(res.json.data.details.eventType, "engagement");
 });
+
+test("the recommendations fit the budget together, and a wedding gets a wedding photographer", () => {
+  const { priceFor, choose } = require("../services/ai/plan");
+  const event = { eventType: "wedding", guests: 100 };
+  const studio = (id, listed, services, rating) => ({ id, rating, priceFor: listed, pricingType: "STARTING_FROM", priceAmount: services[0].min, category: { slug: "photography" }, services });
+  const events = priceFor(studio("a", "تغطية حفلات", [{ name: "تغطية حفلات", min: 60 }], 5), event);
+  const weddings = priceFor(studio("b", "تصوير أعراس", [{ name: "تصوير أعراس", min: 190 }], 4), event);
+  assert.equal(events.suitable, false);
+  assert.equal(weddings.suitable, true);
+  const option = (id, cost, rating) => ({ id, cost, rating, suitable: true });
+  const picks = choose(
+    [
+      { slug: "photography", options: [{ id: "a", rating: 5, ...events }, { id: "b", rating: 4, ...weddings }] },
+      { slug: "venues", options: [option("cheap", 300, 3), option("better", 450, 4.5), option("dear", 900, 5)] },
+    ],
+    700
+  );
+  assert.equal(picks.get("photography").id, "b");
+  assert.equal(picks.get("venues").id, "better");
+});

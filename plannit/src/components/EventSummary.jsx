@@ -38,7 +38,8 @@ export default function EventSummary({ details }) {
       }),
     guests && (ar ? `${guests} معزوم` : `${guests} guests`),
     budget && (ar ? `${budget} دينار` : `${budget} JOD`),
-    ...services.map((service) => name("services", service)),
+    // A long list would push the chat down: the plan below names them all
+    ...(services.length > 3 ? [ar ? `${services.length} خدمات` : `${services.length} services`] : services.map((service) => name("services", service))),
   ].filter(Boolean);
 
   if (!chips.length) return null;

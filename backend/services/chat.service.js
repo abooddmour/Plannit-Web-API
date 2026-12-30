@@ -17,6 +17,12 @@ const HISTORY_LIMIT = 50;
 
 const GONE = { ar: "الإعلانات اللي كانت هون ما عادت متاحة.", en: "The listings shown here are no longer available." };
 
+// Above a full plan the reply is one short line: the plan itself names everything
+const PLAN_INTRO = {
+  ar: "رتبتلك خطة أولية تحت. بدّل أي خيار، أو اكبس «احجز» على اللي بعجبك.",
+  en: "Here is a first plan. Swap any option, or press Book on the ones you like.",
+};
+
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
 
@@ -217,7 +223,10 @@ async function reply(userId, { message, language, picks }) {
   const { named, groups: suggestions } = await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
   const empty = suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
-  const said = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
+  const written = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
+  // A tapped plan, or a model that recites the list again, gets the short line
+  const recited = picks || text.length > 220 || /\n\s*[-•*\d]/.test(text);
+  const said = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
   const now = Date.now();
   await prisma.$transaction([
     prisma.chatMessage.createMany({
