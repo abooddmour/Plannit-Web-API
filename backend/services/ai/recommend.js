@@ -105,6 +105,10 @@ function noteFor({ status, listings }, { city, budget, guests }, category, langu
   const place = city ? (ar ? ` ب${CITY_AR[city]}` : ` in ${city[0].toUpperCase()}${city.slice(1)}`) : "";
   const over = listings[0]?.over;
   if (status === "none") return ar ? `لسا ما في إعلانات بقسم «${name}» على الموقع.` : `There are no listings under ${name} yet.`;
+  // The app serves Irbid for now: say that, not "other cities"
+  if (status === "other_city" && listings.every((l) => cityKey(l.city) === "irbid")) {
+    return ar ? `حالياً ما في إشي${place}، شغلنا بإربد بس. هاي من «${name}» بإربد:` : `We only serve Irbid for now, so nothing${place}. ${name} in Irbid:`;
+  }
   if (status === "other_city") return ar ? `ما في إشي بقسم «${name}»${place} هلأ. هاي من مدن تانية:` : `Nothing under ${name}${place} yet. These are in other cities:`;
   if (status === "too_small") {
     const dear = over ? (ar ? ` وكمان أعلى من ميزانيتك بـ ${over} دينار.` : ` They are also ${over} JOD over your budget.`) : "";

@@ -72,3 +72,8 @@ test("the budget is for everything together, and the total is said", () => {
   assert.equal(totalNote([800], 1000, "ar"), "");
   assert.equal(totalNote([800, 300], undefined, "ar"), "");
 });
+
+test("another city, with every listing in Irbid, is told the app serves Irbid only", () => {
+  const other = rank([hall("a", "Irbid", 500)], { city: "amman" });
+  assert.match(noteFor(other, { city: "amman" }, { nameAr: "القاعات" }, "ar"), /شغلنا بإربد بس/);
+});

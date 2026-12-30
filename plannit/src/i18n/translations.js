@@ -111,7 +111,7 @@ export const translations = {
     guestsLabel: "guests",
     // Chat
     aiGreeting:
-      "Hi! I am Mohammad, your PLANNIT assistant. Tell me the event, the city and your budget.",
+      "Hi! I am Mohammad, your PLANNIT assistant. Tell me the event and your budget, or just tap your choices.",
     aiThinking: "Mohammad is thinking...",
     aiError: "Could not reach the AI server.",
     aiRetry: "Retry",
@@ -284,7 +284,7 @@ export const translations = {
     guestsLabel: "ضيف",
     // Chat
     aiGreeting:
-      "أهلين! أنا محمد، مساعد PLANNIT. احكيلي شو المناسبة، وين، وكم ميزانيتك.",
+      "أهلين! أنا محمد، مساعد PLANNIT. احكيلي شو المناسبة وكم ميزانيتك، أو اختار بالكبس.",
     aiThinking: "محمد يفكر الآن...",
     aiError: "تعذر الاتصال بخادم الذكاء الاصطناعي.",
     aiRetry: "إعادة المحاولة",

@@ -18,12 +18,6 @@ export default function NextSteps({ language, details, onSend, onOpen }) {
     <div dir={ar ? "rtl" : "ltr"} className="ms-10 animate-fade-in">
       {missing && missing !== "services" && <p className="mb-1.5 text-[11px] font-bold text-gray-500 dark:text-purple-300/70">{QUESTIONS[missing][ar ? 0 : 1]}</p>}
       <div className="flex flex-wrap gap-1.5">
-        {/* Only the panel knows which cities have listings */}
-        {missing === "city" && (
-          <button type="button" onClick={() => onOpen("city")} className={chip}>
-            {ar ? "📍 اختار المحافظة" : "📍 Pick the city"}
-          </button>
-        )}
         {quick?.map(([label, picks]) => (
           <button key={label} type="button" onClick={() => send(picks)} className={chip}>
             {label}

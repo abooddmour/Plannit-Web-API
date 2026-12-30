@@ -32,13 +32,13 @@ const IMAGE_NOTE = "\n[attached image]";
 
 const promptTemplates = {
   en: [
-    "Help me plan my wedding in Amman",
+    "Help me plan my wedding in Irbid",
     "I have 1500 JOD for an engagement, how should I split it?",
     "How do I send a booking request?",
     "Suggest a task timeline before the event day",
   ],
   ar: [
-    "ساعدني أرتب لعرس بعمان",
+    "ساعدني أرتب لعرس بإربد",
     "معي 1500 دينار للخطوبة، كيف أوزعهم؟",
     "كيف ببعت طلب حجز؟",
     "اقترح علي مهام لازم أخلصها قبل المناسبة",

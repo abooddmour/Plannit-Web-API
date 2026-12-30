@@ -5,6 +5,8 @@ export const EVENTS = [
   { key: "graduation", icon: "🎓", ar: "تخرّج", en: "Graduation", msg: ["لحفلة تخرج", "a graduation party"] },
   { key: "birthday", icon: "🎂", ar: "عيد ميلاد", en: "Birthday", msg: ["لعيد ميلاد", "a birthday"] },
 ];
+// The app serves one governorate for now, so the chat does not ask which
+export const HOME_CITY = "irbid";
 export const CITIES = [
   { key: "irbid", ar: "إربد", en: "Irbid" },
   { key: "amman", ar: "عمّان", en: "Amman" },
@@ -41,12 +43,11 @@ export const BUDGETS = [300, 500, 1000, 2000, 5000];
 
 export const QUESTIONS = {
   eventType: ["شو المناسبة؟", "What is the occasion?"],
-  city: ["بأي محافظة؟", "Which city?"],
   guests: ["كم معزوم تقريباً؟", "About how many guests?"],
   budget: ["قديش ميزانيتك؟", "What is your budget?"],
   services: ["شو بدك؟ اختار كل اللي بلزمك", "What do you need? Pick all that apply"],
 };
-export const ORDER = ["eventType", "city", "guests", "budget", "services"];
+export const ORDER = ["eventType", "guests", "budget", "services"];
 
 /** The first thing the assistant does not know yet, or null. */
 export const nextMissing = (details) =>

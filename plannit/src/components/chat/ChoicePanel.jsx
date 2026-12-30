@@ -2,15 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { categoriesApi } from "../../services/categoriesApi";
 import { listingsApi } from "../../services/listingsApi";
 import { XIcon } from "../Icons";
-import { BUDGETS, CITIES, EVENTS, GUESTS, QUESTIONS, SERVICES, messageFor, starterServices } from "./choices";
+import { BUDGETS, EVENTS, GUESTS, HOME_CITY, ORDER, QUESTIONS, SERVICES, messageFor, starterServices } from "./choices";
 
-// Listing cities are free text
-const cityKeyOf = (city = "") => {
-  const text = city.trim().toLowerCase();
-  return CITIES.find((c) => text === c.key || text === c.ar.replace("ّ", "") || text === c.ar)?.key;
-};
-
-/** Which cities and services really have listings, so a tap never leads to an empty result. */
+/** Which services really have listings, so a tap never leads to an empty result. */
 function useCatalog() {
   const [listings, setListings] = useState(null);
   useEffect(() => {
@@ -44,13 +38,12 @@ export default function ChoicePanel({ language, details, start, disabled, onSubm
   const ar = language === "ar";
   const i = ar ? 0 : 1;
   const listings = useCatalog();
-  const steps = ["eventType", "city", "guests", "budget", "services"];
-  const [index, setIndex] = useState(() => Math.max(0, steps.indexOf(start)));
+  const [index, setIndex] = useState(() => Math.max(0, ORDER.indexOf(start)));
   const [answers, setAnswers] = useState({});
   const [who, setWho] = useState(null);
   const [services, setServices] = useState(null); // null = not touched yet
   const [other, setOther] = useState("");
-  const step = steps[index];
+  const step = ORDER[index];
   const box = useRef(null);
   // Steps differ in height: keep the whole panel, button included, on the screen
   useEffect(() => {
@@ -60,15 +53,14 @@ export default function ChoicePanel({ language, details, start, disabled, onSubm
 
   const present = new Set((listings || []).map((l) => l.category?.slug));
   const offered = SERVICES.filter((s) => !listings?.length || present.has(s.key));
-  const cityKeys = new Set((listings || []).map((l) => cityKeyOf(l.city)));
-  const cities = CITIES.filter((c) => !cityKeys.size || cityKeys.has(c.key));
   const chosen = (services ?? (details.services?.length ? details.services : starterServices(current.eventType, who))).filter(
     (key) => offered.some((s) => s.key === key)
   );
 
   const submit = (extra = {}) => {
-    const picks = { ...answers, ...extra };
-    if (!Object.keys(picks).length) return onClose();
+    const chosenNow = { ...answers, ...extra };
+    if (!Object.keys(chosenNow).length) return onClose();
+    const picks = { city: HOME_CITY, ...chosenNow };
     onSubmit(messageFor(picks, language), picks);
   };
   const next = (patch = {}) => {
@@ -124,7 +116,7 @@ export default function ChoicePanel({ language, details, start, disabled, onSubm
     >
       <header className="flex items-center gap-3">
         <div className="flex gap-1.5" aria-hidden="true">
-          {steps.map((name, n) => (
+          {ORDER.map((name, n) => (
             <span key={name} className={`h-1.5 rounded-full transition-all duration-300 ${n === index ? "w-6 bg-[#8c3ddd]" : n < index ? "w-1.5 bg-[#8c3ddd]" : "w-1.5 bg-purple-200 dark:bg-purple-500/30"}`} />
           ))}
         </div>
@@ -143,15 +135,6 @@ export default function ChoicePanel({ language, details, start, disabled, onSubm
             <button key={event.key} type="button" onClick={() => next({ eventType: event.key })} className={`${chip} py-3 ${current.eventType === event.key ? picked : idle}`}>
               <span className="block text-2xl" aria-hidden="true">{event.icon}</span>
               {event[ar ? "ar" : "en"]}
-            </button>
-          ))}
-        </div>
-      )}
-      {step === "city" && (
-        <div className="flex flex-wrap gap-2">
-          {cities.map((city) => (
-            <button key={city.key} type="button" onClick={() => next({ city: city.key })} className={`${chip} ${current.city === city.key ? picked : idle}`}>
-              📍 {city[ar ? "ar" : "en"]}
             </button>
           ))}
         </div>
