@@ -74,7 +74,7 @@ test("messages are saved in order and sent to the model next time", async () => 
     ["user", "بدي خطوبة"], ["assistant", "أهلين"], ["user", "200 معزوم"], ["assistant", "وين؟"],
   ]);
   // Earlier answers go back in the format the model is asked to write
-  assert.deepEqual(sent[1].slice(1).map((m) => m.content), ["بدي خطوبة", JSON.stringify({ reply: "أهلين", details: {} }), "200 معزوم"]);
+  assert.deepEqual(sent[1].slice(1).map((m) => m.content), ["بدي خطوبة", JSON.stringify({ reply: "أهلين", details: { eventType: "engagement" } }), "200 معزوم"]);
 });
 
 test("a saved phone number is still removed before it reaches the model", async () => {
@@ -153,4 +153,17 @@ test("raw or broken model output is never shown to the user", async () => {
   behaviour = () => ok('{"reply": "cut');
   const res = await say(token, "مرحبا");
   assert.ok(!String(res.json.data.reply).includes("{"));
+});
+
+test("a bare number after the guest count is read as the budget", async () => {
+  const token = await newUser();
+  behaviour = () => json("كم معزوم؟", { eventType: "wedding" });
+  await say(token, "عرسي قرب");
+  behaviour = () => json("تمام.", { guests: 300 });
+  await say(token, "300 معزوم");
+  behaviour = () => json("تمام.", { guests: 2000 });
+  await say(token, "2000");
+  const saved = await details(token);
+  assert.equal(saved.guests, 300);
+  assert.equal(saved.budget, 2000);
 });

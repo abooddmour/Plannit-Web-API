@@ -5,11 +5,11 @@ const { createRouter } = require("./ai/router");
 const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
 const { claimsBooking } = require("./ai/bookingGuard");
-const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, SERVICES, STARTER_SERVICES } = require("./ai/details");
+const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
-const { introFor } = require("./ai/named");
-const { nothingShown, planProblem } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus } = require("./ai/intent");
+const { introFor, asksCheaper } = require("./ai/named");
+const { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -161,6 +161,15 @@ function starterFor(updates, details, tapped) {
   return STARTER_SERVICES[details.eventType] || null;
 }
 
+// "2000" alone, once the guests are known and the budget is not, is the budget. Models
+// often read it as a new guest count.
+function readBareNumber(message, known, updates) {
+  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16)).trim();
+  if (!/^\d{3,6}$/.test(text) || !known.guests || known.budget || updates.budget != null) return;
+  updates.budget = Number(text);
+  delete updates.guests;
+}
+
 // -> { reply, details } or null when no model could answer
 async function answer(messages, language, known, bookings, picked = {}) {
   const now = new Date();
@@ -187,14 +196,19 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
+        readBareNumber(messages.at(-1).content, known, updates);
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
         if (occasion) updates.eventType = occasion;
+        const corrected = readCorrection(messages.at(-1).content);
+        if (corrected) updates.eventType = corrected;
         const details = applyUpdates(known, updates, now, messages.at(-1).content);
         rejected = { details, updates };
         const reply = tidyReply(output.reply, updates.addServices);
         // The user's budget may have been said in words ("ألف ونص"), so it counts as theirs
         const theirs = details.budget ? [...messages, { role: "user", content: String(details.budget) }] : messages;
+        // "فikiranك": two alphabets inside one word is a garbled reply
+        if (/[\u0621-\u063F\u0641-\u064A][a-z]|[a-z][\u0621-\u063F\u0641-\u064A]/i.test(reply)) return false;
         // Models drift into Arabic on an English conversation
         if (english && mostlyArabic(reply)) return false;
         if (claimsBooking(reply, bookings)) {
@@ -213,7 +227,7 @@ async function answer(messages, language, known, bookings, picked = {}) {
   if (!result) return null;
   if (accepted) return accepted;
   const fallback = claimed ? NO_BOOKING : unpriced ? NO_PRICES : TRY_AGAIN;
-  return { details: known, ...rejected, reply: fallback[replyIn] };
+  return { details: known, ...rejected, reply: fallback[replyIn], failed: fallback === TRY_AGAIN };
 }
 
 async function reply(userId, { message, language, picks }) {
@@ -223,6 +237,8 @@ async function reply(userId, { message, language, picks }) {
     savedDetails(userId),
     bookingsOf(userId),
   ]);
+  // "300" has no language of its own: go on in the one the user has been writing
+  language = spokenLanguage(earlier, language);
   // Recorded before the model is asked, so its memory line already has them
   const known = picks ? applyUpdates(saved, picked) : saved;
   const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings, picked);
@@ -245,11 +261,15 @@ async function reply(userId, { message, language, picks }) {
     if (picks) await saveDetails(userId, details);
     return { reply: null, mode: "unavailable", details: picks ? details : known, suggestions };
   }
-  const { reply: text, details, updates } = result;
+  const { reply: text, details, updates, failed } = result;
   const replyIn = languageOf(message, language);
   const starter = starterFor(updates || {}, details, Boolean(picks));
   if (starter) details.services = starter;
-  const request = { ...readRequest(message), all: Boolean(picks || starter) };
+  const dropped = Boolean(updates?.removeServices?.length && !updates.addServices?.length && details.services?.length);
+  const changed = Boolean(readCorrection(message) && known.eventType && known.eventType !== details.eventType && EVENT_NAMES[details.eventType]);
+  const total = !status && !readRequest(message).services.length && details.services?.length > 0 && asksTotal(message);
+  const cheapest = !status && !readRequest(message).services.length && details.services?.length > 1 && asksCheaper(message);
+  const request = { ...readRequest(message), cheapest, all: Boolean(picks || starter || dropped || total || cheapest || (changed && details.services?.length)) };
   const { named, groups: suggestions } = status
     ? { named: false, groups: statusGroups(bookings, replyIn) }
     : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
@@ -260,12 +280,21 @@ async function reply(userId, { message, language, picks }) {
   const recited = picks || text.length > 220 || /\n\s*[-•*\d]/.test(text);
   const planned = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
   let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
+  const summed = total && !named && totalAnswer(suggestions, details, replyIn);
+  const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
+  if (summed || lowest) said = summed || lowest;
+  else if (asksTotal(message) && !details.eventType && !details.services?.length) {
+    said = replyIn === "ar" ? "لسا ما في خطة أجمعها. شو المناسبة؟" : "There is no plan to add up yet. What is the occasion?";
+  }
+  else if (changed && !named) said = occasionChanged(details, replyIn, suggestions.length > 0 && !empty);
   // The reply must match what is under it: nothing yet, or a plan that does not fit
-  if (!status && !named) {
+  else if (!status && !named) {
     const honest = suggestions.length
       ? suggestions.length > 1 && planProblem(suggestions, details, replyIn)
-      : await nothingShown({ reply: said, message, updates: updates || {}, details, language: replyIn });
+      : await nothingShown({ reply: said, message, updates: updates || {}, details, language: replyIn, failed });
     if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
+    // "Try again" above the cards that did come would be wrong
+    else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
   }
   const now = Date.now();
   await prisma.$transaction([

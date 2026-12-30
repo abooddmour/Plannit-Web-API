@@ -4,6 +4,8 @@ const { searchPublicListings } = require("../marketplace.service");
 
 // A reply that announces cards or a plan
 const ANNOUNCES = /start(?:ing|er) (?:set|lineup|list|plan|point)|first (?:suggestion|plan|set)|here(?:’|'|)s (?:a|an|some|the)\b|\b(?:below|lined up)\b|شوف(?:ي)? تحت|خطة أولية|اقتراح أولي|رتبت(?:لك)?|هاي (?:أول )?(?:اقتراح|مجموعة|قائمة)/i;
+// Every business is in one city, so asking for it leads nowhere
+const ASKS_CITY = /(?:مدين[ةه]|بأي منطق[ةه])[^.!\n]*[?؟]|\b(?:which|what) city\b[^.!\n]*\?/i;
 const QUESTION = /[?؟]|(?:^|\s)(?:كيف|ليش|وين|متى|قديش|بكم|هل|شو)(?=\s|$)|^\s*(?:how|why|where|when|what|is|are|can|do|does)\b/i;
 
 const known = (details, ar) =>
@@ -23,9 +25,10 @@ const noHall = (guests, largest, ar) =>
     : `Note: no hall on the site holds ${guests}; the largest holds ${largest}.`;
 
 /** Nothing is shown under the reply: what to say instead, or null to keep the model's words. */
-async function nothingShown({ reply, message, updates, details, language }) {
-  const announces = ANNOUNCES.test(reply);
+async function nothingShown({ reply, message, updates, details, language, failed = false }) {
+  // No usable reply at all counts like an announcement: the server asks for the next detail
   const told = updates.budget != null || updates.guests != null || Boolean(updates.eventType);
+  const announces = (failed && told) || ANNOUNCES.test(reply) || ASKS_CITY.test(reply);
   if (!announces && (!told || QUESTION.test(message))) return null;
   const ar = language === "ar";
   // A model copies the server's earlier warning; only the one written here is kept
@@ -38,10 +41,59 @@ async function nothingShown({ reply, message, updates, details, language }) {
   const start = facts ? (ar ? `تمام، ${facts}. ` : `Got it, ${facts}. `) : "";
   const ask = !details.eventType
     ? ar ? "شو المناسبة؟ اكبسها تحت وبرتبلك خطة." : "What is the occasion? Tap it below and I will build a plan."
-    : !details.budget
-      ? ar ? "قديش ميزانيتك؟" : "What is your budget?"
-      : ar ? "اختار الخدمات اللي بدك ياها من تحت." : "Pick the services you want below.";
+    : !details.guests
+      ? ar ? "قديش عدد المعازيم؟" : "How many guests?"
+      : !details.budget
+        ? ar ? "قديش ميزانيتك؟" : "What is your budget?"
+        : ar ? "اختار الخدمات اللي بدك ياها من تحت." : "Pick the services you want below.";
   return warning ? `${start}${ask}\n${warning}` : `${start}${ask}`;
+}
+
+const EVENT_NAMES = {
+  wedding: ["عرس", "a wedding"], engagement: ["خطوبة", "an engagement"],
+  graduation: ["تخرج", "a graduation"], birthday: ["عيد ميلاد", "a birthday"],
+};
+
+/** The customer corrected the occasion: the server confirms it, since models get this backwards. */
+function occasionChanged(details, language, shown) {
+  const ar = language === "ar";
+  const name = EVENT_NAMES[details.eventType][ar ? 0 : 1];
+  const next = shown
+    ? ar ? "عدّلت الخطة تحت." : "I updated the plan below."
+    : !details.guests
+      ? ar ? "قديش عدد المعازيم؟" : "How many guests?"
+      : !details.budget
+        ? ar ? "قديش ميزانيتك؟" : "What is your budget?"
+        : ar ? "اختار الخدمات اللي بدك ياها من تحت." : "Pick the services you want below.";
+  return ar ? `تمام، المناسبة ${name}. ${next}` : `Got it, it is ${name}. ${next}`;
+}
+
+/** "What is the total?": added up from the plan under the reply, not left to the model. */
+function totalAnswer(groups, details, language) {
+  const ar = language === "ar";
+  const total = groups.reduce((sum, g) => sum + (g.listings[0]?.cost || 0), 0);
+  if (!total) return null;
+  const unpriced = groups.filter((g) => g.listings.length && g.listings[0].cost == null).map((g) => g.name);
+  const left = details.budget ? details.budget - total : null;
+  const lines = [ar ? `مجموع الخطة اللي تحت ${total} دينار` : `The plan below adds up to ${total} JOD`];
+  if (left !== null) {
+    lines.push(
+      left >= 0
+        ? ar ? `، من ميزانيتك ${details.budget}، يعني بيضل معك ${left}.` : ` of your ${details.budget} JOD budget, so ${left} is left.`
+        : ar ? `، يعني فوق ميزانيتك بـ ${-left}.` : `, ${-left} over your budget.`
+    );
+  } else lines.push(".");
+  if (unpriced.length) lines.push(ar ? ` بدون ${unpriced.join(" و")} لأنه سعرها مش محدد.` : ` Not counted (no price): ${unpriced.join(", ")}.`);
+  return lines.join("");
+}
+
+/** "Anything cheaper?": the plan under the reply is the lowest priced one. */
+function cheapestAnswer(groups, language) {
+  const total = groups.reduce((sum, g) => sum + (g.listings[0]?.cost || 0), 0);
+  if (!total) return null;
+  return language === "ar"
+    ? `هاي أوفر خطة بلاقيها لهالخدمات: مجموعها ${total} دينار. إذا بدك أقل كمان، شيل خدمة.`
+    : `This is the lowest priced plan I can find for these services: ${total} JOD. To go lower, drop a service.`;
 }
 
 /** A plan that does not fit: say so in the reply itself. null when it fits. */
@@ -63,4 +115,4 @@ function planProblem(groups, details, language) {
   return lines.length ? lines.join("\n") : null;
 }
 
-module.exports = { nothingShown, planProblem };
+module.exports = { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES };

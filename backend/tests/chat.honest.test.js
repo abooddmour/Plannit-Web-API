@@ -23,3 +23,42 @@ test("a plan above the budget says by how much", () => {
   assert.equal(planProblem(groups, { budget: 1500, guests: 500 }, "en"), null);
   assert.match(planProblem([group("venues", 400, 400)], { guests: 500 }, "en"), /no hall on the site holds 500; the largest holds 400/);
 });
+
+test("a bare number goes on in the language the user was writing", () => {
+  const { spokenLanguage } = require("../services/ai/details");
+  const said = (...all) => all.map((content) => ({ role: "user", content }));
+  assert.equal(spokenLanguage(said("بدي اعمل عرس", "300"), "en"), "ar");
+  assert.equal(spokenLanguage(said("a wedding", "300"), "ar"), "en");
+  assert.equal(spokenLanguage([], "ar"), "ar");
+});
+
+test("an unusable reply is replaced by the next question", async () => {
+  const said = await nothingShown({ reply: "That reply did not come through.", message: "300", updates: { guests: 300 }, details: { guests: 300 }, language: "en", failed: true });
+  assert.match(said, /What is the occasion\?/);
+});
+
+test("a short correction names the occasion; other sentences do not", () => {
+  const { readCorrection, asksTotal } = require("../services/ai/intent");
+  for (const [message, event] of [["لا خطوبة", "engagement"], ["مش عرس، خطوبة", "engagement"], ["no, a birthday", "birthday"], ["actually a graduation party", "graduation"]]) assert.equal(readCorrection(message), event, message);
+  for (const message of ["بدون عرس", "لا ما بدي تصوير", "عرس", "no flowers", "لا بدي قاعة للعرس"]) assert.equal(readCorrection(message), null, message);
+  for (const message of ["كم المجموع؟", "قديش بيطلع كله", "what's the total?", "how much is it all"]) assert.equal(asksTotal(message), true, message);
+  for (const message of ["كم معزوم", "how much is the hall", "احجزلي"]) assert.equal(asksTotal(message), false, message);
+});
+
+test("the total is added up from the plan shown", () => {
+  const { totalAnswer } = require("../services/ai/honest");
+  const groups = [{ name: "Venue", listings: [{ cost: 300 }] }, { name: "Decor", listings: [{ cost: 100 }] }];
+  assert.equal(totalAnswer(groups, { budget: 900 }, "en"), "The plan below adds up to 400 JOD of your 900 JOD budget, so 500 is left.");
+});
+
+test("an occasion said as a wish is read, a question about one is not", () => {
+  const { readEvent } = require("../services/ai/intent");
+  for (const [message, event] of [["i want a wedding", "wedding"], ["بدي اعمل خطوبة", "engagement"], ["عندي عيد ميلاد", "birthday"]]) assert.equal(readEvent(message), event, message);
+  for (const message of ["بدي فستان عرس", "do you have wedding halls?", "قاعات للعرس"]) assert.equal(readEvent(message), null, message);
+});
+
+test("a question about the city is replaced by the next real one", async () => {
+  const said = await nothingShown({ reply: "مبروك! إيش المدينة اللي بتكون فيها المناسبة؟", message: "بدي اعمل خطوبة", updates: { eventType: "engagement" }, details: { eventType: "engagement" }, language: "ar" });
+  assert.match(said, /عدد المعازيم/);
+  assert.doesNotMatch(said, /المدينة/);
+});

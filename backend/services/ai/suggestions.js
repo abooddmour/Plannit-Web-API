@@ -80,7 +80,7 @@ async function suggestionsFor(updates, request, details, language) {
       return { slug, category, listings, allTaken, ranked, pool };
     })
   );
-  const picks = choose(found.map((g) => ({ slug: g.slug, options: g.pool })), details.budget);
+  const picks = choose(found.map((g) => ({ slug: g.slug, options: g.pool })), request.cheapest ? 0 : details.budget); // no upgrades when cheaper is asked for
   const groups = found.map(({ slug, category, listings, allTaken, ranked, pool }) => {
     const note = allTaken ? ALL_TAKEN[language] : noteFor(ranked, details, category, language) + extrasFor(ranked.listings, language, details, new Map(listings.map((l) => [l.id, costOf(l, details.guests)])));
     const pick = picks.get(slug);

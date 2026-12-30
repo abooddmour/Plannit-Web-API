@@ -48,9 +48,15 @@ const EVENT_WORDS = [
   ["birthday", new RegExp(`${ar("عيد ميلادي|عيد ميلادنا")}|${en("(?:my|our) birthday")}`)],
 ];
 
+// "بدي اعمل خطوبة", "i want a wedding": said right after wanting or having one
+const PLANS = new RegExp(`(?:^|[\\s،,.!])(?:بدي|بدنا|عندي|عندنا|حابب|حابه)(?: (?:ا|ن)عمل)? (عرس|خطوبه|حفله تخرج|عيد ميلاد)(?![\\u0621-\\u064A])|\\b(?:i want|i am planning|i'?m planning|we are planning|planning|we have|i have)(?: to (?:plan|have|do))? (?:a|an|my|our) (wedding|engagement|graduation|birthday)\\b`);
+const PLANNED = { "عرس": "wedding", "خطوبه": "engagement", "حفله تخرج": "graduation", "عيد ميلاد": "birthday" };
+
 /** The one occasion the message names, or null when there is none or more than one. */
 function readEvent(message) {
   const text = fold(message);
+  const plan = PLANS.exec(text);
+  if (plan) return PLANNED[plan[1]] || plan[2];
   const found = EVENT_WORDS.filter(([, pattern]) => pattern.test(text));
   return found.length === 1 ? found[0][0] : null;
 }
@@ -65,6 +71,20 @@ function asksStatus(message) {
   return MY_REQUESTS.test(text) && ASKS_STATUS.test(text) && !CHANGES.test(text);
 }
 
+// "لا خطوبة", "مش عرس، خطوبة", "no, a birthday": the occasion alone, naming or correcting it
+const OCCASION = { "خطوبه": "engagement", "عرس": "wedding", "زفاف": "wedding", "تخرج": "graduation", "عيد ميلاد": "birthday", engagement: "engagement", wedding: "wedding", graduation: "graduation", birthday: "birthday" };
+const NAMES = Object.keys(OCCASION).join("|");
+const CORRECTION = new RegExp(`^\\s*(?:(?:لا|بل|قصدي|يعني|خليها|غلط|no|actually|i mean|it is|it'?s|مش (?:${NAMES})|not an? (?:${NAMES}))[\\s,،.]+)+(?:(?:هي|هو|a|an|my)\\s+)?(?:ال)?(${NAMES})(?: party)?\\s*[.!]*\\s*$`);
+
+/** The occasion a short correction names, or null. */
+function readCorrection(message) {
+  const found = CORRECTION.exec(fold(message));
+  return found ? OCCASION[found[1]] : null;
+}
+
+const ASKS_TOTAL = new RegExp(`${ar("المجموع|مجموعهم|مجموعها|(?:قديش|كم) (?:بيطلع|بطلع|التكلفه|بتكلف|صار المبلغ)")}|${en("total|how much (?:is )?(?:it|all|everything|the plan)(?: all)?(?: cost)?")}`);
+const asksTotal = (message) => ASKS_TOTAL.test(fold(message));
+
 /** @returns {{services: string[], show: boolean}} */
 function readRequest(message) {
   const text = fold(message);
@@ -74,4 +94,4 @@ function readRequest(message) {
   };
 }
 
-module.exports = { readRequest, readEvent, asksStatus };
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal };

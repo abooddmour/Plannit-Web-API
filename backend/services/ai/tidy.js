@@ -9,6 +9,10 @@ const DINAR = /(?<![\u0621-\u064A])([وف]?(?:[بلك]?ال|لل|[بل])?)(?:ن�
 const DINAR_EN = /\bnairas?\b/gi;
 // Gulf "you want", which one model uses although the prompt forbids it
 const WANT = /(?<![\u0621-\u064A])تبي(ه)?(?![\u0621-\u064A])/g;
+// The same word with "me/us": "تبيني نشوفلك"
+const WANT_ME = /(?<![\u0621-\u064A])تبي(?:ني|نا)(?![\u0621-\u064A])/g;
+const WHAT = /(?<![\u0621-\u064A])وش(?![\u0621-\u064A])/g;
+const NOW = /(?<![\u0621-\u064A])هلق(?![\u0621-\u064A])/g;
 // Lebanese and Syrian "I can"
 const CAN_I = /(?<![\u0621-\u064A])(و?)فيني(?![\u0621-\u064A])/g;
 // "تقدر تشوفي": one of the two is in the wrong gender. Listed verbs only, since many
@@ -58,6 +62,9 @@ function tidyReply(reply, services = []) {
     .replace(DINAR, "$1دينار")
     .replace(DINAR_EN, "dinar")
     .replace(WANT, (_, it) => (it ? "بدك ياه" : "بدك"))
+    .replace(WANT_ME, "بدك")
+    .replace(NOW, "هلأ")
+    .replace(WHAT, "شو")
     .replace(CAN_I, "$1بقدر")
     .replace(CAN_HE_HER, "$1 $2")
     .replace(CAN_HER_HE, "$1 $2")

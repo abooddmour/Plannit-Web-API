@@ -216,7 +216,13 @@ const isArabic = (text) => /[\u0600-\u06FF]/.test(text);
 // The language to answer in: the message's own; the app's when it has no words ("200")
 const languageOf = (message, fallback = "ar") => (isArabic(message) ? "ar" : /[a-z]{2}/i.test(message) ? "en" : fallback);
 
+// A message that is only a number goes on in the language the user last wrote words in
+const spokenLanguage = (messages, fallback) => {
+  const worded = [...messages].reverse().find((m) => m.role === "user" && (isArabic(m.content) || /[a-z]{2}/i.test(m.content)));
+  return worded ? languageOf(worded.content) : fallback;
+};
+
 // An Arabic text may carry a few English words and the other way round
 const mostlyArabic = (text) => (text.match(/[\u0600-\u06FF]/g) || []).length > (text.match(/[a-z]/gi) || []).length;
 
-module.exports = { mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES, STARTER_SERVICES };
+module.exports = { spokenLanguage, mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES, STARTER_SERVICES };
