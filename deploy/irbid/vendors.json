@@ -1,0 +1,6589 @@
+[
+ {
+  "id": 1,
+  "category": "venues",
+  "titleAr": "صالة الشرق للاحتفالات",
+  "titleEn": "Al Sharq Halls",
+  "area": "إشارة الشرق - شارع بغداد",
+  "address": "إشارة الشرق، شرق إشارة القيروان، إربد",
+  "phone": "027277779",
+  "mapUrl": "https://www.google.com/maps/place/Sharq+Halls/@32.549842,35.8617032,17z/data=!3m1!4b1!4m6!3m5!1s0x151c768518faa80d:0x76368ba33b0a2924!8m2!3d32.549842!4d35.8617032!16s%2Fg%2F11cp5wjv9_?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 400,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 400,
+  "rating": 4.2,
+  "descriptionAr": "صالة أفراح في إربد عند إشارة الشرق، فيها القاعة الملكية وقاعة الذهب وتتسع كل قاعة حتى 400 ضيف.",
+  "descriptionEn": "Wedding venue at Al Sharq signal in Irbid with two halls, the Royal Hall and the Dahab Hall, each for up to 400 guests.",
+  "offered": "قاعة رويال، تصميم دهب، كوشة، ورود، إضاءة، درج زفة، تصوير، DJ، كنافة جوهرة الشرق، مواقف سيارات",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 400,
+    "max": 550,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 500,
+    "max": 700,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 650,
+    "max": 900,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 400 شخص (بدون عشاء)",
+    "min": 800,
+    "max": 1100,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "category": "venues",
+  "titleAr": "صالة قصر النخيل",
+  "titleEn": "Qasr Al Nakheel Halls",
+  "area": "إيدون - دوار النخيل",
+  "address": "أمام دوار النخيل، إيدون، إربد",
+  "phone": "0777300031",
+  "mapUrl": "https://www.google.com/maps/place/Qasr+An+Nakheel/@32.5340625,35.8737031,17z/data=!3m1!4b1!4m6!3m5!1s0x151c766079df9b4b:0x46a9b413799b0851!8m2!3d32.5340625!4d35.8737031!16s%2Fg%2F11xgyvh3_?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 350,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 300,
+  "rating": 4.2,
+  "descriptionAr": "قاعة أفراح في إيدون أمام دوار النخيل، تتسع حتى 300 ضيف للأعراس والخطوبة والمناسبات العائلية.",
+  "descriptionEn": "Wedding hall facing the Al Nakheel roundabout in Aydoun, for up to 300 guests at weddings, engagements and family events.",
+  "offered": "أعراس، خطوبة، كتب كتاب، تخرج، أعياد ميلاد، اجتماعات، قاعات منفصلة، تصوير وفيديو، كوشة، DJ، ضيافة",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 350,
+    "max": 450,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 450,
+    "max": 600,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 550,
+    "max": 750,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "category": "venues",
+  "titleAr": "صالة السفير للاحتفالات",
+  "titleEn": "Al Safeer Events Hall",
+  "area": "إيدون - شارع وصفي التل",
+  "address": "شارع الشهيد وصفي التل، شرق كلية غرناطة، إيدون، إربد",
+  "phone": "0799928667",
+  "mapUrl": "https://www.google.com/maps/place/AlSafeer+Events+Hall/@32.5221182,35.8741691,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7657a65196c7:0x8ecf5434a4c0aecd!8m2!3d32.5221182!4d35.8741691!16s%2Fg%2F1hg50y18p?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 300,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 400,
+  "rating": 4.1,
+  "descriptionAr": "صالة أفراح ومناسبات في إيدون على شارع وصفي التل، تتسع حتى 400 ضيف للأعراس والخطوبة وحفلات التخرج.",
+  "descriptionEn": "Events hall on Wasfi Al-Tal Street in Aydoun for up to 400 guests, hosting weddings, engagements and graduation parties.",
+  "offered": "باقة ذهبية، تصوير سينمائي، شاشات، إضاءة، أرضية رقص، كوشة، ضيافة",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 300,
+    "max": 450,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 400,
+    "max": 550,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 500,
+    "max": 700,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 400 شخص (بدون عشاء)",
+    "min": 600,
+    "max": 850,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "بكج 400 شخص (ضيافة وتجهيزات، التفاصيل بورقة خدمات القاعات)",
+    "min": 600,
+    "max": 850,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "category": "venues",
+  "titleAr": "قاعات حياة إربد",
+  "titleEn": "Hayat Irbid Halls",
+  "area": "مجمع عمان الجديد",
+  "address": "مجمع عمان الجديد، خلف باصات جت، إربد",
+  "phone": "0792583536",
+  "mapUrl": "https://www.google.com/maps/place/Hayat+Irbid+Halls/@32.5326875,35.8669219,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76f46d722403:0x93b64942ae756d32!8m2!3d32.5326875!4d35.8669219!16s%2Fg%2F11g6_5_z1b?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 350,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 300,
+  "rating": 4.1,
+  "descriptionAr": "قاعات أفراح ومناسبات في إربد بمجمع عمان الجديد خلف باصات جت، تتسع القاعة الداخلية حتى 300 ضيف.",
+  "descriptionEn": "Wedding and event halls at the New Amman Complex in Irbid, behind the JETT buses, with an indoor hall for 300 guests.",
+  "offered": "أعراس، خطوبة، حناء، تخرج، قاعة الرويال، مزرعة مكشوفة، تصوير، تنسيق، DJ",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 350,
+    "max": 500,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 450,
+    "max": 650,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 550,
+    "max": 800,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "category": "venues",
+  "titleAr": "قاعات دار السلام للاحتفالات",
+  "titleEn": "Dar As Salam Halls",
+  "area": "شارع أبو راشد",
+  "address": "شارع أبو راشد، مقابل مجمع أبو راشد التجاري، إربد",
+  "phone": "0795100120",
+  "mapUrl": "https://www.google.com/maps/place/Dar+As+Salam+Halls/data=!4m7!3m6!1s0x151c766756ca614b:0x5cd723b2a705b134!8m2!3d32.5321903!4d35.8776797!16s%2Fg%2F11g8v665rx!19sChIJS2HKVmd2HBURNLEFp7Ij11w?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 400,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 400,
+  "rating": 4.2,
+  "descriptionAr": "قاعة أفراح في إربد مقابل مجمع أبو راشد التجاري، تتسع حتى 400 ضيف للأعراس والخطوبة وعقد القران.",
+  "descriptionEn": "Wedding hall opposite the Abu Rashed commercial complex in Irbid for up to 400 guests, hosting weddings, engagements and marriage contracts.",
+  "offered": "صالات منفصلة، مداخل خاصة، ديكورات جديدة، ليزر، صوت، إضاءة، تصوير، كوشة، درج زفة، مواقف واسعة",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 400,
+    "max": 550,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 500,
+    "max": 700,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 650,
+    "max": 850,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 400 شخص (بدون عشاء)",
+    "min": 800,
+    "max": 1000,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "category": "venues",
+  "titleAr": "صالة قصر العلا للاحتفالات",
+  "titleEn": "Al Ola Palace Halls",
+  "area": "إيدون",
+  "address": "شارع الملك عبدالله الثاني، إيدون، إربد",
+  "phone": "0795927370",
+  "mapUrl": "https://www.google.com/maps/place/Ola+Palace+For+Celebration/@32.515742,35.8724394,17z/data=!3m1!4b1!4m6!3m5!1s0x151c765543869a25:0x233972afe775a01c!8m2!3d32.515742!4d35.8724394!16s%2Fg%2F11dxb1n495?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 300,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 300,
+  "rating": 4.0,
+  "descriptionAr": "صالة أفراح ومناسبات في إيدون بإربد، تتسع حتى 300 ضيف للأعراس والمناسبات العائلية.",
+  "descriptionEn": "Celebration hall in Aydoun, Irbid, for up to 300 guests at weddings and family occasions.",
+  "offered": "أفراح، خطوبات، تخرج، أعياد ميلاد، تصوير وفيديو، درج زفة، كوشة، إضاءة، ضيافة",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 300,
+    "max": 400,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 350,
+    "max": 500,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 450,
+    "max": 650,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "category": "venues",
+  "titleAr": "قصر الأماني للاحتفالات",
+  "titleEn": "Qasr Al Amani (Amani Palace)",
+  "area": "شارع وصفي التل - قرب مخابز أبو راشد",
+  "address": "شارع الشهيد وصفي التل، بجانب مخابز أبو راشد، إربد",
+  "phone": "0799107965",
+  "mapUrl": "https://www.google.com/maps/place/%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D9%86%D9%8A+%D9%84%D9%84%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA%E2%80%AD/@32.5315758,35.8782674,17z/data=!3m1!4b1!4m6!3m5!1s0x151c765d934e8219:0xacb4684360999836!8m2!3d32.5315758!4d35.8782674!16s%2Fg%2F11c51wpy4y?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 300,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 400,
+  "rating": 3.9,
+  "descriptionAr": "قاعة أفراح في إربد على شارع وصفي التل، تتسع حتى 400 ضيف داخل الصالة للأعراس والخطوبة والتخرج.",
+  "descriptionEn": "Indoor wedding hall on Wasfi Al-Tal Street in Irbid for up to 400 guests, for weddings, engagements and graduations.",
+  "offered": "أعراس وخطوبات، منصة وكوشة، طاولات، مداخل خاصة، خدمة منفصلة للرجال والنساء، مواقف",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 300,
+    "max": 450,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 400,
+    "max": 550,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 500,
+    "max": 700,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 400 شخص (بدون عشاء)",
+    "min": 600,
+    "max": 850,
+    "unit": "للحفلة"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "category": "venues",
+  "titleAr": "قاعات ومطعم أرابيلا",
+  "titleEn": "Arabella Halls & Restaurant",
+  "area": "إيدون",
+  "address": "متفرع من شارع وصفي التل، إيدون، إربد",
+  "phone": "027103300",
+  "mapUrl": "https://www.google.com/maps/place/Arabella+Halls+%26+Restaurant/data=!4m7!3m6!1s0x151c765e44269325:0x4bfa0685de7557c5!8m2!3d32.5322418!4d35.874958!16s%2Fg%2F11c5g8_vgc!19sChIJJZMmRF52HBURxVd13oUG-ks?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 400,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "حجز القاعة مع ضيافة خفيفة لـ100 شخص",
+  "capacity": 300,
+  "rating": 4.0,
+  "descriptionAr": "قاعات أفراح مع مطعم في إيدون بإربد، قرب شارع وصفي التل، وتتسع القاعة حتى 300 ضيف.",
+  "descriptionEn": "Wedding halls with a restaurant in Aydoun, Irbid, off Wasfi Al-Tal Street, with a hall for up to 300 guests.",
+  "offered": "قاعة ملوكية، قاعة مكشوفة، مطعم، ولائم، مناسف، مشاوي، حفلات تخرج وأعراس",
+  "services": [
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 100 شخص (بدون عشاء)",
+    "min": 400,
+    "max": 550,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 200 شخص (بدون عشاء)",
+    "min": 500,
+    "max": 700,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "حجز القاعة مع ضيافة خفيفة، 300 شخص (بدون عشاء)",
+    "min": 650,
+    "max": 900,
+    "unit": "للحفلة"
+   },
+   {
+    "name": "منيو المطعم: وجبة منسف لحم",
+    "min": 5,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: سدر منسف لحم 5 أشخاص",
+    "min": 25,
+    "max": 35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: سدر منسف دجاج",
+    "min": 15,
+    "max": 22,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: خروف محشي كامل",
+    "min": 130,
+    "max": 200,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: وجبة أوزي",
+    "min": 3.5,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: وجبة مندي",
+    "min": 3.5,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: وجبة فريكة",
+    "min": 4,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: وجبة مشاوي تركية",
+    "min": 6,
+    "max": 9,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: كيلو مشاوي مشكلة",
+    "min": 20,
+    "max": 28,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: فخارة دجاج",
+    "min": 4,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: فخارة لحمة",
+    "min": 5,
+    "max": 10,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: مقبلات لبنانية للصحن",
+    "min": 1.5,
+    "max": 3.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: بوفيه سناك للشخص",
+    "min": 2,
+    "max": 4,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: بوفيه دجاج للشخص",
+    "min": 5,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منيو المطعم: بوفيه لحوم ودجاج للشخص",
+    "min": 8,
+    "max": 15,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "category": "photography",
+  "titleAr": "أورا ستوديو",
+  "titleEn": "Aura Studio",
+  "area": "شارع وصفي التل",
+  "address": "Wasfi At-Tal St, Irbid",
+  "phone": "0791127282",
+  "mapUrl": "https://www.google.com/maps/place/aura+studio/data=!4m7!3m6!1s0x151c774bfeb871ab:0xdb0e0727b71da037!8m2!3d32.5219556!4d35.873879!16s%2Fg%2F11y20ddjh3!19sChIJq3G4_kt3HBURN6AdtycHDts?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تغطية مناسبات",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "خدمات تصوير من شارع وصفي التل في إربد، ومغلق يوم الجمعة.",
+  "descriptionEn": "Photography services from Wasfi At-Tal Street, Irbid. Closed Fridays.",
+  "offered": null,
+  "services": [
+   {
+    "name": "6 صور شخصية",
+    "min": 5,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "طباعة 9 صور شخصية من الموبايل",
+    "min": 5,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تجربة تصوير مرتبطة بدفتر تخرج",
+    "min": 25,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة فردية احترافية",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة تخرج",
+    "min": 20,
+    "max": 35,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دفتر تخرج مع تصوير",
+    "min": 25,
+    "max": 45,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عائلي",
+    "min": 25,
+    "max": 45,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير Couples",
+    "min": 25,
+    "max": 45,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير أطفال",
+    "min": 20,
+    "max": 35,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "عيد ميلاد",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير ميك أب",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير ريلز",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير مع ريل",
+    "min": 40,
+    "max": 65,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تغطية مناسبات",
+    "min": 60,
+    "max": 150,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "category": "photography",
+  "titleAr": "سولين للتصوير",
+  "titleEn": "Soleen Studio",
+  "area": "دوار الجامعة",
+  "address": "University Cir, Irbid",
+  "phone": "0792903727",
+  "mapUrl": "https://www.google.com/maps/place/Soleen+Studio/@32.5411786,35.850921,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77d72d57ce61:0x5b855749caf6fc27!8m2!3d32.5411786!4d35.850921!16s%2Fg%2F11f733ktb3?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 190,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تصوير أعراس",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "مصور أعراس ومناسبات مع استوديو عند دوار الجامعة في إربد.",
+  "descriptionEn": "Wedding photographer with a studio at University Circle, Irbid.",
+  "offered": null,
+  "services": [
+   {
+    "name": "صور شخصية رسمية",
+    "min": 3,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "صور جواز سفر",
+    "min": 3,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير بورتريه",
+    "min": 10,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عائلي",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير أطفال",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير مواليد",
+    "min": 35,
+    "max": 70,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير تخرج",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير منتجات",
+    "min": 3,
+    "max": 7,
+    "unit": "للصورة"
+   },
+   {
+    "name": "تصوير شركات وعقارات",
+    "min": 40,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير مناسبات",
+    "min": 60,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير أعراس",
+    "min": 190,
+    "max": 400,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "category": "photography",
+  "titleAr": "آت ستوديو",
+  "titleEn": "At Studio",
+  "area": "مجمع الهيجاء سنتر",
+  "address": "مجمع الهيجاء سنتر مقابل صالة حياة، إربد",
+  "phone": "0781199161",
+  "mapUrl": "https://www.google.com/maps/place/At+Studio/data=!4m7!3m6!1s0x151c77fe2ad98e9f:0xdca59b43dc0096f!8m2!3d32.5322698!4d35.8680831!16s%2Fg%2F11ldv770gb!19sChIJn47ZKv53HBURbwnAPbRZyg0?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 190,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تصوير أفراح وفيديو",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "مصور مناسبات في مجمع الهيجاء سنتر مقابل صالة حياة في إربد.",
+  "descriptionEn": "Event photographer in Al-Haija Center, opposite Hayat hall, Irbid.",
+  "offered": null,
+  "services": [
+   {
+    "name": "جلسة تصوير فردية",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة تخرج",
+    "min": 20,
+    "max": 35,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دفتر تخرج مع تصوير",
+    "min": 25,
+    "max": 45,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير تخرج جماعي",
+    "min": 10,
+    "max": 20,
+    "unit": "للشخص"
+   },
+   {
+    "name": "ريل تخرج",
+    "min": 15,
+    "max": 35,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عيد ميلاد",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تغطية حفلات",
+    "min": 60,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير أفراح وفيديو",
+    "min": 190,
+    "max": 450,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "category": "photography",
+  "titleAr": "ستوديو آرت",
+  "titleEn": "Studioart",
+  "area": "دوار الجامعة",
+  "address": "University St, Irbid (دوار الجامعة)",
+  "phone": "0795914941",
+  "mapUrl": "https://www.google.com/maps/place/Studioart/@32.5409367,35.8508027,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76ea567791db:0x65cb9d94af513b42!8m2!3d32.5409367!4d35.8508027!16s%2Fg%2F11hblh9r93?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تغطية حفلات",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "تصوير فوتوغرافي وفيديو عند دوار الجامعة في إربد، متخصص بكتب التخرج منذ 2013.",
+  "descriptionEn": "Photo and video services at University Circle, Irbid, doing graduation books since 2013.",
+  "offered": null,
+  "services": [
+   {
+    "name": "صور رسمية",
+    "min": 3,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة شخصية",
+    "min": 15,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة تخرج",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دفتر تخرج",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عائلي",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير منتجات",
+    "min": 3,
+    "max": 7,
+    "unit": "للصورة"
+   },
+   {
+    "name": "تصوير فيديو إعلاني",
+    "min": 50,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير ريل",
+    "min": 20,
+    "max": 50,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "مونتاج ريل",
+    "min": 10,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصميم بوست",
+    "min": 5,
+    "max": 15,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عقارات",
+    "min": 40,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تغطية حفلات",
+    "min": 60,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "ألبومات صور",
+    "min": 15,
+    "max": 40,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "category": "photography",
+  "titleAr": "مركز إربد للتصوير",
+  "titleEn": "Irbid Photo Center",
+  "area": "شارع الثلاثين",
+  "address": "HV47+M5X, Irbid",
+  "phone": "0780046001",
+  "mapUrl": "https://www.google.com/maps/place/Irbid+Photo+Center/@32.5567338,35.8629741,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76828437b405:0xa4504a9514f0112b!8m2!3d32.5567338!4d35.8629741!16s%2Fg%2F11c2lcryr0?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 150,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تصوير أعراس وفيديو",
+  "capacity": null,
+  "rating": 3.4,
+  "descriptionAr": "مركز تصوير في إربد يفتح يوميا من العاشرة صباحا حتى الحادية عشرة ليلا.",
+  "descriptionEn": "Photo center in Irbid, open daily from 10 am to 11 pm.",
+  "offered": null,
+  "services": [
+   {
+    "name": "صور جواز سفر",
+    "min": 3,
+    "max": 3,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "الصور مع نسخة إلكترونية",
+    "min": 6,
+    "max": 6,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "صور شخصية",
+    "min": 3,
+    "max": 5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "طباعة صور",
+    "min": 0.15,
+    "max": 0.5,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "نقل صور إلى USB",
+    "min": 1,
+    "max": 3,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير حفلات",
+    "min": 50,
+    "max": 120,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير خطوبة",
+    "min": 80,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير أعراس وفيديو",
+    "min": 150,
+    "max": 350,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "مونتاج فيديو",
+    "min": 25,
+    "max": 70,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "category": "photography",
+  "titleAr": "أركاديا ستوديو",
+  "titleEn": "Arkadia Studio",
+  "area": "شارع وصفي التل",
+  "address": "Wasfi Al-Tal St, Irbid",
+  "phone": "0796572823",
+  "mapUrl": "https://www.google.com/maps/place/Arkadia+Studio/@32.5240651,35.8770642,17z/data=!3m1!4b1!4m6!3m5!1s0x151c773b0d442545:0x2e126e6b2c5c3c26!8m2!3d32.5240651!4d35.8770642!16s%2Fg%2F11ydhmmws1?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 120,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تصوير عرس فوتوغرافي",
+  "capacity": null,
+  "rating": 4.0,
+  "descriptionAr": "تصوير للأعراس والمناسبات، ومقر الاستوديو في شارع وصفي التل بمدينة إربد.",
+  "descriptionEn": "Wedding and occasion photography, based on Wasfi Al-Tal Street, Irbid.",
+  "offered": null,
+  "services": [
+   {
+    "name": "تصوير جاهة",
+    "min": 60,
+    "max": 120,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير خطوبة",
+    "min": 100,
+    "max": 200,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عقد قران",
+    "min": 80,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "جلسة عرسان",
+    "min": 50,
+    "max": 120,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تصوير عرس فوتوغرافي",
+    "min": 120,
+    "max": 250,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "عرس صور وفيديو",
+    "min": 190,
+    "max": 470,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "فيديو سينمائي قصير",
+    "min": 70,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "فيديو كرتوني إعلاني بسيط",
+    "min": 50,
+    "max": 200,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "category": "videography",
+  "titleAr": "استوديو أفينيو",
+  "titleEn": "Avenue Studio",
+  "area": "شارع محطة عمان",
+  "address": "Amman Station Street, Irbid",
+  "phone": "0795452099",
+  "mapUrl": "https://www.google.com/maps/place/Avenue+Studio/@32.5320823,35.8672674,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77c15a1dd4b5:0xb9a87fd17c17f22b!8m2!3d32.5320823!4d35.8672674!16s%2Fg%2F11sbvdjjj4?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 120,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تغطية فيديو أساسية، ساعتين",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "إنتاج أفلام وتصوير ومونتاج في شارع محطة عمان بإربد، ومغلق يوم الجمعة.",
+  "descriptionEn": "Film production, photography and editing on Amman Station Street, Irbid. Closed Fridays.",
+  "offered": "تصوير فيديو وريلز ومونتاج وإنتاج مرئي، خصم حتى 40% على باقات الريلز (16/07/2026، استمراره مش مؤكد)",
+  "services": [
+   {
+    "name": "باقة أساسية: ساعتين، كاميرا، فيديو مختصر",
+    "min": 120,
+    "max": 180,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "باقة متوسطة: 4 ساعات، كاميرتين، برومو",
+    "min": 200,
+    "max": 300,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "باقة متقدمة: 6 ساعات، فيديو كامل وبرومو وريلز",
+    "min": 320,
+    "max": 450,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "برومو مستقل",
+    "min": 40,
+    "max": 85,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ريلز واحد",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "3 ريلز",
+    "min": 50,
+    "max": 95,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فيديو خطوبة",
+    "min": 80,
+    "max": 160,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة تصوير إضافية",
+    "min": 30,
+    "max": 50,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "درون (إذا توفر)",
+    "min": 60,
+    "max": 120,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "category": "videography",
+  "titleAr": "تسجيلات الجمل للإنتاج الفني (المخرج صقر الجمل)",
+  "titleEn": "Al Jamal Productions (Saqr Al Jamal)",
+  "area": "شارع الملك فيصل",
+  "address": "شارع الملك فيصل، إربد",
+  "phone": "0786825794",
+  "mapUrl": "https://www.google.com/maps/place/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D9%85%D9%84+%D9%84%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC+%D8%A7%D9%84%D9%81%D9%86%D9%8A+%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D8%AC+%D8%B5%D9%82%D8%B1+%D8%A7%D9%84%D8%AC%D9%85%D9%84%E2%80%AD/data=!4m7!3m6!1s0x151c77a4ce4dc02f:0x4398ff0800f329d1!8m2!3d32.556885!4d35.839419!16s%2Fg%2F11ty25x2gz!19sChIJL8BNzqR3HBUR0SnzAAj_mEM?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 130,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تغطية فيديو أساسية، 3 ساعات",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "تصوير فيديو للأعراس والمناسبات في شارع الملك فيصل بإربد، ومتاح على مدار الساعة.",
+  "descriptionEn": "Video filming for weddings and occasions on King Faisal Street, Irbid; listed as open 24 hours.",
+  "offered": "تصوير أعراس وسهرات وزفات، فيديو وفوتو ودرون ومونتاج",
+  "services": [
+   {
+    "name": "باقة أساسية: 3 ساعات، كاميرا، مونتاج أساسي",
+    "min": 130,
+    "max": 200,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "باقة متوسطة: 4–5 ساعات، كاميرتين، برومو",
+    "min": 220,
+    "max": 350,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "باقة كبيرة: 6–8 ساعات، 3 كاميرات، مونتاج كامل",
+    "min": 350,
+    "max": 550,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير سهرة العريس",
+    "min": 100,
+    "max": 200,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير الزفة فقط",
+    "min": 60,
+    "max": 120,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "برومو",
+    "min": 40,
+    "max": 90,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "درون",
+    "min": 60,
+    "max": 130,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ريلز واحد",
+    "min": 20,
+    "max": 45,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "3 ريلز",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فيديو خطوبة",
+    "min": 90,
+    "max": 180,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كاميرا إضافية",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية",
+    "min": 30,
+    "max": 60,
+    "unit": "للساعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "category": "studios",
+  "titleAr": "سناب شوت استوديو",
+  "titleEn": "Snapshot Studio",
+  "area": "شارع الجامعة",
+  "address": "داخل مجمع النادي العربي، الطابق الأرضي، شارع الجامعة، إربد",
+  "phone": "0788824222",
+  "mapUrl": "https://www.google.com/maps/place/Snapshot/@32.5404838,35.8515398,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7747efb568b1:0x3e6d1f1519930a15!8m2!3d32.5404838!4d35.8515398!16s%2Fg%2F11fd74gjhj?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 40,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان (توفر الخدمة مش مؤكد)",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "استوديو تصوير في الطابق الأرضي من مجمع النادي العربي بشارع الجامعة في إربد.",
+  "descriptionEn": "Photo studio on the ground floor of the Arab Club complex on University Street, Irbid.",
+  "offered": "تصوير وتأجير وبيع وصيانة معدات التصوير",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 40,
+    "max": 80,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 30,
+    "max": 60,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 50,
+    "max": 90,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم صغير",
+    "min": 20,
+    "max": 35,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم كبير",
+    "min": 35,
+    "max": 60,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 1,
+    "max": 2,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "category": "studios",
+  "titleAr": "موناليزا للتصوير",
+  "titleEn": "Monaliza Photo Studio",
+  "area": "شارع الجامعة",
+  "address": "GVQ2+PGX, University St, Irbid",
+  "phone": "0795521131",
+  "mapUrl": "https://www.google.com/maps/place/Monaliza+Photo+Studio/@32.5393641,35.8513528,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7720316e5dc5:0xe86e193dbece646f!8m2!3d32.5393641!4d35.8513528!16s%2Fg%2F11gm9_l2bx?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 50,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان",
+  "capacity": null,
+  "rating": 3.8,
+  "descriptionAr": "استوديو تصوير فوتوغرافي يقع في شارع الجامعة بمدينة إربد.",
+  "descriptionEn": "Photography studio located on University Street in Irbid.",
+  "offered": "استوديو تصوير فوتوغرافي",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 50,
+    "max": 100,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 35,
+    "max": 70,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة عرسان مع ألبوم",
+    "min": 85,
+    "max": 145,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 65,
+    "max": 120,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم 20×30 سم",
+    "min": 25,
+    "max": 45,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم 30×30 سم",
+    "min": 40,
+    "max": 70,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 1,
+    "max": 3,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "category": "studios",
+  "titleAr": "كرييتيف ستوديو",
+  "titleEn": "Creative Studio",
+  "area": "شارع الجامعة",
+  "address": "University St, Irbid",
+  "phone": "0795373779",
+  "mapUrl": "https://www.google.com/maps/place/Creative/@32.5379182,35.8512899,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7703b8f63ba7:0x9d15c358e2dcdc59!8m2!3d32.5379182!4d35.8512899!16s%2Fg%2F11h8040vzz?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "استوديو تصوير في شارع الجامعة بإربد، دوامه من 10 صباحا حتى 10 مساء، والجمعة من 4 عصرا.",
+  "descriptionEn": "Photo studio on University Street in Irbid, open 10 am to 10 pm, and from 4 pm on Fridays.",
+  "offered": "تصوير فوتوغرافي",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 60,
+    "max": 120,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 40,
+    "max": 80,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة عرسان مع ألبوم",
+    "min": 100,
+    "max": 175,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 75,
+    "max": 140,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم عادي",
+    "min": 30,
+    "max": 50,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم فاخر",
+    "min": 50,
+    "max": 85,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة داخلية وخارجية",
+    "min": 110,
+    "max": 190,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 1.5,
+    "max": 3,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "category": "studios",
+  "titleAr": "ستوديو سيليا",
+  "titleEn": "Silia Studio",
+  "area": "شارع الحصن",
+  "address": "مجمع الشرع والرمحي، شارع الحصن، إربد",
+  "phone": "0778981761",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88+%D8%B3%D9%8A%D9%84%D9%8A%D8%A7%E2%80%AD/data=!4m7!3m6!1s0x151c77ee978213cf:0xcf627dea2e9c2e7b!8m2!3d32.5498791!4d35.8533198!16s%2Fg%2F11zcjh9dl1!19sChIJzxOCl-53HBURey6cLup9Ys8?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 45,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "استوديو تصوير في مجمع الشرع والرمحي على شارع الحصن في إربد.",
+  "descriptionEn": "Photo studio in the Al-Sharaa and Al-Rumhi complex on Al-Hosn Street, Irbid.",
+  "offered": "تصوير فوتوغرافي",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 45,
+    "max": 90,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 30,
+    "max": 65,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة عرسان مع ألبوم",
+    "min": 75,
+    "max": 140,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 60,
+    "max": 110,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم صغير",
+    "min": 20,
+    "max": 40,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم كبير",
+    "min": 35,
+    "max": 65,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 1,
+    "max": 2.5,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "category": "studios",
+  "titleAr": "استديو تصوير H96",
+  "titleEn": "H96 Studio",
+  "area": "شارع البتراء",
+  "address": "GVQJ+9J6, Petra Street, Irbid",
+  "phone": "0777162749",
+  "mapUrl": "https://www.google.com/maps/place/H96+Studio/@32.5383317,35.8815609,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77c81a583db7:0xe269dcea020d8e3a!8m2!3d32.5383317!4d35.8815609!16s%2Fg%2F11y69r902b?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 70,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان",
+  "capacity": null,
+  "rating": 3.9,
+  "descriptionAr": "استوديو للتصوير الشخصي وطباعة الصور في شارع البتراء بإربد، ومغلق يوم الجمعة.",
+  "descriptionEn": "Studio for personal photos and photo printing on Petra Street, Irbid. Closed Fridays.",
+  "offered": "استوديو تصوير وفيديو",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 70,
+    "max": 140,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 45,
+    "max": 90,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة عرسان مع ألبوم",
+    "min": 110,
+    "max": 200,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 85,
+    "max": 160,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم عادي",
+    "min": 30,
+    "max": 55,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم فاخر",
+    "min": 55,
+    "max": 100,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة داخلية وخارجية",
+    "min": 130,
+    "max": 220,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ريلز قصير للجلسة",
+    "min": 20,
+    "max": 45,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 2,
+    "max": 4,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "category": "studios",
+  "titleAr": "ستوديو سالي",
+  "titleEn": "Sally Studio",
+  "area": "شارع عبد القادر التل",
+  "address": "شارع عبد القادر التل، إربد",
+  "phone": "0792932193",
+  "mapUrl": "https://www.google.com/maps/place/Sally+studio/data=!4m7!3m6!1s0x151c773bb9bb0d6d:0x46c3cf87c8e90add!8m2!3d32.5419654!4d35.8539501!16s%2Fg%2F11hhnq_mf_!19sChIJbQ27uTt3HBUR3QrpyIfPw0Y?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 50,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "جلسة تصوير عرسان",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "استوديو تصوير في شارع عبد القادر التل بإربد، يفتح يوميا من التاسعة صباحا والجمعة من الظهر.",
+  "descriptionEn": "Photo studio on Abdul Qader Al-Tal Street in Irbid, open daily from 9 am and Fridays from noon.",
+  "offered": "استوديو تصوير",
+  "services": [
+   {
+    "name": "جلسة عرسان",
+    "min": 50,
+    "max": 105,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة خطوبة",
+    "min": 35,
+    "max": 75,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جلسة عرسان مع ألبوم",
+    "min": 85,
+    "max": 155,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصوير خارجي",
+    "min": 65,
+    "max": 125,
+    "unit": "للجلسة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم صغير",
+    "min": 25,
+    "max": 45,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "ألبوم فاخر",
+    "min": 45,
+    "max": 80,
+    "unit": "للألبوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "تعديل صورة إضافية",
+    "min": 1,
+    "max": 3,
+    "unit": "للصورة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "category": "dresses",
+  "titleAr": "أنجل برايد بوتيك",
+  "titleEn": "Angel Bride Boutique",
+  "area": "مجمع عمان الجديد",
+  "address": "دوار صالة حياة إربد، مجمع الحاج سامي خصاونة، الطابق الثالث، مكتب 203، إربد",
+  "phone": "0790333988",
+  "mapUrl": "https://www.google.com/maps/place/Angel+Bride+Boutique/data=!4m7!3m6!1s0x151c77862eb2c0ad:0xfbadfc3451599a11!8m2!3d32.5319023!4d35.86594!16s%2Fg%2F11nwryr66h!19sChIJrcCyLoZ3HBUREZpZUTT8rfs?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 200,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "بوتيك فساتين زفاف وخطوبة في إربد، قرب دوار صالة حياة إربد، الطابق الثالث.",
+  "descriptionEn": "Bridal boutique in Irbid for wedding and engagement dresses, near the Hayat Irbid hall roundabout, third floor.",
+  "offered": "بيع وتأجير فساتين الزفاف والسهرة، مسكات ورد، إكسسوارات أعراس ومناسبات، بكج العروس",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 200,
+    "max": 400,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 80,
+    "max": 150,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 30,
+    "max": 70,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "شراء فستان زفاف",
+    "min": 500,
+    "max": 900,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "category": "dresses",
+  "titleAr": "أزياء أسعد",
+  "titleEn": "ASAD Fashion",
+  "area": "شارع الملك عبدالله الثاني (شارع الحصن)",
+  "address": "King Abdulla Bin Al-Hussain Street, Irbid",
+  "phone": "0797005551",
+  "mapUrl": "https://www.google.com/maps/place/ASAD+Fashion/data=!4m7!3m6!1s0x151c76976a310417:0x84836d3bc891f4ac!8m2!3d32.5493558!4d35.8536673!16s%2Fg%2F11bzsgrgb3!19sChIJFwQxapd2HBURrPSRyDttg4Q?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 250,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "محل في شارع الحصن بإربد منذ عام 1990 لفساتين الزفاف والخطوبة والسهرة، للبيع أو الإيجار.",
+  "descriptionEn": "Shop on Al-Husn Street in Irbid, established 1990, offering wedding, engagement and evening dresses for sale or rent.",
+  "offered": "زفاف، خطوبة، سهرة، بيع، تأجير، تفصيل، تطريز يدوي، تعديلات، مقاسات كبيرة، قفاطين، إكسسوارات، بيجامات ولانجري",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 250,
+    "max": 450,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 80,
+    "max": 180,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 30,
+    "max": 80,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "شراء فستان زفاف",
+    "min": 500,
+    "max": 1000,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "category": "dresses",
+  "titleAr": "آيلا لفساتين الزفاف",
+  "titleEn": "Ayla Bridal Boutique",
+  "area": "شارع أبو راشد / وصفي التل",
+  "address": "شارع أبو راشد، الشناق سنتر، الطابق الأول، إربد",
+  "phone": "0797953788",
+  "mapUrl": "https://www.google.com/maps/place/Ayla+Bridal+Boutique/@32.5216895,35.8735143,17z/data=!3m1!4b1!4m6!3m5!1s0x151c770ee3120f67:0x2bd1be24e535ee2a!8m2!3d32.5216895!4d35.8735143!16s%2Fg%2F11x93n352p?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 250,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 4.9,
+  "descriptionAr": "بوتيك لفساتين الزفاف وإكسسوارات العروس في إربد، شارع أبو راشد، الشناق سنتر، الطابق الأول.",
+  "descriptionEn": "Bridal boutique in Irbid offering wedding gowns and accessories, on Abu Rashid Street, Al-Shannaq Center, first floor.",
+  "offered": "فساتين زفاف كلاسيكية وعصرية، تصاميم يدوية، ضبط المقاسات، طرح وإكسسوارات عرائس",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 250,
+    "max": 500,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "category": "dresses",
+  "titleAr": "فساتين الدانة",
+  "titleEn": "Al Dana Dresses",
+  "area": "الحي الشرقي",
+  "address": "الحي الشرقي قرب مخابز السنبلة، إربد",
+  "phone": "0785634444",
+  "mapUrl": "https://www.google.com/maps/place/%D9%81%D8%B3%D8%A7%D8%AA%D9%8A%D9%86+%D8%A7%D9%84%D8%AF%D8%A7%D9%86%D8%A9%E2%80%AD/data=!4m7!3m6!1s0x151c75001ea5a59f:0x57320fb304952b88!8m2!3d32.5720574!4d35.8806221!16s%2Fg%2F11xf44q8dw!19sChIJn6WlHgB1HBURiCuVBLMPMlc?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان خطوبة",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "فساتين سهرات وحفلات للإيجار أو البيع في الحي الشرقي بإربد قرب مخابز السنبلة.",
+  "descriptionEn": "Evening and party dresses for rent or sale in Irbid’s eastern district, near Al-Sunbula Bakery.",
+  "offered": "إيجار وبيع قطع مختارة، خطوبة، عقد قران، سهرة، محجبات، مقاسات كبيرة، فساتين ناعمة، إكسسوارات، توصيل",
+  "services": [
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 60,
+    "max": 150,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 25,
+    "max": 60,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "category": "dresses",
+  "titleAr": "زركشات للفساتين",
+  "titleEn": "Zarkashat Dresses",
+  "area": "شارع الحصن",
+  "address": "منطقة شارع الحصن، إربد",
+  "phone": "0797077973",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B2%D8%B1%D9%83%D8%B4%D8%A7%D8%AA+%D9%84%D9%84%D9%81%D8%B3%D8%A7%D8%AA%D9%8A%D9%86%E2%80%AD/@32.5523935,35.8522414,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76984dcd4449:0x494e47c52a5f8b!8m2!3d32.5523935!4d35.8522414!16s%2Fg%2F11b_2f03fk?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 200,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 4.2,
+  "descriptionAr": "متجر فساتين زفاف وفساتين سهرة في إربد، بدون فروع أخرى حسب صفحته.",
+  "descriptionEn": "Shop for wedding gowns and evening dresses in Irbid; its page says it has no other branches.",
+  "offered": "زفاف، سهرة، فساتين تركية، تأجير، بيع، تصميم حسب الطلب، أول لبسة",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 200,
+    "max": 400,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 60,
+    "max": 150,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 25,
+    "max": 60,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "category": "dresses",
+  "titleAr": "ميوز بوتيك",
+  "titleEn": "Muse Boutique",
+  "area": "شارع وصفي التل",
+  "address": "شارع وصفي التل، مجمع أبو زيد، إربد",
+  "phone": "0795170204",
+  "mapUrl": "https://www.google.com/maps/place/Muse+boutique/@32.5216232,35.8719163,17z/data=!3m1!4b1!4m6!3m5!1s0x151c770040ac4ecf:0x360cc9ac60ec6eb!8m2!3d32.5216232!4d35.8719163!16s%2Fg%2F11x62yljtv?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 250,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف (توفر الإيجار مش مؤكد)",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "بوتيك فساتين في شارع وصفي التل بإربد، داخل مجمع أبو زيد.",
+  "descriptionEn": "Dress boutique on Wasfi Al-Tal Street in Irbid, in the Abu Zaid Complex.",
+  "offered": "فساتين وموديلات عرائس ومناسبات (تفاصيل الخدمات المنشورة محدودة)",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 250,
+    "max": 450,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "category": "dresses",
+  "titleAr": "رويال برايد هاوس",
+  "titleEn": "Royal Bride House",
+  "area": "شارع الحصن",
+  "address": "شارع الحصن، إربد",
+  "phone": "0788722293",
+  "mapUrl": "https://www.google.com/maps/place/Royal+bride+house/data=!4m7!3m6!1s0x151c7726e651f877:0x136fda3723403b2d!8m2!3d32.5518994!4d35.8521623!16s%2Fg%2F11yf77yl11!19sChIJd_hR5iZ3HBURLTtAIzfabxM?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 300,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "محل فساتين زفاف وتأجير فساتين في شارع الحصن بإربد.",
+  "descriptionEn": "Wedding dress and dress rental shop on Al-Husn Street in Irbid.",
+  "offered": "زفاف وسهرة فاخرة، بيع، إيجار، تفصيل، تطريز وشك يدوي، دانتيل وتصاميم حصرية، شحن دولي",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 300,
+    "max": 600,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 100,
+    "max": 200,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 40,
+    "max": 100,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "شراء فستان زفاف",
+    "min": 600,
+    "max": 1200,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "category": "dresses",
+  "titleAr": "دايموند برايد",
+  "titleEn": "Diamond Bride",
+  "area": "شارع وصفي التل",
+  "address": "بجانب هيدروجين، مجمع لوسيل، إربد",
+  "phone": "0787256927",
+  "mapUrl": "https://www.google.com/maps/place/Diamond+Bride/@32.5204757,35.8711854,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77004616cb01:0xa98ee36370959a69!8m2!3d32.5204757!4d35.8711854!16s%2Fg%2F11wx27vdnf?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 250,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "إيجار فستان زفاف",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "محل لتأجير فساتين الزفاف في إربد ضمن منطقة شارع وصفي التل، مجمع لوسيل.",
+  "descriptionEn": "Wedding dress rental shop in Irbid, in the Lucille Complex near Wasfi Al-Tal Street.",
+  "offered": "زفاف، خطوبة، سهرة، إكسسوارات، فساتين متعددة الإطلالات، بكجات مكياج وشعر",
+  "services": [
+   {
+    "name": "إيجار فستان زفاف",
+    "min": 250,
+    "max": 500,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان خطوبة",
+    "min": 100,
+    "max": 200,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "إيجار فستان سهرة",
+    "min": 40,
+    "max": 90,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "category": "menswear",
+  "titleAr": "دراوشة",
+  "titleEn": "Darawsheh Fashion",
+  "area": "طريق حوارة - إشارة الدراوشة",
+  "address": "طريق حوارة، إشارة الدراوشة، إربد",
+  "phone": "027251041",
+  "mapUrl": "https://www.google.com/maps/place/Darawsheh+Fashion/data=!4m7!3m6!1s0x151c77d6f793c179:0x6d40865864b8951c!8m2!3d32.544787!4d35.8744733!16s%2Fg%2F11g0l3b_nq!19sChIJecGT99Z3HBURHJW4ZFiGQG0?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 110,
+  "pricingType": "STARTING_FROM",
+  "approximate": false,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 3.9,
+  "descriptionAr": "دراوشة محل ألبسة رجالية على طريق حوارة في إربد، يعرض البدلات والتكسيدو والألبسة الرجالية.",
+  "descriptionEn": "Darawsheh is a menswear store on Huwara Road in Irbid offering suits, tuxedos and men's clothing.",
+  "offered": "بدلات عرسان وتوكسيدو وبدلات صوف وبليزرات وأحذية وملابس شبابية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 60,
+    "max": 85,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 75,
+    "max": 100,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة توكسيدو",
+    "min": 100,
+    "max": 100,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 110,
+    "max": 110,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بكج بليزر وقميص وبنطلون",
+    "min": 65,
+    "max": 65,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بكج البليزر (عرض سابق)",
+    "min": 55,
+    "max": 55,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "حذاء رجالي",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "حذاء جلد طبيعي",
+    "min": 35,
+    "max": 35,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "جاكيت جلد",
+    "min": 30,
+    "max": 30,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بنطلونان جينز أو كتان (عرض سابق)",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "category": "menswear",
+  "titleAr": "براند ون",
+  "titleEn": "Brand One",
+  "area": "شارع الأمير حسن",
+  "address": "شارع الأمير حسن، غرب دوار الثقافة، إربد",
+  "phone": "0775070700",
+  "mapUrl": "https://www.google.com/maps/place/BRAND+ONE/data=!4m7!3m6!1s0x151c77f682344ae3:0x914b9b5a37d49c4f!8m2!3d32.538554!4d35.8755122!16s%2Fg%2F11hdzhvlhp!19sChIJ40o0gvZ3HBURT5zUN1qbS5E?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 110,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 4.5,
+  "descriptionAr": "محل ملابس رجالية في شارع الأمير حسن بإربد قرب دوار الثقافة، يبيع البدلات والقمصان والبناطيل.",
+  "descriptionEn": "Men's clothing store on Prince Hassan Street in Irbid near the Culture Roundabout, selling suits, shirts and trousers.",
+  "offered": "بدلات، جاكيتات ومعاطف، كاجوال، أحذية وجوارب وقبعات وإكسسوارات، توصيل للمحافظات",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 60,
+    "max": 90,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 75,
+    "max": 110,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة توكسيدو",
+    "min": 90,
+    "max": 130,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 110,
+    "max": 160,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بليزر",
+    "min": 30,
+    "max": 50,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص",
+    "min": 12,
+    "max": 25,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون",
+    "min": 15,
+    "max": 30,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء",
+    "min": 20,
+    "max": 40,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حزام",
+    "min": 7,
+    "max": 15,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ربطة عنق",
+    "min": 5,
+    "max": 15,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كبك",
+    "min": 5,
+    "max": 15,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "محفظة",
+    "min": 10,
+    "max": 20,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "category": "menswear",
+  "titleAr": "لافاميليا - إربد سيتي سنتر",
+  "titleEn": "LAFAMILIA Irbid City Center",
+  "area": "إربد سيتي سنتر",
+  "address": "إربد سيتي سنتر، الطابق الأول، شارع الأمير حسن، إربد",
+  "phone": "0790650634",
+  "mapUrl": "https://www.google.com/maps/place/La+Familia+Irbid+city+center/@32.5357486,35.8653357,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77a39b705d6b:0x119ceb2378201cd1!8m2!3d32.5357486!4d35.8653357!16s%2Fg%2F11w3_fpx77?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 110,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "متجر أزياء عائلي أردني، فرعه في إربد سيتي سنتر، ويبيع بدلات رسمية رجالية من قطعتين بأسعار معلنة على موقعه.",
+  "descriptionEn": "Jordanian family fashion store in Irbid City Center, selling men's two-piece formal suits with prices published online.",
+  "offered": "محل ملابس عائلي: بدلات رجالية، قمصان، بناطيل، أحذية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 55,
+    "max": 69.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 110,
+    "max": 145,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة وقميص أبيض وحذاء رسمي (بالسعر العادي)",
+    "min": 98.5,
+    "max": 113.45,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة قطعتين، موديلات أخرى",
+    "min": 65,
+    "max": 65,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة قطعتين، فئة أعلى",
+    "min": 69.95,
+    "max": 69.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص أبيض سادة",
+    "min": 18.5,
+    "max": 18.5,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص مخطط",
+    "min": 14.95,
+    "max": 14.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص كاروهات",
+    "min": 15.95,
+    "max": 15.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون سادة",
+    "min": 17.5,
+    "max": 17.5,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون رجالي",
+    "min": 15,
+    "max": 19.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء جلد رسمي",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء جلد رسمي بعد الخصم",
+    "min": 20,
+    "max": 20,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جزمة جلد",
+    "min": 29.95,
+    "max": 29.95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "category": "menswear",
+  "titleAr": "كلاسيك للرجال",
+  "titleEn": "Classic for Men",
+  "area": "شارع الأمير حسن",
+  "address": "شارع الأمير حسن، إربد",
+  "phone": "0787099906",
+  "mapUrl": "https://www.google.com/maps/place/Classic+for+men/@32.5388091,35.8754583,17z/data=!3m1!4b1!4m6!3m5!1s0x151c772e91299787:0x821fb4db5ae80968!8m2!3d32.5388091!4d35.8754583!16s%2Fg%2F11gnsqyxd2?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 120,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "محل ملابس رجالية في شارع الأمير حسن بإربد، يعرض البدلات والقمصان والبناطيل والأحذية وله موقع خاص.",
+  "descriptionEn": "Menswear shop on Prince Hasan Street, Irbid, carrying suits, shirts, trousers and shoes, with its own website.",
+  "offered": "ألبسة رجالية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 65,
+    "max": 100,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 80,
+    "max": 120,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة توكسيدو",
+    "min": 100,
+    "max": 150,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 120,
+    "max": 180,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بليزر",
+    "min": 35,
+    "max": 60,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص رسمي",
+    "min": 15,
+    "max": 30,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون رسمي",
+    "min": 20,
+    "max": 35,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء رسمي",
+    "min": 25,
+    "max": 45,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "category": "menswear",
+  "titleAr": "ملبوسات شنب",
+  "titleEn": "Shanab Menswear",
+  "area": "شارع الملك عبدالله بن الحسين",
+  "address": "شارع الملك عبدالله بن الحسين، إربد",
+  "phone": "0785490636",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D9%84%D8%A8%D9%88%D8%B3%D8%A7%D8%AA+%D8%B4%D9%86%D8%A8%E2%80%AD/data=!4m7!3m6!1s0x151c77fe31743f7f:0x84c1eb9700125a15!8m2!3d32.5497641!4d35.8534427!16s%2Fg%2F11lrp6z99s!19sChIJfz90Mf53HBURFVoSAJfrwYQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 65,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل (توفر بدلات الأعراس مش مؤكد)",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "محل ملابس رجالية في إربد على شارع الملك عبدالله بن الحسين.",
+  "descriptionEn": "Menswear shop on King Abdullah bin Al-Hussein Street in Irbid.",
+  "offered": "ألبسة وأحذية وتشكيلات موسمية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 35,
+    "max": 60,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 45,
+    "max": 75,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 65,
+    "max": 100,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص",
+    "min": 7,
+    "max": 15,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون",
+    "min": 10,
+    "max": 20,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء",
+    "min": 12,
+    "max": 25,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "جاكيت",
+    "min": 15,
+    "max": 35,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "category": "menswear",
+  "titleAr": "العوادين",
+  "titleEn": "Al Awadeen",
+  "area": "شارع الملك عبدالله بن الحسين",
+  "address": "شارع الملك عبدالله بن الحسين، إربد",
+  "phone": "027244315",
+  "mapUrl": "https://www.google.com/maps/place/Al+Awadeen/@32.5491287,35.8537903,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7696d6df58af:0x65af5ca4181b664b!8m2!3d32.5491287!4d35.8537903!16s%2Fg%2F11f53ng9n0?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 95,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 4.1,
+  "descriptionAr": "محل أزياء رجالية في إربد، وواجهته بتعرض بدلات رسمية.",
+  "descriptionEn": "Men's fashion shop in Irbid with formal suits on display.",
+  "offered": "أزياء رجالية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 50,
+    "max": 80,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 65,
+    "max": 95,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة توكسيدو",
+    "min": 80,
+    "max": 120,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 95,
+    "max": 145,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بليزر",
+    "min": 25,
+    "max": 45,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص",
+    "min": 12,
+    "max": 22,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بنطلون",
+    "min": 15,
+    "max": 30,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء",
+    "min": 20,
+    "max": 35,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "category": "menswear",
+  "titleAr": "توكسيدو إربد",
+  "titleEn": "Toxido Irbid",
+  "area": "شارع الملك عبدالله بن الحسين",
+  "address": "شارع الملك عبدالله بن الحسين، إربد",
+  "phone": "0799424500",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D9%84%D8%A8%D9%88%D8%B3%D8%A7%D8%AA+%D8%AA%D9%88%D9%83%D8%B3%D9%8A%D8%AF%D9%88+%D8%A7%D8%B1%D8%A8%D8%AF%E2%80%AD/data=!4m7!3m6!1s0x151c775c0cd79e81:0x943ca12624fcb990!8m2!3d32.5519678!4d35.851895!16s%2Fg%2F11fqxw1lqx!19sChIJgZ7XDFx3HBURkLn8JCahPJQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 90,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "طقم عريس كامل",
+  "capacity": null,
+  "rating": 3.6,
+  "descriptionAr": "محل ملابس رجالية في إربد على شارع الملك عبدالله بن الحسين، بعرض بدلات رسمية.",
+  "descriptionEn": "Menswear shop on King Abdullah bin Al-Hussein Street, Irbid, displaying formal suits.",
+  "offered": "ملابس رجالية",
+  "services": [
+   {
+    "name": "بدلة رسمية",
+    "min": 45,
+    "max": 75,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة 3 قطع",
+    "min": 60,
+    "max": 90,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بدلة توكسيدو",
+    "min": 70,
+    "max": 110,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "طقم عريس كامل",
+    "min": 90,
+    "max": 140,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قميص رسمي",
+    "min": 10,
+    "max": 20,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فيست",
+    "min": 12,
+    "max": 25,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حذاء رسمي",
+    "min": 20,
+    "max": 35,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "category": "beauty-makeup",
+  "titleAr": "صالون وبوتيك بوب - فرع إربد",
+  "titleEn": "BOB Beauty Lounge & Bridal Boutique Irbid",
+  "area": "شارع الملك عبدالله الثاني",
+  "address": "شارع الملك عبدالله الثاني، قرب إشارة اليوسفي، مقابل مسجد المختار، إربد",
+  "phone": "0790100015",
+  "mapUrl": "https://www.google.com/maps/place/BOB+Beauty+Lounge+And+Bridal+Boutique+Irbid+-+%D8%B5%D8%A7%D9%84%D9%88%D9%86+%D9%88%D8%A8%D9%88%D8%AA%D9%8A%D9%83+%D8%A8%D9%88%D8%A8+%D9%81%D8%B1%D8%B9+%D8%A7%D8%B1%D8%A8%D8%AF%E2%80%AD/@32.5297901,35.8677323,17z/data=!3m1!4b1!4m6!3m5!1s0x151c778a1eeafa4b:0x1bfcd899f1a50c44!8m2!3d32.5297901!4d35.8677323!16s%2Fg%2F11j7db07_2?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 200,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "صالون تجميل وبوتيك عرائس في شارع الملك عبدالله الثاني بإربد، يقدم المكياج والشعر وتجهيز العرائس.",
+  "descriptionEn": "Beauty salon and bridal boutique on King Abdullah II Street in Irbid, offering makeup, hair and bridal preparation.",
+  "offered": "تجهيز عروس مع فستان وجاكيت وطرحة، حجز بوصل مفتوح واختيار الفستان لاحقاً، صبغات وشعر، أظافر، تجهيز مناسبات",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 200,
+    "max": 300,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "البكج الذهبي للعروس مع الفستان",
+    "min": 350,
+    "max": 350,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بكج VIP للعروس مع الفستان",
+    "min": 500,
+    "max": 500,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 100,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 40,
+    "max": 65,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج سهرة",
+    "min": 25,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تسريحة",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بكج التخرج",
+    "min": 30,
+    "max": 50,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "category": "beauty-makeup",
+  "titleAr": "فارفارا بيوتي سنتر",
+  "titleEn": "Varvara Beauty Center",
+  "area": "شارع وصفي التل",
+  "address": "شارع وصفي التل، إربد",
+  "phone": "0797595881",
+  "mapUrl": "https://www.google.com/maps/place/Varvara+Beauty+Center/@32.5253924,35.8777197,17z/data=!3m1!4b1!4m6!3m5!1s0x151c777f21d1d49b:0xe28d3afd15ac826c!8m2!3d32.5253924!4d35.8777197!16s%2Fg%2F11scr3_3kh?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 200,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "مركز تجميل وعناية في شارع وصفي التل بإربد، يقدم خدمات الشعر والمكياج والعناية بالبشرة والسبا.",
+  "descriptionEn": "Beauty and wellness center on Wasfi Al-Tal Street in Irbid with hair, makeup, skin care and spa services.",
+  "offered": "عرائس، ليزر، جلدية وتجميل طبي، إزالة زوائد جلدية، واكس، علاجات شعر، سبا ومساج، قسم رجال، متجر منتجات تجميل",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 200,
+    "max": 350,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 100,
+    "max": 160,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 45,
+    "max": 70,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حمام مغربي للعروس",
+    "min": 30,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مساج",
+    "min": 25,
+    "max": 50,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مساج لمفاوي",
+    "min": 35,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تنظيف بشرة",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ليزر جسم كامل",
+    "min": 35,
+    "max": 70,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ليزر وجه",
+    "min": 7,
+    "max": 15,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "إزالة تاتو بالليزر (للجلسة)",
+    "min": 25,
+    "max": 75,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فراكشنال ليزر",
+    "min": 50,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بوتوكس للوجه",
+    "min": 85,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تركيب أظافر جل",
+    "min": 30,
+    "max": 50,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "category": "beauty-makeup",
+  "titleAr": "روزيت للسيدات",
+  "titleEn": "Rosette Salon for Women",
+  "area": "شارع السينما",
+  "address": "شارع عبدو يغمور (السينما)، بجانب سوق الغرايبة، إربد",
+  "phone": "027240817",
+  "mapUrl": "https://www.google.com/maps/place/Rosette+Salon+for+Women/@32.5551753,35.8509814,17z/data=!3m1!4b1!4m6!3m5!1s0x151c760e307e6aab:0x50f49b6e711c6933!8m2!3d32.5551753!4d35.8509814!16s%2Fg%2F11c1xm7ycc?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 150,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بكج عروس مع فستان",
+  "capacity": null,
+  "rating": 4.0,
+  "descriptionAr": "صالون سيدات في وسط إربد بشارع السينما، يقدم خدمات الشعر والمكياج وتجهيز العرائس.",
+  "descriptionEn": "Ladies salon on Cinema Street in central Irbid offering hair, makeup and bridal preparation.",
+  "offered": "تجهيز عرائس مع فستان وتاج وطرحة، تسريحة، مكياج، بدي فاونديشن، مناكير، رموش، تنظيف بشرة، حمام عروس، شعر وبشرة وأظافر",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 100,
+    "max": 180,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بكج العروس الدرجة الثانية (مع فستان)",
+    "min": 150,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "بكج العروس الدرجة الأولى (مع فستان)",
+    "min": 300,
+    "max": 300,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "بكج العروس VIP (مع فستان)",
+    "min": 400,
+    "max": 400,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 75,
+    "max": 120,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 30,
+    "max": 50,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بديكير ومنكير ومساج (عرض سابق)",
+    "min": 25,
+    "max": 25,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "category": "beauty-makeup",
+  "titleAr": "ديفا بيوتي سنتر",
+  "titleEn": "Diva Beauty Center & Salon",
+  "area": "إربد سيتي سنتر",
+  "address": "إربد سيتي سنتر، شارع الأمير حسن، إربد",
+  "phone": "0799977333",
+  "mapUrl": "https://www.google.com/maps/place/Diva+Beauty+Center+%26+Salon/@32.5356968,35.8651431,17z/data=!3m1!4b1!4m6!3m5!1s0x151c770de9d0f001:0x492049823bc5f301!8m2!3d32.5356968!4d35.8651431!16s%2Fg%2F11fjzvst61?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 150,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان",
+  "capacity": null,
+  "rating": 4.0,
+  "descriptionAr": "صالون ومركز تجميل في إربد سيتي سنتر يقدم المكياج والشعر والأظافر والحمام المغربي وقسماً للعرائس.",
+  "descriptionEn": "Salon in Irbid City Center offering makeup, hair, nails, Moroccan bath and a bridal section.",
+  "offered": "مكياج، رفع شعر، حمام مغربي، أظافر، سكر، ليزر، عناية بالبشرة، تفتيح ونضارة، بكجات خريجات ومرافقات",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 150,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تجهيز عروس مع فستان",
+    "min": 200,
+    "max": 200,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 80,
+    "max": 130,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 35,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "علاج GK شعر قصير",
+    "min": 100,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "علاج GK شعر متوسط",
+    "min": 140,
+    "max": 140,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "علاج GK شعر طويل",
+    "min": 180,
+    "max": 180,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "category": "beauty-makeup",
+  "titleAr": "صالون وبوتيك لجين سعد الدين - إربد",
+  "titleEn": "Lujain Saad Al Deen Irbid",
+  "area": "شارع وصفي التل",
+  "address": "شارع وصفي التل، إربد",
+  "phone": "0780259555",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B5%D8%A7%D9%84%D9%88%D9%86+%D9%88%D8%A8%D9%88%D8%AA%D9%8A%D9%83+%D9%84%D8%AC%D9%8A%D9%86+%D8%B3%D8%B9%D8%AF+%D8%A7%D9%84%D8%AF%D9%8A%D9%86+(%D8%A7%D8%B1%D8%A8%D8%AF)%E2%80%AD/@32.5341049,35.8782571,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77b8d63e2509:0xdba43001e911327e!8m2!3d32.5341049!4d35.8782571!16s%2Fg%2F11sbq1lxh2?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 180,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان",
+  "capacity": null,
+  "rating": 4.2,
+  "descriptionAr": "صالون وبوتيك عرايس في شارع وصفي التل بإربد، وفيه فساتين زفاف.",
+  "descriptionEn": "Bridal salon and boutique on Wasfi Al-Tal Street, Irbid, with wedding dresses.",
+  "offered": "تسريحة، مكياج، رموش، فاونديشن جسم، كونتور، بديكير ومنكير، تركيب أظافر وديزاين، حواجب، خيط أو واكس، تريتمنت وماسك نضارة، فستان وإكسسوارات ضمن بكج الفستان",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 180,
+    "max": 250,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "عروس مع فستان VIP",
+    "min": 350,
+    "max": 600,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 100,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة ورموش",
+    "min": 40,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج كنتور ورموش",
+    "min": 30,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فستان VIP منفصل",
+    "min": 250,
+    "max": 500,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فستان Elite",
+    "min": 400,
+    "max": 800,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "رينس شعر",
+    "min": 10,
+    "max": 15,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "صبغة جذور",
+    "min": 10,
+    "max": 10,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "صبغة لون واحد",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "صبغة وهايلايت أو لولايت",
+    "min": 40,
+    "max": 80,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "أومبريه",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "صبغة وسحب لون ورينس",
+    "min": 35,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "بروتين علاجي",
+    "min": 50,
+    "max": 50,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "GK أمريكي",
+    "min": 70,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "category": "beauty-makeup",
+  "titleAr": "زينب بيوتي",
+  "titleEn": "Zainab Beauty",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0795580928",
+  "mapUrl": "https://www.google.com/maps/place/Zainab+Beauty/@32.5278051,35.8650483,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77c26b44f9ed:0xa3f4f582360f3d4e!8m2!3d32.5278051!4d35.8650483!16s%2Fg%2F11l_byltpw?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 150,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان (توفره مش مؤكد)",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "صالون تجميل وتسريحات شعر للمناسبات في إربد.",
+  "descriptionEn": "Beauty salon in Irbid doing occasion hairstyles.",
+  "offered": "شعر، مكياج، أظافر، علاجات شعر",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 150,
+    "max": 250,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 80,
+    "max": 130,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 35,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تسريحة",
+    "min": 15,
+    "max": 25,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "قص شعر",
+    "min": 5,
+    "max": 10,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "سشوار",
+    "min": 5,
+    "max": 12,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ماسك سدر للشعر",
+    "min": 10,
+    "max": 20,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "عناية بالأظافر",
+    "min": 5,
+    "max": 15,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "category": "beauty-makeup",
+  "titleAr": "إيمان كنعان",
+  "titleEn": "Eman Kanan Beauty Center",
+  "area": "شارع السلط",
+  "address": "شارع السلط، إربد",
+  "phone": "0776928623",
+  "mapUrl": "https://www.google.com/maps/place/Eman+kanan+beauty+center/@32.5518824,35.8629088,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77003491549d:0xd12b3aa12f71a0e2!8m2!3d32.5518824!4d35.8629088!16s%2Fg%2F11vs3k7whv?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 150,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "تجهيز عروس بدون فستان (توفره مش مؤكد)",
+  "capacity": null,
+  "rating": 4.9,
+  "descriptionAr": "صالون تجميل في إربد، ومن شغله تركيب الرموش.",
+  "descriptionEn": "Beauty salon in Irbid whose work includes lash extensions.",
+  "offered": "شعر، صبغات، مكياج، تركيب رموش",
+  "services": [
+   {
+    "name": "تجهيز عروس بدون فستان",
+    "min": 150,
+    "max": 250,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيز خطوبة",
+    "min": 80,
+    "max": 130,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج وتسريحة سهرة",
+    "min": 35,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مكياج",
+    "min": 25,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تسريحة",
+    "min": 15,
+    "max": 30,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "صبغة شعر",
+    "min": 20,
+    "max": 45,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "هايلايت",
+    "min": 30,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "رموش كلاسيك",
+    "min": 15,
+    "max": 25,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "رموش فوليوم",
+    "min": 25,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "category": "decor",
+  "titleAr": "الأرز للمناسبات",
+  "titleEn": "Al-Arz Events Supplies",
+  "area": "شارع الملك فيصل الأول",
+  "address": "شارع الملك فيصل الأول، إربد",
+  "phone": "0796621258",
+  "mapUrl": "https://www.google.com/maps/place/%D8%A7%D9%84%D8%A7%D8%B1%D8%B2+%D9%84%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%E2%80%AD/data=!4m7!3m6!1s0x151c7758c1ce0171:0x5fce780f006443fe!8m2!3d32.5531822!4d35.8430489!16s%2Fg%2F11q956tblz!19sChIJcQHOwVh3HBUR_kNkAA94zl8?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "تأجير تجهيزات المناسبات من خيم وكراسي في إربد.",
+  "descriptionEn": "Event equipment rental (tents and seating) on King Faisal I Street, Irbid.",
+  "offered": "تأجير تجهيزات الحفلات",
+  "services": [
+   {
+    "name": "بكج ديكور صغير إلى متوسط",
+    "min": 100,
+    "max": 300,
+    "unit": "للبكج"
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "category": "decor",
+  "titleAr": "شناعة للأفراح والمناسبات",
+  "titleEn": "Shanaa Weddings and Events",
+  "area": "شارع عبد القادر الحسيني",
+  "address": "شارع عبد القادر الحسيني، إربد",
+  "phone": "0795273289",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B4%D9%86%D8%A7%D8%B9%D8%A9+%D9%84%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%E2%80%AD/data=!4m7!3m6!1s0x151c755920d7ce6b:0x79343e7cdff3e37b!8m2!3d32.5667985!4d35.8589586!16s%2Fg%2F11j8kh9xhy!19sChIJa87XIFl1HBURe-Pz33w-NHk?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "تجهيز أفراح ومناسبات في إربد، مع كراسي وديكور خيم.",
+  "descriptionEn": "Wedding and event setups in Irbid, with seating and tent decor.",
+  "offered": "تنظيم الحفلات والمناسبات",
+  "services": [
+   {
+    "name": "بكج ديكور صغير إلى متوسط",
+    "min": 100,
+    "max": 300,
+    "unit": "للبكج"
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "category": "decor",
+  "titleAr": "مؤسسة فاروق الباشا للأفراح والمناسبات",
+  "titleEn": "Farouq Al-Basha Events",
+  "area": "شارع الملك حسين",
+  "address": "شارع الملك حسين، إربد",
+  "phone": "0788611502",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%A4%D8%B3%D8%B3%D8%A9+%D9%81%D8%A7%D8%B1%D9%88%D9%82+%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7+%D9%84%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%E2%80%AD/@32.5596704,35.8923702,17z/data=!3m1!4b1!4m6!3m5!1s0x151c75f621282089:0xff591b03c3bf70f!8m2!3d32.5596704!4d35.8923702!16s%2Fg%2F11ghzn667s?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "capacity": null,
+  "rating": 4.0,
+  "descriptionAr": "مؤسسة تجهيز أفراح ومناسبات في شارع الملك حسين بإربد.",
+  "descriptionEn": "Wedding and event setup business on King Hussein Street, Irbid.",
+  "offered": "تأجير مستلزمات الأفراح",
+  "services": [
+   {
+    "name": "بكج ديكور صغير إلى متوسط",
+    "min": 100,
+    "max": 300,
+    "unit": "للبكج"
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "category": "decor",
+  "titleAr": "رزق بركات للمناسبات",
+  "titleEn": "Rizq Barakat Events",
+  "area": "شارع الرشيد",
+  "address": "شارع الرشيد، إربد",
+  "phone": "0795125338",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B1%D8%B2%D9%82+%D8%A8%D8%B1%D9%83%D8%A7%D8%AA+%D9%84%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA+%D8%AA%D8%A7%D8%AC%D9%8A%D8%B1+%D9%83%D8%A7%D9%81%D8%A9+%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA+%D8%A7%D8%AA%D8%B5%D9%84+%D9%88%D9%86%D8%AD%D9%86+%D9%86%D8%B5%D9%84+%D8%A3%D8%B1%D8%A8%D8%AF+%D8%AE%D8%AF%D9%85%D9%87+%D9%A2%D9%A4+%D8%B3%D8%A7%D8%B9%D9%87%E2%80%AD/@32.5539997,35.8449363,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7759b2465009:0x7697478dee498856!8m2!3d32.5539997!4d35.8449363!16s%2Fg%2F11j0dngs4w?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "capacity": null,
+  "rating": 3.7,
+  "descriptionAr": "تأجير تجهيزات الأفراح والمناسبات في شارع الرشيد بإربد.",
+  "descriptionEn": "Wedding and event rentals on Ar-Rashid Street, Irbid.",
+  "offered": "تأجير تجهيزات المناسبات والتوصيل",
+  "services": [
+   {
+    "name": "بكج ديكور صغير إلى متوسط",
+    "min": 100,
+    "max": 300,
+    "unit": "للبكج"
+   }
+  ]
+ },
+ {
+  "id": 99,
+  "category": "flowers",
+  "titleAr": "أزهار الشامي",
+  "titleEn": "Al Shami Flowers",
+  "area": "حي الأهرام",
+  "address": "Irbid, Alahram",
+  "phone": "0790676747",
+  "mapUrl": "https://www.google.com/maps/place/Al+Shami+Flowers/@32.5453507,35.8501645,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76958c9e9875:0xe1988ab1ff0349a9!8m2!3d32.5453507!4d35.8501645!16s%2Fg%2F11fx_45qdg?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "محل ورد في إربد يقدم باقات الورد للمناسبات مع خدمة توصيل داخل إربد وعمّان وباقي المحافظات.",
+  "descriptionEn": "Flower shop in Irbid offering bouquets for occasions, with delivery to Irbid, Amman and other governorates.",
+  "offered": "مسكات، سيارات، كوشات، صالات، ستاندات وهدايا",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 15,
+    "max": 45,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 100,
+  "category": "flowers",
+  "titleAr": "أزهار روزيت",
+  "titleEn": "Rosette Flowers",
+  "area": "شارع فراس العجلوني",
+  "address": "بعد إشارة الإسكان باتجاه دوار القبة، شارع فراس العجلوني، إربد",
+  "phone": "0791056290",
+  "mapUrl": "https://www.google.com/maps/place/Rosette+Flowers/@32.5443519,35.8529835,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77c97fd77d95:0xbb472bfa41cbcb01!8m2!3d32.5443519!4d35.8529835!16s%2Fg%2F11m8wwggf5?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "متجر ورد وهدايا في شارع فراس العجلوني بإربد، يقدم تنسيقات الورد الطبيعي وبوكسات الهدايا مع توصيل داخل الأردن.",
+  "descriptionEn": "Flower and gift shop on Feras Al-Ajlouni Street, Irbid, offering fresh flower arrangements and gift boxes with delivery inside Jordan.",
+  "offered": "بوكيهات، تنسيقات، هدايا وتوصيل",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 15,
+    "max": 40,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 101,
+  "category": "flowers",
+  "titleAr": "أزهار قصي",
+  "titleEn": "Qusai Flowers",
+  "area": "شارع الملك عبدالله",
+  "address": "شارع الملك عبدالله الثاني، إربد",
+  "phone": "0775597101",
+  "mapUrl": "https://www.google.com/maps/place/Qusai/@32.5487949,35.8542185,17z/data=!3m1!4b1!4m6!3m5!1s0x151c779204e07879:0x1da5197c7baf43c4!8m2!3d32.5487949!4d35.8542185!16s%2Fg%2F11hyh72dkk?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 30,
+  "pricingType": "STARTING_FROM",
+  "approximate": false,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "محل ورد وهدايا في إربد مع متجر إلكتروني، يوفر باقات الورد الطبيعي وتوصيلها في نفس اليوم داخل إربد وعمّان.",
+  "descriptionEn": "Irbid florist with an online store, selling fresh bouquets and gifts with same-day delivery in Irbid and Amman.",
+  "offered": "مسكات، سيارات، بوكسات، كيك وشوكولاتة",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 30,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة جوري أصفر ومنثور",
+    "min": 30,
+    "max": 30,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة زهور الربيع",
+    "min": 35,
+    "max": 35,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة 20 جوري ملون",
+    "min": 40,
+    "max": 40,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة 25 جوري أحمر وجبسوفيليا",
+    "min": 45,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة جوري أحمر فاخرة",
+    "min": 45,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس ورد أبيض",
+    "min": 45,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة ورد وكيكة لوتس",
+    "min": 45,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس MOM",
+    "min": 55,
+    "max": 55,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس جوري عملاق 60–65 وردة",
+    "min": 75,
+    "max": 75,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس العمر",
+    "min": 150,
+    "max": 150,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "category": "flowers",
+  "titleAr": "أزهار عشق",
+  "titleEn": "Ashq Flowers",
+  "area": "شارع عبد القادر التل",
+  "address": "قبالة البوابة الشمالية لجامعة اليرموك، إربد",
+  "phone": "0779970637",
+  "mapUrl": "https://www.google.com/maps/place/Ashq_flowers+%D8%A3%D8%B2%D9%87%D8%A7%D8%B1+%D8%B9%D8%B4%D9%82%E2%80%AD/@32.5417916,35.853549,17z/data=!3m1!4b1!4m6!3m5!1s0x151c770e50b9c5fb:0xe4dad77c80e16732!8m2!3d32.5417916!4d35.853549!16s%2Fg%2F11zdzcf_b5?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "محل ورد وهدايا قبالة البوابة الشمالية لجامعة اليرموك.",
+  "descriptionEn": "Flower shop opposite the north gate of Yarmouk University, Irbid.",
+  "offered": "تصميم وتنسيق الزهور",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 15,
+    "max": 35,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "category": "flowers",
+  "titleAr": "أزهار حكاية ورد",
+  "titleEn": "Hekayat Ward Flowers",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0782030703",
+  "mapUrl": "https://www.google.com/maps/place/%D8%A7%D8%B2%D9%87%D8%A7%D8%B1+%D8%AD%D9%83%D8%A7%D9%8A%D8%A9+%D9%88%D8%B1%D8%AF%E2%80%AD/data=!4m7!3m6!1s0x151c77c49c7c60c5:0x4a5f0d82c14d6651!8m2!3d32.5225625!4d35.8643125!16s%2Fg%2F11h9gt3c28!19sChIJxWB8nMR3HBURUWZNwYINX0o?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 4.2,
+  "descriptionAr": "محل ورد في إربد يقدم باقات وتنسيقات الورد للمناسبات.",
+  "descriptionEn": "Flower shop in Irbid offering bouquets and arrangements for occasions.",
+  "offered": "ورد طبيعي، مسكات صناعية، هدايا وبالونات",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 15,
+    "max": 40,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "category": "flowers",
+  "titleAr": "أزهار جنّات للورد والهدايا",
+  "titleEn": "Jannat Flowers and Gifts",
+  "area": "شارع الأمير حسن",
+  "address": "ش. الأمير حسن، بجانب إربد سيتي سنتر، إربد",
+  "phone": "0786975070",
+  "mapUrl": "https://www.google.com/maps/place/Jannat+for+flowers+and+gifts/data=!4m7!3m6!1s0x151c77dd019c6ee5:0x1564d91a3f17c5dc!8m2!3d32.5363688!4d35.8655606!16s%2Fg%2F11s8dk6zw2!19sChIJ5W6cAd13HBUR3MUXPxrZZBU?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 25,
+  "pricingType": "STARTING_FROM",
+  "approximate": false,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "محل ورد وهدايا في شارع الأمير حسن بإربد، يقدم باقات وتنسيقات الورد مع خدمة التوصيل.",
+  "descriptionEn": "Flower and gift shop on Prince Hasan Street, Irbid, offering bouquets and arrangements with delivery.",
+  "offered": "بوكيهات، مسكات وتنسيقات أعراس وهدايا",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 25,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس جنات حسب الطلب",
+    "min": 17,
+    "max": 17,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكيه جوري أحمر وأبيض",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكيه سنوات العمر",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة 20 جوري أصفر",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "بوكس ليليز وجوري",
+    "min": 30,
+    "max": 30,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "باقة 40 جوري أحمر",
+    "min": 45,
+    "max": 45,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "category": "flowers",
+  "titleAr": "أزهار بيوني",
+  "titleEn": "Peony Flowers",
+  "area": "الراهبات الوردية",
+  "address": "حي الراهبات الوردية، إربد",
+  "phone": "0799204744",
+  "mapUrl": "https://www.google.com/maps/place/Peony+Flowers/data=!4m7!3m6!1s0x151c77000759cfef:0x137d9dbbb37228ff!8m2!3d32.5230255!4d35.8600013!16s%2Fg%2F11w3x8q68d!19sChIJ789ZBwB3HBUR_yhys7udfRM?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "بوكيه ورد",
+  "capacity": null,
+  "rating": 4.9,
+  "descriptionAr": "محل ورد في منطقة الراهبات الوردية بإربد، يقدم تنسيقات وباقات الورد للمناسبات.",
+  "descriptionEn": "Flower shop near the Rosary Sisters area of Irbid, offering bouquets and arrangements for occasions.",
+  "offered": "ورود، وخدمات الأعراس عندهم مش مؤكدة",
+  "services": [
+   {
+    "name": "بوكيه ورد",
+    "min": 15,
+    "max": 40,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "category": "catering",
+  "titleAr": "مطاعم أمية الكبرى",
+  "titleEn": "Grand Omaya Restaurants",
+  "area": "شارع وصفي التل (دوار الثقافة)",
+  "address": "شارع وصفي التل، دوار الثقافة، إربد",
+  "phone": "0799146000",
+  "mapUrl": "https://www.google.com/maps/place/Grand+Omaya+Restaurant/@32.5329628,35.8783191,17z/data=!3m1!4b1!4m6!3m5!1s0x151c766743e6750f:0xcb61b1c859f9c0be!8m2!3d32.5329628!4d35.8783191!16s%2Fg%2F11c5gdxjbf?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 7,
+  "pricingType": "PER_PERSON",
+  "approximate": false,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "مطاعم وقاعات في شارع وصفي التل بإربد تقدّم خدمة المناسبات وتواصي المناسف.",
+  "descriptionEn": "Restaurant with halls on Wasfi Al-Tal Street in Irbid offering occasion catering and mansaf orders.",
+  "offered": "مناسف، أوزي، مندي، صواني وفخارات، مشاوي، بيتزا ومعجنات، باستا، شوربات، تواصي مناسبات",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 7,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 5.5,
+    "max": 5.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 35,
+    "max": 45,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 65,
+    "max": 85,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف لحم بلدي",
+    "min": 12.5,
+    "max": 12.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي لحم",
+    "min": 7,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي نصف دجاجة",
+    "min": 6.5,
+    "max": 6.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي لحم",
+    "min": 7,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة لحم",
+    "min": 7,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة بالكريمة",
+    "min": 4.5,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مسخن نصف دجاجة",
+    "min": 6.25,
+    "max": 6.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "شيش برك",
+    "min": 6,
+    "max": 6.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبة لبنية",
+    "min": 6,
+    "max": 6.75,
+    "unit": "للصنف"
+   },
+   {
+    "name": "شيخ المحشي",
+    "min": 6,
+    "max": 6.75,
+    "unit": "للصنف"
+   },
+   {
+    "name": "جعاجيل",
+    "min": 5.36,
+    "max": 5.36,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مشاوي مشكلة",
+    "min": 8.5,
+    "max": 9.22,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كباب بلدي",
+    "min": 6.5,
+    "max": 7.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "شيش طاووق",
+    "min": 5.8,
+    "max": 5.8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "شقف بلدي",
+    "min": 9,
+    "max": 9,
+    "unit": "للصنف"
+   },
+   {
+    "name": "ريش غنم",
+    "min": 10.7,
+    "max": 10.7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "عرايس",
+    "min": 6.5,
+    "max": 6.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كفتة بالطحينية أو البندورة",
+    "min": 7.25,
+    "max": 7.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "ستيك مشوي",
+    "min": 10.75,
+    "max": 12.79,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فيليه سلمون",
+    "min": 11,
+    "max": 11.15,
+    "unit": "للصنف"
+   },
+   {
+    "name": "دجاج بالفطر",
+    "min": 6.5,
+    "max": 6.8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كوردون بلو",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مقبلات ساخنة",
+    "min": 1.8,
+    "max": 3.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سلطات",
+    "min": 2,
+    "max": 5.06,
+    "unit": "للصنف"
+   },
+   {
+    "name": "عصائر",
+    "min": 3.45,
+    "max": 4.16,
+    "unit": "للصنف"
+   },
+   {
+    "name": "قطعة لحم إضافية",
+    "min": 4.5,
+    "max": 4.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "رز أو لبن منسف إضافي",
+    "min": 2,
+    "max": 2,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 114,
+  "category": "catering",
+  "titleAr": "مناسف السيلاوي",
+  "titleEn": "Al Silawi Mansaf",
+  "area": "شارع الثورة العربية",
+  "address": "ش. الثورة العربية، إربد",
+  "phone": "0795158950",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D9%86%D8%A7%D8%B3%D9%81+%D8%A7%D9%84%D8%B3%D9%8A%D9%84%D8%A7%D9%88%D9%8A%E2%80%AD/data=!4m7!3m6!1s0x151c741c8892ec5b:0x8939e7ec32609bbc!8m2!3d32.5745458!4d35.8369539!16s%2Fg%2F11c1vnbq4h!19sChIJW-ySiBx0HBURvJtgMuznOYk?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 6.5,
+  "pricingType": "PER_PERSON",
+  "approximate": false,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.5,
+  "descriptionAr": "مناسف السيلاوي في إربد، منذ عام 1970 بحسب صفحته، لتواصي المناسف وحجوزات المناسبات.",
+  "descriptionEn": "Al-Silawi Mansaf in Irbid, operating since 1970 according to its page, taking mansaf orders and event bookings.",
+  "offered": "مناسف، طلبات عائلية، سفري",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 6.5,
+    "max": 6.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 6.5,
+    "max": 6.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 30,
+    "max": 36,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 55,
+    "max": 70,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف لحم لشخصين",
+    "min": 9.5,
+    "max": 9.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لشخصين مع الجميد",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف 3 أشخاص",
+    "min": 15,
+    "max": 15,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف دجاجة كاملة",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف دجاجة ونصف",
+    "min": 15.75,
+    "max": 15.75,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف سادة مع لوز ولبن",
+    "min": 4,
+    "max": 4,
+    "unit": "للصنف"
+   },
+   {
+    "name": "لبن جميد بالسمن البلدي",
+    "min": 2,
+    "max": 2,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مخللات",
+    "min": 0.3,
+    "max": 0.3,
+    "unit": "للصنف"
+   },
+   {
+    "name": "خبز شراك",
+    "min": 0.15,
+    "max": 0.15,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 115,
+  "category": "catering",
+  "titleAr": "مناسف معتصم الجمل",
+  "titleEn": "Mu'tasim Al Jamal Mansaf",
+  "area": "الحي الشرقي، شارع الملكة نور",
+  "address": "الحي الشرقي، شارع الملكة نور، جنوب دوار المرسي، إربد",
+  "phone": "0795477762",
+  "mapUrl": "https://www.google.com/maps/place/Mu%E2%80%99tasim+Al+Jamal+Mansaf/@32.5668248,35.8735736,17z/data=!3m1!4b1!4m6!3m5!1s0x151c759f1257a217:0x846266c122b5d86b!8m2!3d32.5668248!4d35.8735736!16s%2Fg%2F11lkjw9ghg?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 5,
+  "pricingType": "PER_PERSON",
+  "approximate": true,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.2,
+  "descriptionAr": "مطبخ مناسف في الحي الشرقي بإربد يقدّم المنسف للطلبات الخارجية والمناسبات.",
+  "descriptionEn": "Mansaf kitchen in Irbid's eastern district serving takeaway and event orders.",
+  "offered": "منسف، مندي، أوزي، فريكة، كبسة",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 5,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 3.5,
+    "max": 5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 28,
+    "max": 35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 50,
+    "max": 65,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف دجاجتين",
+    "min": 18,
+    "max": 24,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي لحم (فردي)",
+    "min": 5,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي لحم (سدر 2 كيلو)",
+    "min": 28,
+    "max": 35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي دجاج (فردي)",
+    "min": 3.5,
+    "max": 5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي دجاج (سدر دجاجتين)",
+    "min": 18,
+    "max": 24,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي لحم (فردي)",
+    "min": 5,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي لحم (سدر 2 كيلو)",
+    "min": 28,
+    "max": 35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي دجاج (فردي)",
+    "min": 3.5,
+    "max": 5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي دجاج (سدر دجاجتين)",
+    "min": 18,
+    "max": 24,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة لحم (فردي)",
+    "min": 6,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة لحم (سدر 2 كيلو)",
+    "min": 30,
+    "max": 38,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة دجاج (فردي)",
+    "min": 4,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة دجاج (سدر دجاجتين)",
+    "min": 20,
+    "max": 26,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبسة لحم (فردي)",
+    "min": 5,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبسة لحم (سدر 2 كيلو)",
+    "min": 28,
+    "max": 35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبسة دجاج (فردي)",
+    "min": 3.5,
+    "max": 5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبسة دجاج (سدر دجاجتين)",
+    "min": 18,
+    "max": 24,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 116,
+  "category": "catering",
+  "titleAr": "مطاعم قاسيون",
+  "titleEn": "Qasioun Restaurants",
+  "area": "دوار الثقافة",
+  "address": "إشارة الثقافة (دوار الثقافة)، إربد",
+  "phone": "0790088999",
+  "mapUrl": "https://www.google.com/maps/place/Qasioun+Restaurant/data=!4m7!3m6!1s0x151c77b5eb150039:0x57fa07bbaddb3d8!8m2!3d32.540115!4d35.8800008!16s%2Fg%2F11p38ppd38!19sChIJOQAV67V3HBUR2LPdunugfwU?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 6,
+  "pricingType": "PER_PERSON",
+  "approximate": false,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.8,
+  "descriptionAr": "مطعم عائلي في دوار الثقافة بإربد يجهّز طلبيات العزائم والمناسبات، ولديه قاعات خاصة.",
+  "descriptionEn": "Family restaurant at Irbid's Culture Circle preparing food orders for gatherings and events, with private halls.",
+  "offered": "بوفيهات، قاعات خاصة، عزائم، أعراس، خطوبة، تخرج، العراضة الشامية، فطور، معجنات، بيتزا، حلويات",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 4.25,
+    "max": 4.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 29,
+    "max": 29,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 53,
+    "max": 53,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف دجاجة كاملة",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف 1 كيلو",
+    "min": 15,
+    "max": 15,
+    "unit": "للصنف"
+   },
+   {
+    "name": "منسف 3 كيلو",
+    "min": 40,
+    "max": 40,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي ومندي وكبسة وبخاري 1 كيلو",
+    "min": 15,
+    "max": 15,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي ومندي وكبسة وبخاري 2 كيلو",
+    "min": 29,
+    "max": 29,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي ومندي وكبسة وبخاري 3 كيلو",
+    "min": 40,
+    "max": 40,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي ومندي وكبسة وبخاري 4 كيلو",
+    "min": 53,
+    "max": 53,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مكمورة دجاجة",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مكمورة لحم كيلو",
+    "min": 22,
+    "max": 22,
+    "unit": "للصنف"
+   },
+   {
+    "name": "رقاب محشية",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "موزات مع رز",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "يبرق مع لحمة",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "دجاجة شواية مع رز أو بطاطا",
+    "min": 7,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو مشاوي مشكلة",
+    "min": 18,
+    "max": 18,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو كباب لحم",
+    "min": 16,
+    "max": 16,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو كباب دجاج",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو شيش طاووق",
+    "min": 12.5,
+    "max": 12.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو شقف",
+    "min": 24,
+    "max": 24,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر شاورما دجاج 4 أشخاص",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر شاورما دجاج 6 أشخاص",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر شاورما دجاج 8 أشخاص",
+    "min": 16,
+    "max": 16,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر شاورما مشكل 6 أشخاص",
+    "min": 14,
+    "max": 14,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبة مقلية للحبة",
+    "min": 0.6,
+    "max": 0.6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبة مشوية للحبة",
+    "min": 0.9,
+    "max": 0.9,
+    "unit": "للصنف"
+   },
+   {
+    "name": "صفيحة شامية للحبة",
+    "min": 0.35,
+    "max": 0.35,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كيلو صفيحة شامية",
+    "min": 14,
+    "max": 14,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فتوش",
+    "min": 2,
+    "max": 2,
+    "unit": "للصنف"
+   },
+   {
+    "name": "تبولة",
+    "min": 2.5,
+    "max": 2.5,
+    "unit": "للصنف"
+   },
+   {
+    "name": "يالنجي 8 حبات",
+    "min": 2.25,
+    "max": 2.25,
+    "unit": "للصنف"
+   },
+   {
+    "name": "لبن منسف",
+    "min": 1,
+    "max": 1,
+    "unit": "للصنف"
+   },
+   {
+    "name": "صحن رز",
+    "min": 1.5,
+    "max": 1.5,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 117,
+  "category": "catering",
+  "titleAr": "مناسف أبو صالح 2",
+  "titleEn": "Abu Saleh Mansaf 2",
+  "area": "شارع القدس",
+  "address": "شارع القدس، إربد",
+  "phone": "0772456191",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D9%86%D8%A7%D8%B3%D9%81+%D8%A7%D8%A8%D9%88+%D8%B5%D8%A7%D9%84%D8%AD2%E2%80%AD/@32.5683971,35.840996,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7585dcb73ea5:0x63e07823e7dcb168!8m2!3d32.5683971!4d35.840996!16s%2Fg%2F11fwbl7zkf?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 6.5,
+  "pricingType": "PER_PERSON",
+  "approximate": false,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "مطبخ مناسف في شارع القدس بإربد يعمل يومياً من الظهر حتى قبيل منتصف الليل.",
+  "descriptionEn": "Mansaf kitchen on Al-Quds Street in Irbid, open daily from noon until late evening.",
+  "offered": "مناسف، كبسة، بخاري، أوزي، فريكة، تواصي وعزائم، توصيل",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 6.5,
+    "max": 6.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 3.5,
+    "max": 3.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 35,
+    "max": 35,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 55,
+    "max": 55,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "منسف دجاج سفينة",
+    "min": 4,
+    "max": 4,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "منسف دجاج قطعتين",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "منسف لحم قطعتين",
+    "min": 9.5,
+    "max": 9.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "منسف سادة",
+    "min": 2.5,
+    "max": 2.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "منسف لحم فتة",
+    "min": 3.5,
+    "max": 3.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر لحم قطعتين",
+    "min": 13,
+    "max": 13,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر لحم 3 قطع",
+    "min": 15.5,
+    "max": 15.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر لحم 4 قطع",
+    "min": 21,
+    "max": 21,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر لحم 5 قطع",
+    "min": 26,
+    "max": 26,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر لحم 3 كيلو",
+    "min": 45,
+    "max": 45,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاج قطعتين",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاج 3 قطع",
+    "min": 10.5,
+    "max": 10.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاج 4 قطع",
+    "min": 13.5,
+    "max": 13.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاج 5 قطع",
+    "min": 17,
+    "max": 17,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاجة ونصف",
+    "min": 19,
+    "max": 19,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر دجاجتين",
+    "min": 25,
+    "max": 25,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر 3 دجاجات",
+    "min": 30,
+    "max": 30,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر فتة لحم لشخصين",
+    "min": 8,
+    "max": 8,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر فتة لحم 3 أشخاص",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "سدر فتة لحم 4 أشخاص",
+    "min": 15,
+    "max": 15,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "كاسة منسف لحم أو دجاج",
+    "min": 1.5,
+    "max": 1.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "كاسة سوبر",
+    "min": 2.5,
+    "max": 2.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "كاسة دبل",
+    "min": 3.5,
+    "max": 3.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "علبة لبن جميد",
+    "min": 0.75,
+    "max": 0.75,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "شراك",
+    "min": 0.15,
+    "max": 0.15,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "مخلل",
+    "min": 0.25,
+    "max": 0.25,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "مياه",
+    "min": 0.35,
+    "max": 0.35,
+    "unit": "للصنف",
+    "unconfirmed": true
+   },
+   {
+    "name": "مشروب غازي",
+    "min": 0.5,
+    "max": 0.5,
+    "unit": "للصنف",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 118,
+  "category": "catering",
+  "titleAr": "مطعم سلمان للمناسف",
+  "titleEn": "Salman Mansaf",
+  "area": "جنوب دوار صحارى",
+  "address": "جنوب دوار صحارى باتجاه قصر العوادين، إربد",
+  "phone": "0790869545",
+  "mapUrl": "https://www.google.com/maps/place/Salman/@32.5220546,35.8454684,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77cc571fcbc1:0x8ba6b319a3d95556!8m2!3d32.5220546!4d35.8454684!16s%2Fg%2F11gnnfs24t?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 6,
+  "pricingType": "PER_PERSON",
+  "approximate": false,
+  "priceFor": "وجبة منسف لحم (فردي)",
+  "capacity": null,
+  "rating": 4.5,
+  "descriptionAr": "مطعم متخصص بتواصي المناسف جنوب دوار صحارى في إربد، وله فرع واحد بحسب موقعه.",
+  "descriptionEn": "Restaurant specialising in mansaf pre-orders south of Sahara roundabout in Irbid; a single branch according to its site.",
+  "offered": "مناسف، أوزي، مندي، فريكة، كبسة",
+  "services": [
+   {
+    "name": "وجبة منسف لحم (فردي)",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة منسف دجاج (فردي)",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 2 كيلو",
+    "min": 32,
+    "max": 32,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر منسف لحم 4 كيلو",
+    "min": 58,
+    "max": 65,
+    "unit": "للصنف"
+   },
+   {
+    "name": "أوزي لحم فردي",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "مندي لحم فردي",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "فريكة لحم فردي",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "كبسة لحم فردي",
+    "min": 6,
+    "max": 6,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة لحم لشخصين",
+    "min": 12,
+    "max": 13,
+    "unit": "للصنف"
+   },
+   {
+    "name": "وجبة لحم 3 أشخاص",
+    "min": 18,
+    "max": 18,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر كيلو لحم لجميع الطبخات",
+    "min": 17,
+    "max": 18,
+    "unit": "للصنف"
+   },
+   {
+    "name": "نصف دجاجة",
+    "min": 6,
+    "max": 7,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر دجاجة",
+    "min": 12,
+    "max": 12,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر دجاجة ونصف",
+    "min": 17,
+    "max": 17,
+    "unit": "للصنف"
+   },
+   {
+    "name": "سدر دجاجتين",
+    "min": 22,
+    "max": 22,
+    "unit": "للصنف"
+   },
+   {
+    "name": "لبن إضافي",
+    "min": 0.5,
+    "max": 0.5,
+    "unit": "للصنف"
+   }
+  ]
+ },
+ {
+  "id": 125,
+  "category": "cakes-sweets",
+  "titleAr": "حلويات الأقصى",
+  "titleEn": "Al Aqsa Sweets",
+  "area": "مجمع عمان الجديد",
+  "address": "شارع الأمير حسن، مجمع عمان الجديد، إربد",
+  "phone": "027257666",
+  "mapUrl": "https://www.google.com/maps/place/Al+Aqsa+Sweets+-+Amman+Station+Branch/data=!4m7!3m6!1s0x151c77eb58340355:0x37c12a4cdc7e9ecf!8m2!3d32.5375989!4d35.8693562!16s%2Fg%2F11gly7d6bt!19sChIJVQM0WOt3HBURz55-3EwqwTc?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 20,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.5,
+  "descriptionAr": "محل حلويات في مجمع عمان الجديد بإربد، وله أكثر من فرع في المدينة.",
+  "descriptionEn": "Sweets shop at Irbid's New Amman Bus Complex, with more than one branch in the city.",
+  "offered": "كيك وحلويات شرقية",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 20,
+    "max": 40,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 45,
+    "max": 90,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 90,
+    "max": 180,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو كنافة",
+    "min": 5,
+    "max": 7,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 10,
+    "max": 16,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 5,
+    "max": 9,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 0.75,
+    "max": 1.5,
+    "unit": "للشخص",
+    "unconfirmed": true
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 126,
+  "category": "cakes-sweets",
+  "titleAr": "حلويات فوزي السلطي",
+  "titleEn": "Fawzi Al Salti Sweets",
+  "area": "شارع الرشيد",
+  "address": "شارع الرشيد، قرب البريد الأردني، إربد",
+  "phone": "027272705",
+  "mapUrl": "https://www.google.com/maps/place/%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D9%81%D9%88%D8%B2%D9%8A+%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D9%8A%E2%80%AD/data=!4m7!3m6!1s0x151c77fc1dddc117:0x22e5d9f380944598!8m2!3d32.5515214!4d35.845168!16s%2Fg%2F11ng779lzm!19sChIJF8HdHfx3HBURmEWUgPPZ5SI?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 20,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "محل حلويات في شارع الرشيد بإربد يقدّم الهريسة بالسمنة البلدية والقشطة والحلويات العربية.",
+  "descriptionEn": "Sweets shop on Al-Rashid Street, Irbid, serving harissa made with ghee, fresh cream and Arabic sweets.",
+  "offered": "حلويات شرقية وكيك",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 20,
+    "max": 40,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 45,
+    "max": 90,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 90,
+    "max": 180,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو كنافة",
+    "min": 5,
+    "max": 7,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 10,
+    "max": 16,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 5,
+    "max": 9,
+    "unit": "للكيلو",
+    "unconfirmed": true
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 0.75,
+    "max": 1.5,
+    "unit": "للشخص",
+    "unconfirmed": true
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة تركية بالكراميل",
+    "min": 3.5,
+    "max": 3.5,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيكة تركية باللوتس",
+    "min": 3.5,
+    "max": 3.5,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "مشروب ليمون أو تمر هندي",
+    "min": 0.75,
+    "max": 0.75,
+    "unit": "للقطعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 127,
+  "category": "cakes-sweets",
+  "titleAr": "حلويات عبيدو",
+  "titleEn": "Obeido Sweets",
+  "area": "إربد",
+  "address": "إربد (فرع البشرى)",
+  "phone": "062224644",
+  "mapUrl": "https://www.google.com/maps/place/Obeido+Sweets+%2F+bushraa+Branch/@32.5590999,35.8904796,17z/data=!3m1!4b1!4m6!3m5!1s0x151c75d14cf618e5:0xf0819be4379f0d0d!8m2!3d32.5590999!4d35.8904796!16s%2Fg%2F11mqy0my9b",
+  "price": 20,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 3.8,
+  "descriptionAr": "محل حلويات في إربد يقدّم الحلويات بطعم دمشقي، وله عدة فروع في محافظة إربد.",
+  "descriptionEn": "Irbid sweets shop offering Damascene-style sweets, with several branches in Irbid Governorate.",
+  "offered": "حلويات شرقية وكيك وبيتي فور",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 20,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 45,
+    "max": 100,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 90,
+    "max": 200,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو كنافة عادية",
+    "min": 5,
+    "max": 7,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 10,
+    "max": 16,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 5,
+    "max": 10,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 0.7,
+    "max": 1.5,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو بقلاوة تركية",
+    "min": 10,
+    "max": 10,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو كنافة ملوكية سوبر مع مستلزمات التقديم",
+    "min": 7.5,
+    "max": 7.5,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "قطعة كيك عادية",
+    "min": 0.7,
+    "max": 0.7,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قطعة كيك سبيشال",
+    "min": 1.15,
+    "max": 1.15,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "علبة بيتي فور سابليه (الوزن غير محدد)",
+    "min": 9.4,
+    "max": 9.4,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 128,
+  "category": "cakes-sweets",
+  "titleAr": "حلويات العنبتاوي",
+  "titleEn": "Al Anabtawi Sweets",
+  "area": "دوار الثقافة",
+  "address": "منطقة دوار الثقافة، إربد",
+  "phone": "0799107333",
+  "mapUrl": "https://www.google.com/maps/place/Anabtawi+Sweets+Irbid/@32.5387165,35.8760272,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7663e6769e59:0x25deb50cce6f851a!8m2!3d32.5387165!4d35.8760272!16s%2Fg%2F11g8yklfqb?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 25,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "فرع إربد من حلويات العنبتاوي، يقدّم الكنافة والحلويات العربية وقوالب الكيك.",
+  "descriptionEn": "Irbid branch of Anabtawi Sweets, serving kunafa, Arabic sweets and whole cakes.",
+  "offered": "كيك وحلويات شرقية وبيتي فور",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 25,
+    "max": 55,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 55,
+    "max": 125,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 110,
+    "max": 250,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو كنافة",
+    "min": 6,
+    "max": 8,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 14,
+    "max": 22,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 8,
+    "max": 11,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 1,
+    "max": 2,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 4,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك 8 أشخاص",
+    "min": 8.8,
+    "max": 11,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك 12 شخص (على طلبات)",
+    "min": 13.2,
+    "max": 13.2,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك 12 شخص (على كريم)",
+    "min": 15.31,
+    "max": 15.31,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو بيتي فور سبيشال",
+    "min": 9.57,
+    "max": 9.57,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو أصابع بقلاوة بالكاجو",
+    "min": 14.04,
+    "max": 14.04,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو حلويات مشكلة فاخرة",
+    "min": 33.18,
+    "max": 33.18,
+    "unit": "للكيلو"
+   }
+  ]
+ },
+ {
+  "id": 129,
+  "category": "cakes-sweets",
+  "titleAr": "فريرو كيك",
+  "titleEn": "Ferereo Cake",
+  "area": "دوار الثقافة",
+  "address": "شمال دوار الثقافة، إربد",
+  "phone": "0787415250",
+  "mapUrl": "https://www.google.com/maps/place/Ferereo+Cake/@32.5409547,35.879604,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76652acdda49:0x4812532070d98705!8m2!3d32.5409547!4d35.879604!16s%2Fg%2F11cs6nlc18?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 25,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "محل كيك شمال دوار الثقافة بإربد يعمل يومياً حتى منتصف الليل.",
+  "descriptionEn": "Cake shop north of Culture Circle in Irbid, open daily until midnight.",
+  "offered": "كيك وحلويات غربية",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 25,
+    "max": 50,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 50,
+    "max": 110,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 100,
+    "max": 220,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 6,
+    "max": 10,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 1,
+    "max": 1.75,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 4 طوابق",
+    "min": 180,
+    "max": 350,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "توصيل وتركيب كيكة العرس",
+    "min": 5,
+    "max": 15,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب صور 10–12 شخص",
+    "min": 15,
+    "max": 15,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب صور 12–14 شخص",
+    "min": 17,
+    "max": 17,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب صور 15–16 شخص",
+    "min": 20,
+    "max": 20,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب صور 20–22 شخص",
+    "min": 25,
+    "max": 25,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قطعة كيك شوكولاتة",
+    "min": 1.25,
+    "max": 1.25,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 130,
+  "category": "cakes-sweets",
+  "titleAr": "حلويات بيت جدي",
+  "titleEn": "Beit Jiddi Sweets",
+  "area": "شارع الجامعة",
+  "address": "شارع الجامعة، إربد",
+  "phone": "0799188809",
+  "mapUrl": "https://www.google.com/maps/place/%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D8%A8%D9%8A%D8%AA+%D8%AC%D8%AF%D9%8A%E2%80%AD/data=!4m7!3m6!1s0x151c773768b687cd:0x4f1db6fc2781f640!8m2!3d32.52375!4d35.8558091!16s%2Fg%2F11s34hmkt7!19sChIJzYe2aDd3HBURQPaBJ_y2HU8?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 20,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "فرع حلويات بيت جدي في شارع الجامعة بإربد، يقدّم الحلويات الشرقية والكنافة والمعمول، وللمحل فروع أخرى في المدينة.",
+  "descriptionEn": "University Street branch of Beit Jiddi Sweets, serving Arabic sweets, kunafa and maamoul; the shop has other branches in Irbid.",
+  "offered": "كيك وحلويات",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 20,
+    "max": 45,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 45,
+    "max": 100,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 90,
+    "max": 200,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو كنافة",
+    "min": 5,
+    "max": 7,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 10,
+    "max": 16,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 5,
+    "max": 9,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 0.75,
+    "max": 1.5,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك وسط (فرع الحي الشرقي)",
+    "min": 15,
+    "max": 15,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك كبير (فرع الحي الشرقي)",
+    "min": 18,
+    "max": 18,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قطعة كيك سبيشال (فرع الحي الشرقي)",
+    "min": 1,
+    "max": 1,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 131,
+  "category": "cakes-sweets",
+  "titleAr": "مخبز وحلويات القصر الشرقي",
+  "titleEn": "Al Qasr Al Sharqi Bakery & Sweets",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0790715653",
+  "mapUrl": "https://www.google.com/maps/place/Al+Qasr+Al+Sharqi+Bakery+%26+Sweets/data=!4m7!3m6!1s0x151c76af0a97e94f:0x68d1ac7c5767ffb8!8m2!3d32.5582699!4d35.8374503!16s%2Fg%2F11cs32qfcr!19sChIJT-mXCq92HBURuP9nV3ys0Wg?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 20,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "مخبز ومحل حلويات في مدينة إربد.",
+  "descriptionEn": "Bakery and sweets shop in Irbid.",
+  "offered": "مخبز وكيك وحلويات",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 20,
+    "max": 40,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 45,
+    "max": 90,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 90,
+    "max": 180,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو كنافة",
+    "min": 5,
+    "max": 7,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بقلاوة",
+    "min": 10,
+    "max": 16,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 5,
+    "max": 9,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 0.6,
+    "max": 1.5,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك صغير",
+    "min": 8.8,
+    "max": 8.8,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك وسط",
+    "min": 13.2,
+    "max": 13.2,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قطعة كيك سادة",
+    "min": 0.3,
+    "max": 0.3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "قالب كيك فانيلا سادة",
+    "min": 2.2,
+    "max": 2.2,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 132,
+  "category": "cakes-sweets",
+  "titleAr": "شيري كيك",
+  "titleEn": "Sherry Cake",
+  "area": "شارع الأمير حسن",
+  "address": "شارع الأمير حسن، إربد",
+  "phone": "0790757564",
+  "mapUrl": "https://www.google.com/maps/place/%D8%B4%D9%8A%D8%B1%D9%8A+%D9%83%D9%8A%D9%83%E2%80%AD/data=!4m7!3m6!1s0x151c76f521b59b97:0x82d5d5478215cbf!8m2!3d32.5388003!4d35.8754128!16s%2Fg%2F11d_9kvtdg!19sChIJl5u1IfV2HBURv1wheFRdLQg?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 25,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "كيكة خطوبة",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "محل كيك وحلويات في شارع الأمير حسن بإربد.",
+  "descriptionEn": "Cake and sweets shop on Prince Hasan Street, Irbid.",
+  "offered": "كيك حسب الطلب",
+  "services": [
+   {
+    "name": "كيكة خطوبة",
+    "min": 25,
+    "max": 55,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس طابقين",
+    "min": 50,
+    "max": 125,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 3 طوابق",
+    "min": 100,
+    "max": 250,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيلو بيتي فور",
+    "min": 6,
+    "max": 10,
+    "unit": "للكيلو"
+   },
+   {
+    "name": "ضيافة للشخص",
+    "min": 1,
+    "max": 2,
+    "unit": "للشخص"
+   },
+   {
+    "name": "التوصيل العادي",
+    "min": 1,
+    "max": 3,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "كيكة عرس 4 طوابق",
+    "min": 180,
+    "max": 375,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "توصيل وتركيب كيكة العرس",
+    "min": 5,
+    "max": 15,
+    "unit": "للقطعة"
+   }
+  ]
+ },
+ {
+  "id": 141,
+  "category": "djs-music",
+  "titleAr": "مركز AM للأفراح",
+  "titleEn": "AM Weddings Center",
+  "area": "الصريح",
+  "address": "الشارع الرئيسي بعد مسجد رياض الصالحين بـ200 متر، الصريح، إربد",
+  "phone": "0789499905",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2+AM+%D9%84%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%E2%80%AD/@32.5182625,35.8984483,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77d07b7c1f67:0x68dc4ea80ab40788!8m2!3d32.5182625!4d35.8984483!16s%2Fg%2F11m6r_mlbz?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 80,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "دي جي 3 ساعات (توفر دي جي خارجي مش مؤكد)",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "تجهيز أفراح ومناسبات مع جهاز دي جي وإنارة في الصريح بإربد.",
+  "descriptionEn": "Wedding and event setups with DJ system and lighting in Al-Sarih, Irbid.",
+  "offered": "مكان للمناسبات، ودي جي (بده تأكيد)",
+  "services": [
+   {
+    "name": "دي جي 3 ساعات",
+    "min": 80,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "دي جي مع سماعات وإضاءة أساسية",
+    "min": 100,
+    "max": 180,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تجهيزات صوت وإضاءة متقدمة",
+    "min": 150,
+    "max": 250,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 142,
+  "category": "djs-music",
+  "titleAr": "فرقة كفر جايز الشعبية",
+  "titleEn": "Kufr Jayez Folk Band",
+  "area": "كفر جايز",
+  "address": "كفر جايز، إربد",
+  "phone": "0785476761",
+  "mapUrl": "https://www.google.com/maps/place/Kufr+Jayes,+Irbid,+Jordan/@32.6218993,35.8285068,16z/data=!3m1!4b1!4m6!3m5!1s0x151c7362f23b8235:0x5809fde54960d3e4!8m2!3d32.6204263!4d35.8263454!16s%2Fg%2F121k2mxl?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 50,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "زفة قصيرة 15–20 دقيقة",
+  "capacity": null,
+  "rating": null,
+  "descriptionAr": "فرقة تراث شعبي من قرية كفر جايز في إربد تأسست عام 2010، تقدّم الأغاني والدبكات الشعبية في الأعراس والاحتفالات.",
+  "descriptionEn": "Folk heritage troupe from Kufr Jayez village in Irbid, founded in 2010, performing traditional songs and dabke at weddings and celebrations.",
+  "offered": "زفة شعبية ودبكة وطبول",
+  "services": [
+   {
+    "name": "زفة قصيرة 15–20 دقيقة",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "زفة شعبية 30 دقيقة",
+    "min": 75,
+    "max": 130,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "زفة مع دبكة وطبول",
+    "min": 100,
+    "max": 180,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "فقرة شعبية لمدة ساعة",
+    "min": 120,
+    "max": 220,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 143,
+  "category": "djs-music",
+  "titleAr": "فرقة زفة الشلول",
+  "titleEn": "Al Shloul Zaffa",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0798424095",
+  "mapUrl": "https://www.google.com/maps/place/%D9%81%D9%80%D9%80%D8%B1%D9%82%D9%80%D9%80%D8%A9%D8%B2%D9%81%D9%80%D9%80%D9%87+%D8%A7%D9%84%D9%80%D9%80%D8%B4%D9%84%D9%80%D9%80%D9%88%D9%84%E2%80%AD/@32.5959317,35.8382979,12z/data=!3m1!4b1!4m6!3m5!1s0x2baa7cbf85b06ca9:0x29c8a646cc230d38!8m2!3d32.5959317!4d35.838298!16s%2Fg%2F11xmyh93n9?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 50,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "زفة باب الصالة أو طلعة العرسان",
+  "capacity": null,
+  "rating": null,
+  "descriptionAr": "فرقة زفة من إربد للعريس وطلعة العروس وحفلات التخرج والاستقبال، ولها عرض معلن لزفة باب الصالة داخل إربد.",
+  "descriptionEn": "Zaffa troupe from Irbid for groom processions, bridal entrances, graduations and receptions, with an advertised hall-door zaffa offer.",
+  "offered": "زفة أردنية وفلسطينية وطبول",
+  "services": [
+   {
+    "name": "زفة باب الصالة أو طلعة العرسان (إعلان)",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "زفة أردنية",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "زفة فلسطينية",
+    "min": 50,
+    "max": 100,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "زفة أردنية وفلسطينية مشتركة",
+    "min": 70,
+    "max": 130,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "زفة مع طبول وقربة",
+    "min": 80,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "زفة مع استعراض إضافي",
+    "min": 100,
+    "max": 180,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 144,
+  "category": "djs-music",
+  "titleAr": "فرقة ياسمين الشام - صبايا",
+  "titleEn": "Yasmine Al Sham Women's Troupe",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0799939008",
+  "mapUrl": null,
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "زفة 4 صبايا مع طبل واحد",
+  "capacity": null,
+  "rating": null,
+  "descriptionAr": "فرقة صبايا من إربد للطبل والاستعراض في حفلات الحنّة والأعراس وزفات التخرج.",
+  "descriptionEn": "All-women drum and show troupe based in Irbid for henna nights, weddings and graduation processions.",
+  "offered": "زفة صبايا وطبول وحناء",
+  "services": [
+   {
+    "name": "4 صبايا مع طبل واحد (إعلان)",
+    "min": 60,
+    "max": 60,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "عرض طبلين (إعلان، مش واضح شو بيشمل)",
+    "min": 35,
+    "max": 35,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "زفة صبايا أساسية",
+    "min": 60,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "زفة 6 صبايا",
+    "min": 80,
+    "max": 140,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "زفة مع طبول واستعراض",
+    "min": 100,
+    "max": 160,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "فقرة حناء وزفة",
+    "min": 100,
+    "max": 200,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 145,
+  "category": "djs-music",
+  "titleAr": "دي جي ضحى القرعان",
+  "titleEn": "DJ Douha Alquraan",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0786021457",
+  "mapUrl": null,
+  "price": 60,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "دي جي ساعتين",
+  "capacity": null,
+  "rating": null,
+  "descriptionAr": "دي جي في إربد لحفلات الأعراس والمناسبات، مع خدمات الكوشة والحناء والتصوير.",
+  "descriptionEn": "DJ service in Irbid for weddings and parties, also offering bridal stage (kosha), henna and photography services.",
+  "offered": "دي جي للمناسبات، كوشات خطوبة وحناء، تصوير فوتو وفيديو، حناية، تنسيق الحفلات",
+  "services": [
+   {
+    "name": "دي جي ساعتين",
+    "min": 60,
+    "max": 110,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دي جي 3 ساعات",
+    "min": 80,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دي جي 4 ساعات",
+    "min": 100,
+    "max": 180,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دي جي مع سماعات وإضاءة",
+    "min": 100,
+    "max": 200,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دي جي مع تجهيزات متقدمة",
+    "min": 150,
+    "max": 250,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "ساعة إضافية",
+    "min": 20,
+    "max": 40,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 151,
+  "category": "planners",
+  "titleAr": "بارتي هب",
+  "titleEn": "Party Hub Events & Flowers",
+  "area": "شارع وصفي التل",
+  "address": "شارع وصفي التل، إربد",
+  "phone": "0796667607",
+  "mapUrl": "https://www.google.com/maps/place/Party+Hub+Events+%26+Flowers/data=!4m7!3m6!1s0x151c770006f434c3:0xf9bc0d1b021b9f8b!8m2!3d32.5221012!4d35.8707005!16s%2Fg%2F11ld5g3ynn!19sChIJwzT0BgB3HBURi58bAhsNvPk?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 70,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "باقة تنظيم صغيرة",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "تنظيم حفلات وأعراس وتنسيق ورد في شارع وصفي التل بإربد.",
+  "descriptionEn": "Wedding and party planning with flowers on Wasfi Al-Tal Street, Irbid.",
+  "offered": "ورد وتنسيق مناسبات",
+  "services": [
+   {
+    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "min": 70,
+    "max": 130,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "min": 150,
+    "max": 280,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "min": 300,
+    "max": 550,
+    "unit": "للباقة"
+   },
+   {
+    "name": "تنظيم عرس كامل",
+    "min": 450,
+    "max": 900,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم خطوبة",
+    "min": 100,
+    "max": 250,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم حناء",
+    "min": 90,
+    "max": 200,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنسيق يوم العرس فقط",
+    "min": 80,
+    "max": 150,
+    "unit": "لليوم"
+   },
+   {
+    "name": "مسكة عروس",
+    "min": 15,
+    "max": 40,
+    "unit": "للقطعة"
+   },
+   {
+    "name": "توصيل وتركيب منفصل",
+    "min": 10,
+    "max": 30,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 152,
+  "category": "planners",
+  "titleAr": "ألورا للمناسبات",
+  "titleEn": "Alora Event",
+  "area": "شارع وصفي التل",
+  "address": "مجمع نزار البايض، الطابق الثاني، شارع وصفي التل، إربد",
+  "phone": "0791590081",
+  "mapUrl": "https://www.google.com/maps/place/ALORA+EVENT/data=!4m7!3m6!1s0x2b9ab1fbd6a539e5:0x5d3e09cfe19a4158!8m2!3d32.5240358!4d35.876985!16s%2Fg%2F11kbb_0v_t!19sChIJ5Tml1vuxmisRWEGa4c8JPl0?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "باقة تنظيم صغيرة",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "جهة لتنظيم المناسبات والحفلات في شارع وصفي التل بمدينة إربد.",
+  "descriptionEn": "Event and party organiser on Wasfi Al-Tal Street in Irbid.",
+  "offered": "تخطيط مناسبات وتنسيق زهور وأعراس",
+  "services": [
+   {
+    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "min": 100,
+    "max": 180,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "min": 220,
+    "max": 380,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "min": 450,
+    "max": 800,
+    "unit": "للباقة"
+   },
+   {
+    "name": "تنظيم عرس كامل",
+    "min": 650,
+    "max": 1400,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم خطوبة",
+    "min": 150,
+    "max": 350,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم حناء",
+    "min": 120,
+    "max": 280,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنسيق يوم العرس فقط",
+    "min": 100,
+    "max": 200,
+    "unit": "لليوم"
+   },
+   {
+    "name": "تصميم ديكور مخصص",
+    "min": 40,
+    "max": 100,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "نقل وتركيب منفصل",
+    "min": 15,
+    "max": 40,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 153,
+  "category": "planners",
+  "titleAr": "البيروتي لتنظيم الحفلات",
+  "titleEn": "Beirouty Weddings & Events",
+  "area": "شارع الملك عبدالله بن الحسين",
+  "address": "K. Abdulla Bin Al-Hussain St., Irbid",
+  "phone": "0799455002",
+  "mapUrl": "https://www.google.com/maps/place/Beirouty+Weddings+And+Events+Planner/@32.5464796,35.8555932,17z/data=!3m1!4b1!4m6!3m5!1s0x151c769869e5c4a7:0xad66af1ca410dd8b!8m2!3d32.5464796!4d35.8555932!16s%2Fg%2F11c2pkpyyq?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 2500,
+  "pricingType": "STARTING_FROM",
+  "approximate": false,
+  "priceFor": "تنظيم حفلة عرس (سعر منشور)",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "جهة لتنظيم حفلات الزفاف والخطوبة والتخرج وأعياد الميلاد والمؤتمرات، ومقرها في إربد بشارع الملك عبدالله بن الحسين.",
+  "descriptionEn": "Planner for weddings, engagements, graduations, birthdays and conferences, based on King Abdullah bin Al-Hussain Street in Irbid.",
+  "offered": "تنظيم الأعراس والخطوبة والحفلات الخاصة",
+  "services": [
+   {
+    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "min": 150,
+    "max": 250,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "min": 300,
+    "max": 550,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "min": 650,
+    "max": 1200,
+    "unit": "للباقة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تنظيم عرس كامل",
+    "min": 900,
+    "max": 2000,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تنظيم خطوبة",
+    "min": 200,
+    "max": 450,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تنظيم حناء",
+    "min": 150,
+    "max": 350,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تنسيق يوم العرس فقط",
+    "min": 150,
+    "max": 300,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "إشراف وتجهيزات إضافية",
+    "min": 50,
+    "max": 150,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "نقل وتركيب منفصل",
+    "min": 20,
+    "max": 60,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حفلة عرس، تبدأ من (منشور بموقعهم)",
+    "min": 2500,
+    "max": 2500,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حفلة عرس، رقم تاني بنفس الموقع",
+    "min": 5000,
+    "max": 5000,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حفلة خطوبة، تبدأ من (منشور بموقعهم)",
+    "min": 1200,
+    "max": 1200,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   },
+   {
+    "name": "حفلة خطوبة، رقم تاني بنفس الموقع",
+    "min": 2500,
+    "max": 2500,
+    "unit": "للمناسبة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 154,
+  "category": "planners",
+  "titleAr": "ميموريا لتنظيم الأعراس",
+  "titleEn": "Memoria Wedding Planning",
+  "area": "شارع وصفي التل",
+  "address": "شارع وصفي التل، إربد",
+  "phone": "0797630815",
+  "mapUrl": "https://www.google.com/maps/place/Memoria+wedding+planning/@32.5319375,35.8779375,17z/data=!3m1!4b1!4m6!3m5!1s0x151c770008416d5d:0x75d4254d99fd81d3!8m2!3d32.5319375!4d35.8779375!16s%2Fg%2F11ytl7tnm1?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 90,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "باقة تنظيم صغيرة",
+  "capacity": null,
+  "rating": 4.4,
+  "descriptionAr": "تنظيم أعراس وحفلات في شارع وصفي التل بإربد.",
+  "descriptionEn": "Wedding planning on Wasfi Al-Tal Street in Irbid.",
+  "offered": "تنظيم مناسبات وأعراس",
+  "services": [
+   {
+    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "min": 90,
+    "max": 160,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "min": 180,
+    "max": 350,
+    "unit": "للباقة"
+   },
+   {
+    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "min": 400,
+    "max": 750,
+    "unit": "للباقة"
+   },
+   {
+    "name": "تنظيم عرس كامل",
+    "min": 600,
+    "max": 1300,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم خطوبة",
+    "min": 130,
+    "max": 300,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنظيم حناء",
+    "min": 100,
+    "max": 250,
+    "unit": "للمناسبة"
+   },
+   {
+    "name": "تنسيق يوم العرس فقط",
+    "min": 100,
+    "max": 200,
+    "unit": "لليوم"
+   },
+   {
+    "name": "نقل وتركيب منفصل",
+    "min": 15,
+    "max": 40,
+    "unit": "للخدمة"
+   }
+  ]
+ },
+ {
+  "id": 159,
+  "category": "invitations",
+  "titleAr": "مطبعة الفردوس",
+  "titleEn": "Al-Firdous Press",
+  "area": "شارع الأمير نايف",
+  "address": "شارع الأمير نايف، إربد",
+  "phone": "0795558037",
+  "mapUrl": "https://www.google.com/maps/place/%D9%85%D8%B7%D8%A8%D8%B9%D8%A9+%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3+-+Al+Fardawos%E2%80%AD/@32.5587615,35.851856,17z/data=!3m1!4b1!4m6!3m5!1s0x151c769fa5fed6cb:0x975a8537b8a3f259!8m2!3d32.5587615!4d35.851856!16s%2Fg%2F11d_z6sh55?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 15,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "100 بطاقة عادية",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "مطبعة في إربد، من شغلها توزيعات وبطاقات الأعراس.",
+  "descriptionEn": "Print shop in Irbid whose work includes wedding favours and cards.",
+  "offered": "طباعة",
+  "services": [
+   {
+    "name": "100 بطاقة عادية",
+    "min": 15,
+    "max": 25,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "200 بطاقة عادية",
+    "min": 25,
+    "max": 45,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "300 بطاقة عادية",
+    "min": 35,
+    "max": 60,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "100 بطاقة فخمة",
+    "min": 35,
+    "max": 65,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "200 بطاقة فخمة",
+    "min": 60,
+    "max": 120,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "300 بطاقة فخمة",
+    "min": 85,
+    "max": 170,
+    "unit": "للطلبية",
+    "unconfirmed": true
+   },
+   {
+    "name": "تصميم بطاقة خاصة",
+    "min": 5,
+    "max": 15,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "دعوة رقمية ثابتة",
+    "min": 3,
+    "max": 10,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "دعوة فيديو متحركة",
+    "min": 10,
+    "max": 25,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   },
+   {
+    "name": "توصيل داخل إربد",
+    "min": 1,
+    "max": 3,
+    "unit": "للخدمة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 160,
+  "category": "invitations",
+  "titleAr": "المسار الذهبي (ذهب ويب)",
+  "titleEn": "Dahab Web",
+  "area": "غرب دوار اليوسفي - مجمع جمعة سنتر 7",
+  "address": "إربد، مجمع جمعة سنتر 7، الطابق الرابع، مكتب 20، غرب دوار اليوسفي",
+  "phone": "0799268661",
+  "mapUrl": "https://www.google.com/maps/place/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A+%E2%80%93+TGL%E2%80%AD/data=!4m7!3m6!1s0x151c77e1e900b77b:0xbd6c8c05211b809e!8m2!3d32.5293125!4d35.8694375!16s%2Fg%2F11nr559p87!19sChIJe7cA6eF3HBURnoAbIQWMbL0?authuser=0&hl=en&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+  "price": 25,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "دعوة رقمية أساسية",
+  "capacity": null,
+  "rating": 5.0,
+  "descriptionAr": "مكتب في إربد يقدم دعوات زفاف إلكترونية ومطبوعة، مع عدة باقات للبطاقة الرقمية تبدأ من 25 ديناراً.",
+  "descriptionEn": "Irbid studio offering digital and printed wedding invitations, with several digital-card packages starting at 25 JOD.",
+  "offered": "تصميم دعوات زفاف رقمية وملفات جاهزة للطباعة",
+  "services": [
+   {
+    "name": "كرت رقمي أساسي",
+    "min": 25,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دعوة تفاعلية",
+    "min": 50,
+    "max": 50,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دعوة كاملة (تأكيد حضور)",
+    "min": 90,
+    "max": 90,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "دعوة خاصة مؤمّنة",
+    "min": 90,
+    "max": 90,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "باقة النخبة",
+    "min": 150,
+    "max": 150,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "ملف مطبوعات جاهز للطباعة (بدون طباعة)",
+    "min": 25,
+    "max": 25,
+    "unit": "للخدمة"
+   },
+   {
+    "name": "100 بطاقة عادية: تصميم وطباعة عند مطبعة",
+    "min": 40,
+    "max": 50,
+    "unit": "للطلبية"
+   },
+   {
+    "name": "200 بطاقة عادية: تصميم وطباعة عند مطبعة",
+    "min": 50,
+    "max": 70,
+    "unit": "للطلبية"
+   },
+   {
+    "name": "300 بطاقة عادية: تصميم وطباعة عند مطبعة",
+    "min": 60,
+    "max": 85,
+    "unit": "للطلبية"
+   },
+   {
+    "name": "100 بطاقة فخمة: تصميم وطباعة عند مطبعة",
+    "min": 60,
+    "max": 90,
+    "unit": "للطلبية"
+   },
+   {
+    "name": "200 بطاقة فخمة: تصميم وطباعة عند مطبعة",
+    "min": 85,
+    "max": 145,
+    "unit": "للطلبية"
+   },
+   {
+    "name": "300 بطاقة فخمة: تصميم وطباعة عند مطبعة",
+    "min": 110,
+    "max": 195,
+    "unit": "للطلبية"
+   }
+  ]
+ },
+ {
+  "id": 165,
+  "category": "transportation",
+  "titleAr": "جت للنقل السياحي - إربد",
+  "titleEn": "JETT Transport - Irbid",
+  "area": "أيدون",
+  "address": "أيدون، مدخل مجمع عمان الجنوبي، إربد",
+  "phone": "065664141",
+  "mapUrl": "https://www.google.com/maps/place/Jett+Transport/@32.5334936,35.8692727,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76f51c0c436b:0x19f5d644c29137c4!8m2!3d32.5334936!4d35.8692727!16s%2Fg%2F12cp6ky2n?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 45,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "فان 7–8 ركاب لنصف يوم (5 ساعات)",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "شركة نقل لها مكتب في أيدون بإربد، تؤجر حافلات مع سائق، وتقدم خدمة جت ليمو للمناسبات الخاصة.",
+  "descriptionEn": "Transport company with an office in Aydoun, Irbid, hiring buses with drivers and offering JETT Limo for special occasions.",
+  "offered": "نقل ركاب وحافلات سياحية، استئجار الحافلة مع سائق، الوقود مشمول حسب الشروط، نصف اليوم 5 ساعات واليوم 10",
+  "services": [
+   {
+    "name": "فان 7–8 ركاب",
+    "min": 45,
+    "max": 75,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "فان 12 راكب",
+    "min": 60,
+    "max": 90,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 17 راكب",
+    "min": 75,
+    "max": 115,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 30 راكب",
+    "min": 105,
+    "max": 160,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 49 راكب",
+    "min": 150,
+    "max": 230,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 64 راكب",
+    "min": 200,
+    "max": 300,
+    "unit": "نصف يوم (5 ساعات)",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية",
+    "min": 15,
+    "max": 35,
+    "unit": "للساعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 166,
+  "category": "transportation",
+  "titleAr": "الثريا لتأجير السيارات",
+  "titleEn": "Al Thuraya Rent a Car",
+  "area": "شارع راتب البطاينة",
+  "address": "شارع راتب البطاينة، مقابل غرفة تجارة إربد بجانب كازية المناصير، إربد",
+  "phone": "0795534423",
+  "mapUrl": "https://www.google.com/maps/place/Al+Thuraya+Rental+Cars+-+IRBID/@32.5447073,35.8589613,17z/data=!3m1!4b1!4m6!3m5!1s0x151c769196aa385f:0xbfeae17ff1bfc5ef!8m2!3d32.5447073!4d35.8589613!16s%2Fg%2F11c5xc6bzq?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 90,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 4.1,
+  "descriptionAr": "مكتب لتأجير السيارات في إربد يعمل منذ 1998، يوفر سيارات سياحية وسيارات نقل عائلي وحافلات بالإيجار اليومي والأسبوعي.",
+  "descriptionEn": "Irbid car rental office operating since 1998, offering cars, family transport vehicles and buses on daily and weekly hire.",
+  "offered": "تأمين أضرار وسرقة وطرف ثالث بشروط، وديعة عند الاستلام، مبلغ التحمل 1000 دولار، الحجز الإلكتروني لأقل من 3 أيام 200 كم باليوم",
+  "services": [
+   {
+    "name": "سيارة اقتصادية بدون سائق",
+    "min": 20,
+    "max": 30,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة متوسطة بدون سائق",
+    "min": 30,
+    "max": 45,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 60,
+    "max": 100,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "اقتصادية مع سائق",
+    "min": 50,
+    "max": 75,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 90,
+    "max": 145,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية مع سائق",
+    "min": 8,
+    "max": 15,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين منفصل (ميزانية)",
+    "min": 15,
+    "max": 30,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "كيلومتر إضافي",
+    "min": 0.1,
+    "max": 0.1,
+    "unit": "للكيلومتر",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 167,
+  "category": "transportation",
+  "titleAr": "عزام كتكت لتأجير السيارات السياحية",
+  "titleEn": "Azzam KutKut Rent a Car",
+  "area": "شارع بغداد",
+  "address": "شارع بغداد مقابل البنك العقاري المصري، إربد",
+  "phone": "0795522700",
+  "mapUrl": "https://www.google.com/maps/place/Azzam+KutKut+Rent+A+Car+-+Irbid/@32.5539098,35.8546234,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76995db90c09:0xf85f2070fb2a21ec!8m2!3d32.5539098!4d35.8546234!16s%2Fg%2F11csb47s77?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 4.1,
+  "descriptionAr": "مكتب لتأجير السيارات السياحية في إربد بشارع بغداد، مع خدمة توصيل من وإلى مطار الملكة علياء.",
+  "descriptionEn": "Irbid rental office on Baghdad Street renting tourist cars, with transfers to and from Queen Alia Airport.",
+  "offered": "تأجير سيارات سياحية",
+  "services": [
+   {
+    "name": "سيارة اقتصادية بدون سائق",
+    "min": 22,
+    "max": 32,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة صالون متوسطة بدون سائق",
+    "min": 30,
+    "max": 50,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة دفع رباعي",
+    "min": 45,
+    "max": 80,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 65,
+    "max": 120,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عادية مع سائق",
+    "min": 55,
+    "max": 85,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 100,
+    "max": 165,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية مع سائق",
+    "min": 10,
+    "max": 18,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين منفصل (ميزانية)",
+    "min": 20,
+    "max": 35,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 168,
+  "category": "transportation",
+  "titleAr": "رم لتأجير السيارات",
+  "titleEn": "Rum Car Rental",
+  "area": "مجمع عمّان الجديد",
+  "address": "عند مجمع عمّان (باصات جت)، إربد",
+  "phone": "0796905590",
+  "mapUrl": "https://www.google.com/maps/place/Rum+Car+Rental+-+%D8%B1%D9%85+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%E2%80%AD/@32.5294952,35.8703536,17z/data=!3m1!4b1!4m6!3m5!1s0x151c772ecf534e97:0xeba885829a9b49a4!8m2!3d32.5294952!4d35.8703536!16s%2Fg%2F11h18cn583?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 105,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 4.7,
+  "descriptionAr": "مكتب تأجير سيارات في إربد.",
+  "descriptionEn": "Car rental office in Irbid.",
+  "offered": "تأجير سيارات للأعراس والمناسبات",
+  "services": [
+   {
+    "name": "سيارة عادية بدون سائق",
+    "min": 25,
+    "max": 35,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة متوسطة بدون سائق",
+    "min": 35,
+    "max": 55,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 70,
+    "max": 130,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عادية مع سائق",
+    "min": 60,
+    "max": 90,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 105,
+    "max": 180,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عرس فخمة مع سائق وزينة",
+    "min": 125,
+    "max": 210,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية مع سائق",
+    "min": 10,
+    "max": 20,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين منفصل",
+    "min": 20,
+    "max": 40,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 169,
+  "category": "transportation",
+  "titleAr": "أحمد أبو ريان العبابنه لتأجير السيارات وتزيينها للعرسان",
+  "titleEn": "Ahmad Abu Rayyan wedding cars",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0778845109",
+  "mapUrl": "https://www.google.com/maps/place/%D8%A3%D8%AD%D9%85%D8%AF+%D8%A3%D8%A8%D9%88+%D8%B1%D9%8A%D8%A7%D9%86+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%A8%D9%86%D9%87+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%D9%88%D8%AA%D8%B2%D9%8A%D9%8A%D9%86%D9%87%D8%A7+%D9%84%D9%84%D8%B9%D8%B1%D8%B3%D8%A7%D9%86%E2%80%AD/@32.5550069,35.8923389,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7515e4634ba5:0xc5134c3428101a43!8m2!3d32.5550069!4d35.8923389!16s%2Fg%2F11lh6h6pd5?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 100,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 4.6,
+  "descriptionAr": "تأجير سيارات وتزيينها للعرسان في إربد.",
+  "descriptionEn": "Car rental and wedding-car decoration in Irbid.",
+  "offered": "تأجير السيارات وتزيينها للعرسان",
+  "services": [
+   {
+    "name": "سيارة عرس عادية بدون سائق",
+    "min": 25,
+    "max": 45,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عرس عادية مع سائق",
+    "min": 60,
+    "max": 95,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 65,
+    "max": 130,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 100,
+    "max": 180,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق وتزيين",
+    "min": 120,
+    "max": 220,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية مع سائق",
+    "min": 10,
+    "max": 20,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين بسيط",
+    "min": 10,
+    "max": 20,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين ورد صناعي وشرائط",
+    "min": 20,
+    "max": 35,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين ورد طبيعي",
+    "min": 35,
+    "max": 65,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين السيارة ومسكة العروس",
+    "min": 30,
+    "max": 70,
+    "unit": "للبكج",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 170,
+  "category": "transportation",
+  "titleAr": "الخبراء لتأجير السيارات",
+  "titleEn": "Al Khubara Car Rental",
+  "area": "إربد",
+  "address": "إربد",
+  "phone": "0796727274",
+  "mapUrl": "https://www.google.com/maps/place/%D8%A7%D9%84%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%E2%80%AD/@32.5332299,35.8709229,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77404fee020f:0xb00012d800edd874!8m2!3d32.5332299!4d35.8709229!16s%2Fg%2F11n735g4st?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 85,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 4.3,
+  "descriptionAr": "مكتب تأجير سيارات سياحية في إربد.",
+  "descriptionEn": "Car rental office in Irbid.",
+  "offered": "تأجير سيارات للعطل والمناسبات",
+  "services": [
+   {
+    "name": "سيارة اقتصادية بدون سائق",
+    "min": 20,
+    "max": 30,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة متوسطة بدون سائق",
+    "min": 28,
+    "max": 45,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 55,
+    "max": 100,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عادية مع سائق",
+    "min": 50,
+    "max": 80,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 85,
+    "max": 150,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين منفصل (ميزانية)",
+    "min": 15,
+    "max": 30,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "فان 7–9 ركاب",
+    "min": 45,
+    "max": 80,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 15–20 راكب",
+    "min": 75,
+    "max": 130,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "باص 25–30 راكب",
+    "min": 100,
+    "max": 170,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية للسيارة مع سائق",
+    "min": 8,
+    "max": 15,
+    "unit": "للساعة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية للباص",
+    "min": 15,
+    "max": 25,
+    "unit": "للساعة",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": 171,
+  "category": "transportation",
+  "titleAr": "القاسم لتأجير السيارات",
+  "titleEn": "Al Qasim Car Rental",
+  "area": "شارع بغداد",
+  "address": "شارع بغداد، إربد",
+  "phone": "0795684919",
+  "mapUrl": "https://www.google.com/maps/place/Al+Qasim/@32.551348,35.8617454,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77b4884235a9:0x2d35d981edd32687!8m2!3d32.551348!4d35.8617454!16s%2Fg%2F11j48fc7b9?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "price": 90,
+  "pricingType": "STARTING_FROM",
+  "approximate": true,
+  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "capacity": null,
+  "rating": 3.4,
+  "descriptionAr": "مكتب تأجير سيارات على شارع بغداد في إربد.",
+  "descriptionEn": "Car rental office on Baghdad Street in Irbid.",
+  "offered": "مدرج ضمن مزودي سيارات الأعراس بإربد",
+  "services": [
+   {
+    "name": "سيارة اقتصادية بدون سائق",
+    "min": 20,
+    "max": 32,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة متوسطة بدون سائق",
+    "min": 30,
+    "max": 45,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة بدون سائق",
+    "min": 60,
+    "max": 110,
+    "unit": "لليوم",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عادية مع سائق",
+    "min": 50,
+    "max": 80,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة فخمة مع سائق",
+    "min": 90,
+    "max": 155,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "سيارة عرس مزينة مع سائق",
+    "min": 110,
+    "max": 185,
+    "unit": "حتى 8 ساعات",
+    "unconfirmed": true
+   },
+   {
+    "name": "تزيين منفصل (ميزانية)",
+    "min": 15,
+    "max": 35,
+    "unit": "للسيارة",
+    "unconfirmed": true
+   },
+   {
+    "name": "ساعة إضافية مع سائق",
+    "min": 10,
+    "max": 18,
+    "unit": "للساعة",
+    "unconfirmed": true
+   }
+  ]
+ }
+]
