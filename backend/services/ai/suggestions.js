@@ -100,7 +100,8 @@ async function suggestionsFor(updates, request, details, language) {
       listings: shown.map(({ services: _, cost, what, tier, suitable, over, ...l }) => ({
         ...l,
         cost,
-        what: what || null,
+        // A note from collecting the data, not something for the customer
+        what: what?.replace(/\s*\(نفس التقدير[^)]*\)/, "") || null,
         tier: tier || null,
         suitable,
         over: details.budget && cost > details.budget ? cost - details.budget : null,
