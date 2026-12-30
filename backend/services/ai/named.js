@@ -21,10 +21,13 @@ function namedIn(message, listings) {
     // "صالة الشرق" for "صالة الشرق للاحتفالات"
     const plain = name.replace(TAIL, "");
     if (plain !== name && plain.length >= 8 && text.includes(plain)) return true;
-    const short = shortName(name);
-    if (short === name || short.length < 4) return false;
-    const escaped = short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`${BEFORE_SHORT}${escaped}(?![a-z\\u0621-\\u064A])`).test(text);
+    // Also without "قاعة/صالة": "احجزلي قصر العلا" for "صالة قصر العلا للاحتفالات"
+    return [name, plain].some((full) => {
+      const short = shortName(full);
+      if (short === full || short.length < 4) return false;
+      const escaped = short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`${BEFORE_SHORT}${escaped}(?![a-z\\u0621-\\u064A])`).test(text);
+    });
   };
   return listings.filter((l) => says(l.titleAr) || says(l.titleEn)).slice(0, 2);
 }

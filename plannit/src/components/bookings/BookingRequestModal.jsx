@@ -184,7 +184,7 @@ export default function BookingRequestModal({ open, listing, listingTitleText, l
                 onChange={update("contactPhone")}
                 aria-invalid={Boolean(errorFor("contactPhone"))}
                 aria-describedby="booking-phone-hint"
-                className={`${inputClass(errorFor("contactPhone"))} ps-10 pe-4 rtl:text-right`}
+                className={`${inputClass(errorFor("contactPhone"))} ps-10 pe-4 rtl:ps-4 rtl:pe-10 rtl:text-right`}
               />
             </div>
             {errorFor("contactPhone") ? (

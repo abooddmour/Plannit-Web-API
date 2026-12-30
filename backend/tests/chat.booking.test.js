@@ -117,6 +117,12 @@ test("one hall is not accepted twice for the same day", async () => {
   assert.equal(refused.json.error.details.reason, "DATE_TAKEN");
   const rows = await prisma.bookingRequest.findMany({ where: { listingId: hallId, eventDate: new Date(date) } });
   assert.deepEqual(rows.map((r) => r.status).sort(), ["ACCEPTED", "PENDING"]);
+  // And nobody can send a new request that could never be accepted
+  const winner = results.findIndex((r) => r.status === 200);
+  await call("POST", `/bookings/${ids[1 - winner]}/cancel`, [acc.a, acc.b][1 - winner], {});
+  const late = await call("POST", "/bookings", [acc.a, acc.b][1 - winner], { listingId: hallId, eventDate: date, guestCount: 100, message: "Our event." });
+  assert.equal(late.status, 409);
+  assert.equal(late.json.error.details.reason, "DATE_TAKEN");
 });
 
 test("cards come even when the model records nothing", async () => {

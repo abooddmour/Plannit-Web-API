@@ -176,6 +176,8 @@ test("a listing is found by name without its bracketed suffix, or by its short n
   assert.deepEqual(found("احجزلي النخيل انت"), ["p"]);
   assert.deepEqual(found("book the Jasmine for me"), ["j"]);
   assert.deepEqual(found("بدي ورد الياسمين"), []);
+  const long = [{ id: "u", titleAr: "صالة قصر العلا للاحتفالات", titleEn: "Qasr Al-Ola Hall" }];
+  assert.deepEqual(namedIn("احجزلي قصر العلا", long).map((l) => l.id), ["u"]);
 });
 
 test("saying it will add a hall to the plan is an action it cannot take", () => {

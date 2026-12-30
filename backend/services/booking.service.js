@@ -185,6 +185,7 @@ async function createBooking(customerId, { listingId, eventDate, guestCount, mes
         capacity: true,
         providerProfileId: true,
         providerProfile: { select: { businessName: true, userId: true, managementType: true } },
+        category: { select: { slug: true } },
       },
     });
     if (!listing) throw ApiError.notFound("Listing not found");
@@ -215,6 +216,12 @@ async function createBooking(customerId, { listingId, eventDate, guestCount, mes
         duplicate: true,
         bookingId: duplicate.id,
       });
+    }
+
+    // A hall that already accepted that day could never accept this request
+    if (listing.category.slug === "venues") {
+      const taken = await tx.bookingRequest.count({ where: { listingId, eventDate, status: "ACCEPTED" } });
+      if (taken) throw ApiError.conflict("This hall already has an accepted booking on that date", { reason: "DATE_TAKEN" });
     }
 
     const pending = await tx.bookingRequest.count({ where: { customerId, status: "PENDING" } });
