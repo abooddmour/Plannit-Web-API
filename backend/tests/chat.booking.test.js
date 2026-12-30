@@ -102,8 +102,14 @@ test("the assistant is told where the user's own booking requests stand", async 
   answer = model("طلبك لسا بانتظار رد صاحب القاعة.", {});
   await say(acc.a, "شو صار بحجزي؟");
   assert.match(sent[0][0].content, new RegExp(`PENDING[^\\n]*${day(40)}|${day(40)}[^\\n]*PENDING`));
-  await say(acc.b, "شو صار بحجزي؟");
+  const other = await say(acc.b, "شو صار بحجزي؟");
   assert.doesNotMatch(sent[1][0].content, new RegExp(day(40)));
+  assert.doesNotMatch(JSON.stringify(other.json.data), new RegExp(day(40)));
+  // The answer names the hall, under the reply so the model never reads the name
+  const res = await say(acc.a, "وين صار طلبي؟");
+  const hall = await prisma.listing.findUnique({ where: { id: hallId } });
+  assert.match(res.json.data.suggestions[0].note, new RegExp(`${hall.titleAr}.*${day(40)}.*بانتظار الرد`));
+  assert.ok(!res.json.data.reply.includes(hall.titleAr));
 });
 
 test("one hall is not accepted twice for the same day", async () => {

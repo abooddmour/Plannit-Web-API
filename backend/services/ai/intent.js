@@ -55,6 +55,16 @@ function readEvent(message) {
   return found.length === 1 ? found[0][0] : null;
 }
 
+// "What happened with my booking?": the user's own requests, asked about rather than changed
+const MY_REQUESTS = new RegExp(`${ar("حجزي|حجوزاتي|حجوزاتنا|طلبي|طلباتي|طلب الحجز|طلبات الحجز")}|${en("my (?:bookings?|booking requests?|requests?|reservations?)")}`);
+const ASKS_STATUS = new RegExp(`${ar("شو|وين|كيف|حاله|وضع|صار|وصل|انقبل|انقبلت|انرفض|انرفضت|وافق|وافقو|وافقوا|ردو|ردوا|فرجيني|ورجيني|اعرض")}|${en("what|where|status|accepted|declined|show|news|update|reply")}`);
+const CHANGES = new RegExp(`${ar("الغي|الغيلي|الغاء|كنسل|غير|عدل|بدل")}|${en("cancel|change|edit")}`);
+
+function asksStatus(message) {
+  const text = fold(message);
+  return MY_REQUESTS.test(text) && ASKS_STATUS.test(text) && !CHANGES.test(text);
+}
+
 /** @returns {{services: string[], show: boolean}} */
 function readRequest(message) {
   const text = fold(message);
@@ -64,4 +74,4 @@ function readRequest(message) {
   };
 }
 
-module.exports = { readRequest, readEvent };
+module.exports = { readRequest, readEvent, asksStatus };

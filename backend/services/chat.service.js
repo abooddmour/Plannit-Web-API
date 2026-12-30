@@ -8,7 +8,7 @@ const { claimsBooking } = require("./ai/bookingGuard");
 const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor } = require("./ai/named");
-const { readRequest, readEvent } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -22,6 +22,23 @@ const PLAN_INTRO = {
   ar: "رتبتلك خطة أولية تحت. بدّل أي خيار، أو اكبس «احجز» على اللي بعجبك.",
   en: "Here is a first plan. Swap any option, or press Book on the ones you like.",
 };
+
+// The user's own requests, written by the server with the business named
+const STATUS_INTRO = { ar: "هاي آخر طلبات الحجز تبعتك، والتفاصيل في «حجوزاتي».", en: "Here are your latest booking requests; details are in My bookings." };
+const NO_REQUESTS = { ar: "ما عندك طلبات حجز لسا. لما تطلعلك الخدمة اكبس «احجز».", en: "You have no booking requests yet. Press Book on a service when it shows." };
+const STATUS = {
+  PENDING: { ar: "بانتظار الرد", en: "waiting for a reply" },
+  ACCEPTED: { ar: "مقبول", en: "accepted" },
+  DECLINED: { ar: "مرفوض", en: "declined" },
+  CANCELLED: { ar: "ملغى", en: "cancelled" },
+};
+
+// The names go in a note under the reply, not in the reply: the model reads replies, not notes
+function statusGroups(bookings, language) {
+  if (!bookings.length) return [];
+  const note = bookings.map((b) => `• ${b.title[language]}، ${b.date}: ${STATUS[b.status][language]}`).join("\n");
+  return [{ category: "bookings", note: language === "en" ? note.replaceAll("،", ",") : note, listings: [] }];
+}
 
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
@@ -118,10 +135,14 @@ async function bookingsOf(userId) {
   const rows = await prisma.bookingRequest.findMany({
     where: { customerId: userId },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    take: 3,
-    select: { status: true, eventDate: true },
+    take: 5,
+    select: { status: true, eventDate: true, listingTitleAr: true, listingTitleEn: true },
   });
-  return rows.map((row) => ({ status: row.status, date: row.eventDate.toISOString().slice(0, 10) }));
+  return rows.map((row) => ({
+    status: row.status,
+    date: row.eventDate.toISOString().slice(0, 10),
+    title: { ar: row.listingTitleAr || row.listingTitleEn, en: row.listingTitleEn || row.listingTitleAr },
+  }));
 }
 
 // The tapped choices as changes to the event: a tapped service list replaces the saved one
@@ -202,8 +223,14 @@ async function reply(userId, { message, language, picks }) {
   // Recorded before the model is asked, so its memory line already has them
   const known = picks ? applyUpdates(saved, picked) : saved;
   const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings, picked);
+  const status = !picks && !readRequest(message).services.length && asksStatus(message);
   // Saved only with its answer: a failed message can be sent again without repeating it
   if (!result) {
+    if (status) {
+      const lang = languageOf(message, language);
+      const suggestions = statusGroups(bookings, lang);
+      return { reply: (suggestions.length ? STATUS_INTRO : NO_REQUESTS)[lang], mode: "live", details: known, suggestions };
+    }
     // The listings asked for do not depend on a model
     const request = readRequest(message);
     const wanted = picks ? picked : request.services.length ? { addServices: request.services } : {};
@@ -220,13 +247,16 @@ async function reply(userId, { message, language, picks }) {
   const starter = starterFor(updates || {}, details, Boolean(picks));
   if (starter) details.services = starter;
   const request = { ...readRequest(message), all: Boolean(picks || starter) };
-  const { named, groups: suggestions } = await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
-  const empty = suggestions.length && suggestions.every((group) => !group.listings.length);
+  const { named, groups: suggestions } = status
+    ? { named: false, groups: statusGroups(bookings, replyIn) }
+    : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
+  const empty = !status && suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
   const written = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
   // A tapped plan, or a model that recites the list again, gets the short line
   const recited = picks || text.length > 220 || /\n\s*[-•*\d]/.test(text);
-  const said = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
+  const planned = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
+  const said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
   const now = Date.now();
   await prisma.$transaction([
     prisma.chatMessage.createMany({
