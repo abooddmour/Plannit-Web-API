@@ -34,7 +34,7 @@ function namedIn(message, listings) {
 }
 
 // A question that only makes sense about the business just talked about: "شو رقمهم؟"
-const ASKS_CONTACT = /رقم(?:هم|ها|ه)|تلفون|(?:كيف )?(?:اتواصل|احكي) معهم|وين (?:مكانهم|مكانها|موقعهم|موقعها|محلهم|هم|هي)(?![\u0621-\u064A])|عنوان(?:هم|ها)|موقع(?:هم|ها)/;
+const ASKS_CONTACT = /رقم(?:هم|ها|ه)?(?![\u0621-\u064A])|وين (?:صاله|قاعه|محل)|تلفون|(?:كيف )?(?:اتواصل|احكي) معهم|وين (?:مكانهم|مكانها|موقعهم|موقعها|محلهم|هم|هي)(?![\u0621-\u064A])|عنوان(?:هم|ها)|موقع(?:هم|ها)/;
 const ASKS_MORE = /(?:سعر|تقييم|خدمات|اسعار|منيو)(?:هم|ها)(?![\u0621-\u064A])|بتساع|بيساعو/;
 const asksContact = (message) => ASKS_CONTACT.test(fold(message));
 const followsUp = (message) => asksContact(message) || ASKS_MORE.test(fold(message));

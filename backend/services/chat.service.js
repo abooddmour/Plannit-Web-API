@@ -355,7 +355,7 @@ async function reply(userId, { message, language, picks }) {
   }
   // A first plan that just appeared is said, not only shown
   if (replyIn === "ar" && starter && !named && suggestions.length && !empty && !/تحت|خطه|خطة|اقتراح/.test(said)) {
-    said = `رتبتلك خطة أولية تحت. ${said}`;
+    said = `${said}\nوهاي خطة أولية تحت، بدّل فيها اللي بدك ياه.`;
   }
   const now = Date.now();
   await prisma.$transaction([

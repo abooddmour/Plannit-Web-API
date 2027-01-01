@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { readRequest, readEvent, readCorrection, asksTotal, asksToBook } = require("../services/ai/intent");
 const { applyUpdates, spokenDay } = require("../services/ai/details");
 const { tidyReply } = require("../services/ai/tidy");
-const { asksCheaper, followsUp } = require("../services/ai/named");
+const { asksCheaper, followsUp, asksContact } = require("../services/ai/named");
 const { createRouter } = require("../services/ai/router");
 
 test("the occasion is read from everyday ways of saying it", () => {
@@ -79,4 +79,10 @@ test("a short follow-up is about the business just named", () => {
   assert.equal(followsUp("شو رقمهم؟"), true);
   assert.equal(followsUp("وين مكانهم"), true);
   assert.equal(followsUp("بدي قاعة"), false);
+});
+
+test("asking for a number by name is a contact question", () => {
+  assert.equal(asksContact("شو رقم صالة قصر النخيل؟"), true);
+  assert.equal(asksContact("وين محل الورد"), true);
+  assert.equal(asksContact("بدي رقمين"), false);
 });
