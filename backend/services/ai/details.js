@@ -169,10 +169,26 @@ function movedDate(meaning, message, stored, now) {
   return date > ammanToday(now) ? iso(date) : null;
 }
 
+// "وبعدها كتب كتاب", "وليلة الحنا": another occasion of its own, not a correction of the first
+const ANOTHER = /(^|\s)(و?بعدها|و?بعديها|وليله|ويوم|وسهره|وكمان عنا|وعنا كمان)(\s|$)|(^|\s)و?(ليله|يوم) ال(حنا|عرس)/;
+const anotherOccasion = (current, updates, message) =>
+  Boolean(current.eventType && updates.eventType && eventKey(updates.eventType) !== current.eventType && ANOTHER.test(fold(message)));
+
+// Tomorrow and the day after are certain, so they are recorded even when a model misses them
+function spokenDay(message) {
+  const text = fold(message);
+  if (/(^|\s)بعد (بكره|بكرا)(?![\u0621-\u064A])/.test(text)) return { inDays: 2 };
+  return /(^|\s)(بكره|بكرا)(?![\u0621-\u064A])/.test(text) && !/(مش|مو) بكر/.test(text) ? { inDays: 1 } : null;
+}
+
 /** A field left out is unchanged, null cancels it, an unusable value is ignored. */
 function applyUpdates(current, updates, now = new Date(), message = "") {
   if (!updates || typeof updates !== "object") return { ...current };
   const next = updates.reset === true ? {} : { ...current };
+  if (anotherOccasion(current, updates, message)) {
+    delete next.date;
+    delete next.services;
+  }
   for (const [name, read] of Object.entries(FIELDS)) {
     if (!(name in updates)) continue;
     if (name === "date" && updates.date?.inDays === 1 && saysLunchNotTomorrow(message)) continue;
@@ -246,4 +262,4 @@ const spokenLanguage = (messages, fallback) => {
 // An Arabic text may carry a few English words and the other way round
 const mostlyArabic = (text) => (text.match(/[\u0600-\u06FF]/g) || []).length > (text.match(/[a-z]/gi) || []).length;
 
-module.exports = { spokenLanguage, mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES, STARTER_SERVICES };
+module.exports = { spokenDay, spokenLanguage, mostlyArabic, languageOf, isArabic, fold, CITY_AR, cityKey, resolveDate, applyUpdates, parseModelOutput, describeDetails, SERVICES, STARTER_SERVICES };

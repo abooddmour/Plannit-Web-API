@@ -5,7 +5,7 @@ const { createRouter } = require("./ai/router");
 const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
 const { claimsBooking } = require("./ai/bookingGuard");
-const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
+const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
@@ -206,10 +206,14 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const theirServices = Array.isArray(output.updates.addServices) ? output.updates.addServices : [];
         const misread =
           request.services.some((slug) => slug !== "venues") && !theirServices.some((slug) => request.services.includes(slug));
-        const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
+        // A planner or a studio the words never mention is the model's own idea
+        const asked = theirServices.filter((slug) => !["planners", "studios"].includes(slug) || request.services.includes(slug));
+        const named = [...new Set([...(misread ? [] : asked), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
         readBareNumber(messages.at(-1).content, known, updates);
+        const day = !updates.date && spokenDay(messages.at(-1).content);
+        if (day) updates.date = day;
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
         if (occasion) updates.eventType = occasion;
@@ -285,7 +289,7 @@ async function reply(userId, { message, language, picks }) {
   const request = { ...readRequest(message), cheapest, all: Boolean(picks || starter || dropped || total || cheapest || (changed && details.services?.length)) };
   const { named, groups: suggestions } = status
     ? { named: false, groups: statusGroups(bookings, replyIn) }
-    : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
+    : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en", earlier.filter((m) => m.role === "user").map((m) => m.content));
   const empty = !status && suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
   const written = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
@@ -313,6 +317,10 @@ async function reply(userId, { message, language, picks }) {
     if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
     // "Try again" above the cards that did come would be wrong
     else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
+  }
+  // A first plan that just appeared is said, not only shown
+  if (replyIn === "ar" && starter && !named && suggestions.length && !empty && !/تحت|خطه|خطة|اقتراح/.test(said)) {
+    said = `رتبتلك خطة أولية تحت. ${said}`;
   }
   const now = Date.now();
   await prisma.$transaction([

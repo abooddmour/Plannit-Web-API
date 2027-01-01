@@ -2,9 +2,9 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readRequest, readEvent, readCorrection, asksTotal, asksToBook } = require("../services/ai/intent");
-const { applyUpdates } = require("../services/ai/details");
+const { applyUpdates, spokenDay } = require("../services/ai/details");
 const { tidyReply } = require("../services/ai/tidy");
-const { asksCheaper } = require("../services/ai/named");
+const { asksCheaper, followsUp } = require("../services/ai/named");
 const { createRouter } = require("../services/ai/router");
 
 test("the occasion is read from everyday ways of saying it", () => {
@@ -61,4 +61,22 @@ test("a preferred provider answers first and the others back it up", async () =>
   failing = "gemini";
   await router.complete([], { prefer: "gemini" });
   assert.deepEqual(calls, ["gemini", "gemini", "groq"]);
+});
+
+test("another occasion starts clean, a correction keeps what was said, and بكرا is recorded", () => {
+  const now = new Date("2027-01-01T09:00:00Z");
+  const jaha = { eventType: "jaha", date: "2027-01-08", services: ["catering"], guests: 120 };
+  const second = applyUpdates(jaha, { eventType: "katb_kitab", guests: 50 }, now, "وبعدها كتب كتاب بشهر ٤، ٥٠ شخص");
+  assert.deepEqual(second, { eventType: "katb_kitab", guests: 50 });
+  const corrected = applyUpdates(jaha, { eventType: "katb_kitab" }, now, "لا قصدي كتب كتاب");
+  assert.equal(corrected.date, "2027-01-08");
+  assert.deepEqual(spokenDay("احجزلي اياها بكرا"), { inDays: 1 });
+  assert.deepEqual(spokenDay("بعد بكرا"), { inDays: 2 });
+  assert.equal(spokenDay("مش بكرا"), null);
+});
+
+test("a short follow-up is about the business just named", () => {
+  assert.equal(followsUp("شو رقمهم؟"), true);
+  assert.equal(followsUp("وين مكانهم"), true);
+  assert.equal(followsUp("بدي قاعة"), false);
 });

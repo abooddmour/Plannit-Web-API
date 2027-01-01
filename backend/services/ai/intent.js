@@ -22,7 +22,7 @@ const SERVICE_WORDS = {
   invitations: [ar("دعوات|كروت"), en("invitations?")],
   transportation: [ar("سياره|سيارات|باص|باصات|مواصلات"), en("cars?|bus|transport\\w*")],
   studios: [ar("استوديو"), en("studios?")],
-  planners: [ar("منظم|منظمه"), en("planners?")],
+  planners: [ar("منظم|منظمه|منسق|منسقه|ينظملنا|ينظملي|تنظيم كامل"), en("planners?")],
 };
 const PATTERNS = Object.entries(SERVICE_WORDS).map(([slug, [arabic, english]]) => [slug, new RegExp(`${arabic}|${english}`)]);
 
