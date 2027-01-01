@@ -127,7 +127,7 @@
     "unit": "للحفلة"
    },
    {
-    "name": "بكج 400 شخص (ضيافة وتجهيزات، التفاصيل بورقة خدمات القاعات)",
+    "name": "بكج 400 شخص (ضيافة وتجهيزات)",
     "min": 600,
     "max": 850,
     "unit": "للحفلة"
@@ -1136,7 +1136,7 @@
   "price": 40,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "جلسة تصوير عرسان (توفر الخدمة مش مؤكد)",
+  "priceFor": "جلسة تصوير عرسان (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 4.6,
   "descriptionAr": "استوديو تصوير في الطابق الأرضي من مجمع النادي العربي بشارع الجامعة في إربد.",
@@ -1759,7 +1759,7 @@
   "price": 250,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "إيجار فستان زفاف (توفر الإيجار مش مؤكد)",
+  "priceFor": "إيجار فستان زفاف (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 5.0,
   "descriptionAr": "بوتيك فساتين في شارع وصفي التل بإربد، داخل مجمع أبو زيد.",
@@ -2248,7 +2248,7 @@
   "price": 65,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "طقم عريس كامل (توفر بدلات الأعراس مش مؤكد)",
+  "priceFor": "طقم عريس كامل (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 4.7,
   "descriptionAr": "محل ملابس رجالية في إربد على شارع الملك عبدالله بن الحسين.",
@@ -2911,7 +2911,7 @@
   "price": 150,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "تجهيز عروس بدون فستان (توفره مش مؤكد)",
+  "priceFor": "تجهيز عروس بدون فستان (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 4.7,
   "descriptionAr": "صالون تجميل وتسريحات شعر للمناسبات في إربد.",
@@ -2995,7 +2995,7 @@
   "price": 150,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "تجهيز عروس بدون فستان (توفره مش مؤكد)",
+  "priceFor": "تجهيز عروس بدون فستان (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 4.9,
   "descriptionAr": "صالون تجميل في إربد، ومن شغله تركيب الرموش.",
@@ -3079,7 +3079,7 @@
   "price": 100,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "priceFor": "بكج ديكور صغير إلى متوسط",
   "capacity": null,
   "rating": 5.0,
   "descriptionAr": "تأجير تجهيزات المناسبات من خيم وكراسي في إربد.",
@@ -3106,7 +3106,7 @@
   "price": 100,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "priceFor": "بكج ديكور صغير إلى متوسط",
   "capacity": null,
   "rating": 4.3,
   "descriptionAr": "تجهيز أفراح ومناسبات في إربد، مع كراسي وديكور خيم.",
@@ -3133,7 +3133,7 @@
   "price": 100,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "priceFor": "بكج ديكور صغير إلى متوسط",
   "capacity": null,
   "rating": 4.0,
   "descriptionAr": "مؤسسة تجهيز أفراح ومناسبات في شارع الملك حسين بإربد.",
@@ -3160,7 +3160,7 @@
   "price": 100,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "بكج ديكور صغير إلى متوسط (نفس التقدير للأربعة)",
+  "priceFor": "بكج ديكور صغير إلى متوسط",
   "capacity": null,
   "rating": 3.7,
   "descriptionAr": "تأجير تجهيزات الأفراح والمناسبات في شارع الرشيد بإربد.",
@@ -5245,7 +5245,7 @@
   "price": 80,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "دي جي 3 ساعات (توفر دي جي خارجي مش مؤكد)",
+  "priceFor": "دي جي 3 ساعات (بدها تأكيد مع المحل)",
   "capacity": null,
   "rating": 5.0,
   "descriptionAr": "تجهيز أفراح ومناسبات مع جهاز دي جي وإنارة في الصريح بإربد.",
@@ -5416,7 +5416,7 @@
     "unit": "للخدمة"
    },
    {
-    "name": "عرض طبلين (إعلان، مش واضح شو بيشمل)",
+    "name": "عرض طبلين (إعلان)",
     "min": 35,
     "max": 35,
     "unit": "للخدمة"
@@ -5524,22 +5524,25 @@
   "offered": "ورد وتنسيق مناسبات",
   "services": [
    {
-    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "name": "الباقة الصغيرة",
     "min": 70,
     "max": 130,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "name": "الباقة المتوسطة",
     "min": 150,
     "max": 280,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "name": "الباقة الكبيرة",
     "min": 300,
     "max": 550,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
     "name": "تنظيم عرس كامل",
@@ -5599,22 +5602,25 @@
   "offered": "تخطيط مناسبات وتنسيق زهور وأعراس",
   "services": [
    {
-    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "name": "الباقة الصغيرة",
     "min": 100,
     "max": 180,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "name": "الباقة المتوسطة",
     "min": 220,
     "max": 380,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "name": "الباقة الكبيرة",
     "min": 450,
     "max": 800,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
     "name": "تنظيم عرس كامل",
@@ -5674,93 +5680,16 @@
   "offered": "تنظيم الأعراس والخطوبة والحفلات الخاصة",
   "services": [
    {
-    "name": "الباقة الصغيرة (محتويات مقترحة)",
-    "min": 150,
-    "max": 250,
-    "unit": "للباقة",
-    "unconfirmed": true
-   },
-   {
-    "name": "الباقة المتوسطة (محتويات مقترحة)",
-    "min": 300,
-    "max": 550,
-    "unit": "للباقة",
-    "unconfirmed": true
-   },
-   {
-    "name": "الباقة الكبيرة (محتويات مقترحة)",
-    "min": 650,
-    "max": 1200,
-    "unit": "للباقة",
-    "unconfirmed": true
-   },
-   {
-    "name": "تنظيم عرس كامل",
-    "min": 900,
-    "max": 2000,
-    "unit": "للمناسبة",
-    "unconfirmed": true
-   },
-   {
-    "name": "تنظيم خطوبة",
-    "min": 200,
-    "max": 450,
-    "unit": "للمناسبة",
-    "unconfirmed": true
-   },
-   {
-    "name": "تنظيم حناء",
-    "min": 150,
-    "max": 350,
-    "unit": "للمناسبة",
-    "unconfirmed": true
-   },
-   {
-    "name": "تنسيق يوم العرس فقط",
-    "min": 150,
-    "max": 300,
-    "unit": "لليوم",
-    "unconfirmed": true
-   },
-   {
-    "name": "إشراف وتجهيزات إضافية",
-    "min": 50,
-    "max": 150,
-    "unit": "للخدمة",
-    "unconfirmed": true
-   },
-   {
-    "name": "نقل وتركيب منفصل",
-    "min": 20,
-    "max": 60,
-    "unit": "للخدمة",
-    "unconfirmed": true
-   },
-   {
-    "name": "حفلة عرس، تبدأ من (منشور بموقعهم)",
+    "name": "حفلة عرس، تبدأ من (سعر منشور)",
     "min": 2500,
     "max": 2500,
     "unit": "للمناسبة",
     "unconfirmed": true
    },
    {
-    "name": "حفلة عرس، رقم تاني بنفس الموقع",
-    "min": 5000,
-    "max": 5000,
-    "unit": "للمناسبة",
-    "unconfirmed": true
-   },
-   {
-    "name": "حفلة خطوبة، تبدأ من (منشور بموقعهم)",
+    "name": "حفلة خطوبة، تبدأ من (سعر منشور)",
     "min": 1200,
     "max": 1200,
-    "unit": "للمناسبة",
-    "unconfirmed": true
-   },
-   {
-    "name": "حفلة خطوبة، رقم تاني بنفس الموقع",
-    "min": 2500,
-    "max": 2500,
     "unit": "للمناسبة",
     "unconfirmed": true
    }
@@ -5786,22 +5715,25 @@
   "offered": "تنظيم مناسبات وأعراس",
   "services": [
    {
-    "name": "الباقة الصغيرة (محتويات مقترحة)",
+    "name": "الباقة الصغيرة",
     "min": 90,
     "max": 160,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة المتوسطة (محتويات مقترحة)",
+    "name": "الباقة المتوسطة",
     "min": 180,
     "max": 350,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
-    "name": "الباقة الكبيرة (محتويات مقترحة)",
+    "name": "الباقة الكبيرة",
     "min": 400,
     "max": 750,
-    "unit": "للباقة"
+    "unit": "للباقة",
+    "unconfirmed": true
    },
    {
     "name": "تنظيم عرس كامل",
@@ -6098,10 +6030,10 @@
   "address": "شارع راتب البطاينة، مقابل غرفة تجارة إربد بجانب كازية المناصير، إربد",
   "phone": "0795534423",
   "mapUrl": "https://www.google.com/maps/place/Al+Thuraya+Rental+Cars+-+IRBID/@32.5447073,35.8589613,17z/data=!3m1!4b1!4m6!3m5!1s0x151c769196aa385f:0xbfeae17ff1bfc5ef!8m2!3d32.5447073!4d35.8589613!16s%2Fg%2F11c5xc6bzq?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 90,
+  "price": 50,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "اقتصادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 4.1,
   "descriptionAr": "مكتب لتأجير السيارات في إربد يعمل منذ 1998، يوفر سيارات سياحية وسيارات نقل عائلي وحافلات بالإيجار اليومي والأسبوعي.",
@@ -6151,7 +6083,7 @@
     "unconfirmed": true
    },
    {
-    "name": "تزيين منفصل (ميزانية)",
+    "name": "تزيين منفصل",
     "min": 15,
     "max": 30,
     "unit": "للسيارة",
@@ -6175,10 +6107,10 @@
   "address": "شارع بغداد مقابل البنك العقاري المصري، إربد",
   "phone": "0795522700",
   "mapUrl": "https://www.google.com/maps/place/Azzam+KutKut+Rent+A+Car+-+Irbid/@32.5539098,35.8546234,17z/data=!3m1!4b1!4m6!3m5!1s0x151c76995db90c09:0xf85f2070fb2a21ec!8m2!3d32.5539098!4d35.8546234!16s%2Fg%2F11csb47s77?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 100,
+  "price": 55,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "سيارة عادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 4.1,
   "descriptionAr": "مكتب لتأجير السيارات السياحية في إربد بشارع بغداد، مع خدمة توصيل من وإلى مطار الملكة علياء.",
@@ -6235,7 +6167,7 @@
     "unconfirmed": true
    },
    {
-    "name": "تزيين منفصل (ميزانية)",
+    "name": "تزيين منفصل",
     "min": 20,
     "max": 35,
     "unit": "للسيارة",
@@ -6252,10 +6184,10 @@
   "address": "عند مجمع عمّان (باصات جت)، إربد",
   "phone": "0796905590",
   "mapUrl": "https://www.google.com/maps/place/Rum+Car+Rental+-+%D8%B1%D9%85+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%E2%80%AD/@32.5294952,35.8703536,17z/data=!3m1!4b1!4m6!3m5!1s0x151c772ecf534e97:0xeba885829a9b49a4!8m2!3d32.5294952!4d35.8703536!16s%2Fg%2F11h18cn583?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 105,
+  "price": 60,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "سيارة عادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 4.7,
   "descriptionAr": "مكتب تأجير سيارات في إربد.",
@@ -6329,10 +6261,10 @@
   "address": "إربد",
   "phone": "0778845109",
   "mapUrl": "https://www.google.com/maps/place/%D8%A3%D8%AD%D9%85%D8%AF+%D8%A3%D8%A8%D9%88+%D8%B1%D9%8A%D8%A7%D9%86+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%A8%D9%86%D9%87+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%D9%88%D8%AA%D8%B2%D9%8A%D9%8A%D9%86%D9%87%D8%A7+%D9%84%D9%84%D8%B9%D8%B1%D8%B3%D8%A7%D9%86%E2%80%AD/@32.5550069,35.8923389,17z/data=!3m1!4b1!4m6!3m5!1s0x151c7515e4634ba5:0xc5134c3428101a43!8m2!3d32.5550069!4d35.8923389!16s%2Fg%2F11lh6h6pd5?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 100,
+  "price": 60,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "سيارة عرس عادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 4.6,
   "descriptionAr": "تأجير سيارات وتزيينها للعرسان في إربد.",
@@ -6420,10 +6352,10 @@
   "address": "إربد",
   "phone": "0796727274",
   "mapUrl": "https://www.google.com/maps/place/%D8%A7%D9%84%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1+%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%E2%80%AD/@32.5332299,35.8709229,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77404fee020f:0xb00012d800edd874!8m2!3d32.5332299!4d35.8709229!16s%2Fg%2F11n735g4st?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 85,
+  "price": 50,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "سيارة عادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 4.3,
   "descriptionAr": "مكتب تأجير سيارات سياحية في إربد.",
@@ -6466,7 +6398,7 @@
     "unconfirmed": true
    },
    {
-    "name": "تزيين منفصل (ميزانية)",
+    "name": "تزيين منفصل",
     "min": 15,
     "max": 30,
     "unit": "للسيارة",
@@ -6518,10 +6450,10 @@
   "address": "شارع بغداد، إربد",
   "phone": "0795684919",
   "mapUrl": "https://www.google.com/maps/place/Al+Qasim/@32.551348,35.8617454,17z/data=!3m1!4b1!4m6!3m5!1s0x151c77b4884235a9:0x2d35d981edd32687!8m2!3d32.551348!4d35.8617454!16s%2Fg%2F11j48fc7b9?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-  "price": 90,
+  "price": 50,
   "pricingType": "STARTING_FROM",
   "approximate": true,
-  "priceFor": "سيارة فخمة مع سائق، حتى 8 ساعات",
+  "priceFor": "سيارة عادية مع سائق، حتى 8 ساعات",
   "capacity": null,
   "rating": 3.4,
   "descriptionAr": "مكتب تأجير سيارات على شارع بغداد في إربد.",
@@ -6571,7 +6503,7 @@
     "unconfirmed": true
    },
    {
-    "name": "تزيين منفصل (ميزانية)",
+    "name": "تزيين منفصل",
     "min": 15,
     "max": 35,
     "unit": "للسيارة",
