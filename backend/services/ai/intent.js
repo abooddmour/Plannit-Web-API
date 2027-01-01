@@ -10,7 +10,7 @@ const en = (words) => `\\b(?:${words})\\b`;
 const SERVICE_WORDS = {
   venues: [ar("قاعه|قاعات|صاله|صالات"), en("halls?|venues?|(?:place|somewhere) (?:for|to (?:hold|host|have|throw))")],
   videography: [ar("فيديو"), en("videos?|videograph\\w*|film(?:ing)? (?:it|the (?:wedding|party|event))")],
-  photography: [ar("(?:تصوير|مصور|مصورين|مصوره|يصور|يصورنا)(?! (?:ال)?فيديو)"), en("photo\\w*|musawer|taswir|tasweer")],
+  photography: [ar("(?:تصوير|مصور|مصورين|مصوره|يصور|يصورنا)(?! (?:ال)?فيديو)"), en("photo(?! ?studio)\\w*|musawer|taswir|tasweer")],
   catering: [ar("ضيافه|اكل|بوفيه|غدا|غداء|مناسف|منسف"), en("catering|caterers?|buffet|food|lunch|dinner|mansaf")],
   "cakes-sweets": [ar("كيك|كيكه|جاتو|حلويات|كنافه"), en("cakes?|sweets|desserts?|knafeh|kunafa|baklava")],
   flowers: [ar("ورد|ورود|زهور"), en("flowers?|bouquets?|florist")],
@@ -86,7 +86,7 @@ function asksStatus(message) {
 // "لا خطوبة", "مش عرس، خطوبة", "no, a birthday": the occasion alone, naming or correcting it
 const OCCASION = { "خطوبه": "engagement", "عرس": "wedding", "زفاف": "wedding", "تخرج": "graduation", "عيد ميلاد": "birthday", engagement: "engagement", wedding: "wedding", graduation: "graduation", birthday: "birthday" };
 const NAMES = Object.keys(OCCASION).join("|");
-const CORRECTION = new RegExp(`^\\s*(?:(?:لا|بل|قصدي|يعني|خليها|غلط|no|sorry|actually|i mean|i meant|change (?:it|that) to|make (?:it|that)|it is|it'?s|مش (?:${NAMES})|not an? (?:${NAMES}))[\\s,،.]+)+(?:(?:هي|هو|a|an|my)\\s+)?(?:ال)?(${NAMES})(?: party)?(?: instead)?\\s*[.!]*\\s*$`);
+const CORRECTION = new RegExp(`^\\s*(?:(?:لا|بل|قصدي|يعني|خليها|غلط|no|sorry|actually|i mean|i meant|change (?:it|that) to|make (?:it|that)|it is|it'?s|مش (?:${NAMES})|not an? (?:${NAMES}))[\\s,،.]+)+(?:(?:هي|هو|a|an|my)\\s+)?(?:ال)?(${NAMES})(?: party)?(?: instead)?(?:[\\s,،]*(?:not|مش)(?: (?:a|an|the))? (?:ال)?(?:${NAMES})(?: party)?)?\\s*[.!]*\\s*$`);
 
 /** The occasion a short correction names, or null. */
 function readCorrection(message) {
@@ -97,15 +97,30 @@ function readCorrection(message) {
 const ASKS_TOTAL = new RegExp(`${ar("المجموع|مجموعهم|مجموعها|(?:قديش|كم) (?:بيطلع|بطلع|التكلفه|بتكلف|صار المبلغ)")}|${en("total|altogether|overall (?:cost|price)|adds? up|how much (?:is |will |would |does )?(?:it|all|everything|this|the plan)(?: all)?(?: be| cost| come to)?")}`);
 const asksTotal = (message) => ASKS_TOTAL.test(fold(message));
 
-/** @returns {{services: string[], show: boolean}} */
+// "بكفيني قاعة وكيك", "just the hall and a cake": the plan is these services and no others
+const ONLY_BEFORE = new RegExp(`${ar("بكفيني|بكفينا|بيكفيني|بيكفينا|يكفيني|(?:بدي|بدنا) بس|بس (?:بدي|بدنا)")}|\\b(?:just|only)\\b`, "g");
+const ONLY_AFTER = /(?:\bonly|(?:^| )فقط)\s*[.!]*$/;
+const MORE_TOO = /\b(?:also|too|as well)\b|كمان|ايضا/;
+const namesServiceAt = (text) =>
+  PATTERNS.some(([, pattern]) => {
+    const found = pattern.exec(text);
+    return found && /^\s*(?:(?:need|want|a|an|the|some|for)\s+)*$/.test(text.slice(0, found.index));
+  });
+const saysOnly = (text) =>
+  !MORE_TOO.test(text) && (ONLY_AFTER.test(text) || [...text.matchAll(ONLY_BEFORE)].some((m) => namesServiceAt(text.slice(m.index + m[0].length))));
+
+// "فرجيني غيرهم", "show me other ones": the same search without what was already shown
+const OTHERS = new RegExp(`${ar("غيرهم|غيرهن|غيرن|غيرها|غير هدول|(?:خيارات|اشياء|محلات) (?:تانيه|ثانيه)")}|${en("other (?:ones|options|choices|places|halls|venues)|others|(?:something|someone|anything) else|more options|different (?:ones|options)")}`);
+const asksOthers = (message) => OTHERS.test(fold(message));
+
+/** @returns {{services: string[], show: boolean, only?: true}} */
 function readRequest(message) {
   // "Did the hall reply?" asks about a request already sent: it names no service to show
   if (asksStatus(message)) return { services: [], show: false };
   const text = fold(message);
-  return {
-    services: PATTERNS.filter(([, pattern]) => wanted(text, pattern)).map(([slug]) => slug),
-    show: SHOW.test(text),
-  };
+  const services = PATTERNS.filter(([, pattern]) => wanted(text, pattern)).map(([slug]) => slug);
+  const show = SHOW.test(text) || OTHERS.test(text);
+  return { services, show, ...(services.length && !show && saysOnly(text) && { only: true }) };
 }
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal };
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksOthers };

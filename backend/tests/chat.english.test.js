@@ -1,7 +1,7 @@
 // English as customers write it, read by the server without a model.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal } = require("../services/ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksOthers } = require("../services/ai/intent");
 const { asksCheaper, readGuests } = require("../services/ai/named");
 const { claimsBooking } = require("../services/ai/bookingGuard");
 const { tidyReply } = require("../services/ai/tidy");
@@ -50,4 +50,16 @@ test("English booking claims are caught, and honest sentences pass", () => {
 
 test("an English reply keeps no Arabic gloss", () => {
   assert.equal(tidyReply("A henna night (حنّا) is lovely."), "A henna night is lovely.");
+});
+
+test("only these services, other choices, and a short correction", () => {
+  assert.equal(readRequest("no need for the decoration, just hall and cake").only, true);
+  assert.deepEqual(readRequest("no need for the decoration, just hall and cake").services, ["venues", "cakes-sweets"]);
+  assert.equal(readRequest("بدون كوشة، بكفيني قاعة وكيك").only, true);
+  assert.equal(readRequest("just wondering, do you have halls?").only, undefined);
+  assert.equal(readRequest("I only need flowers too").only, undefined);
+  assert.equal(asksOthers("show me other ones"), true);
+  assert.equal(asksOthers("طيب فرجيني غيرهم"), true);
+  assert.equal(readCorrection("sorry i meant graduation not birthday"), "graduation");
+  assert.deepEqual(readRequest("a photo studio").services, ["studios"]);
 });

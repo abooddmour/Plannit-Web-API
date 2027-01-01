@@ -134,6 +134,10 @@ function formatPublicListing(listing) {
   };
   const areaEn = inEnglish(listing.area);
   if (areaEn !== listing.area) formatted.areaEn = areaEn;
+  if (listing.locationAr && !listing.locationEn) {
+    const street = inEnglish(listing.locationAr);
+    if (street !== listing.locationAr) formatted.locationEn = street;
+  }
   if ("latitude" in listing) {
     formatted.latitude = listing.latitude == null ? null : Number(listing.latitude);
     formatted.longitude = listing.longitude == null ? null : Number(listing.longitude);

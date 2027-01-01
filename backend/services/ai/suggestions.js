@@ -61,7 +61,10 @@ async function suggestionsFor(updates, request, details, language) {
     const found = await searchPublicListings({ category: slug, page: 1, limit: 200 });
     // The price lists: halls are priced by guest count, others by occasion
     const listings = await withServices(found.listings);
-    const free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    let free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    // "Others": ones not shown yet, unless everything has been
+    const fresh = request.seen ? free.filter((l) => !request.seen.has(l.id)) : [];
+    if (fresh.length) free = fresh;
     // Booked out where the user wants it: say that, rather than offering another city
     const inCity = (list) => list.filter((l) => !details.city || cityKey(l.city) === details.city);
     const allTaken = inCity(listings).length > 0 && !inCity(free).length;
