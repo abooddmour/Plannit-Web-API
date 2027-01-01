@@ -148,8 +148,17 @@ function categoryLevels(listings, ar, costOf, guests) {
  * -> card groups that answer the question, or null when it is not a price question this can answer.
  * `load` gives the public listings with their price lists.
  */
+const ASKS_BARBER = /(?<![\u0621-\u064A])(?:ال|لل|و)?حلاق(?![\u0621-\u064A]|ه شعر)|\bbarbers?\b/;
+const NO_BARBER = {
+  ar: "ما في محلات حلاقة رجالي على الموقع لسا، الصالونات الموجودة نسائية.",
+  en: "There are no men's barbers on the site yet; the salons listed are for women.",
+};
+
 async function priceAnswer(message, details, language, { load, costOf }) {
   const text = fold(message);
+  if (ASKS_BARBER.test(text) && readRequest(message).services.every((s) => s === "beauty-makeup")) {
+    return [{ category: "beauty-makeup", note: NO_BARBER[language === "ar" ? "ar" : "en"], warning: null, reason: null, budget: details.budget || null, guests: details.guests || null, listings: [] }];
+  }
   if (!ASKS_PRICE.test(text) || ABOUT_THE_PLAN.test(text)) return null;
   const ar = language === "ar";
   const named = readRequest(message).services;

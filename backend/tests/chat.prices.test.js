@@ -53,3 +53,11 @@ test("a business's own price list reads in English", () => {
   assert.doesNotMatch(note, /مكياج/);
   assert.match(note, /25–40 JOD/);
 });
+
+test("asking for a barber is not answered with women's salons", async () => {
+  for (const message of ["بدي حلاق للعريس", "do you have a barber?"]) {
+    const [group] = await ask(message, message.startsWith("do") ? "en" : "ar");
+    assert.equal(group.listings.length, 0, message);
+    assert.match(group.note, /حلاقة رجالي|men's barbers/);
+  }
+});
