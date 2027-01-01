@@ -6,6 +6,7 @@ const { cityKey, resolveDate } = require("./details");
 const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
 const { priceFor, choose, levels } = require("./plan");
 const { english } = require("./english");
+const { priceAnswer } = require("./prices");
 const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan } = require("./named");
 
 // Halls that already have an accepted booking on that day
@@ -172,6 +173,11 @@ async function listingsFor(updates, request, details, message, language) {
   try {
     const named = await namedGroups(message, updates, details, language);
     if (named) return { named: true, groups: named };
+    const asked = await priceAnswer(message, details, language, {
+      load: async () => withServices((await searchPublicListings({ page: 1, limit: 200 })).listings),
+      costOf,
+    });
+    if (asked) return { named: true, groups: asked };
     return { named: false, groups: await suggestionsFor(updates, request, details, language) };
   } catch (error) {
     console.error("[ai] listings lookup failed:", error.message);
