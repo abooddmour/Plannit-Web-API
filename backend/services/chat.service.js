@@ -5,16 +5,23 @@ const { createRouter } = require("./ai/router");
 const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
 const { claimsBooking } = require("./ai/bookingGuard");
-const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
+const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
 const HISTORY_LIMIT = 50;
+
+const SERVICE_NAMES = {
+  venues: "القاعة", photography: "التصوير", videography: "الفيديو", dresses: "الفستان", menswear: "البدلة",
+  "beauty-makeup": "المكياج", decor: "الديكور", catering: "الضيافة", "cakes-sweets": "الكيك والحلويات",
+  flowers: "الورد", "djs-music": "الدي جي", studios: "الاستوديو", planners: "المنظم", invitations: "الدعوات",
+  transportation: "المواصلات",
+};
 
 const GONE = { ar: "الإعلانات اللي كانت هون ما عادت متاحة.", en: "The listings shown here are no longer available." };
 
@@ -45,6 +52,10 @@ const SHOWN_BELOW = {
   ar: "هاي الخيارات تحت. اكبس «احجز» على اللي بعجبك.",
   en: "Here are the options. Press Book on the one you like.",
 };
+
+// "احجزلي ياها": models answer this loosely, so the server says how booking works
+const HOW_TO_BOOK = "ما بحجز لحالي، بس الموضوع سهل: اكبس «احجز» على الخيار اللي بعجبك تحت وأكد الطلب، وبتتابعه من «حجوزاتي».";
+const removedLine = (names) => `تمام، شلت ${names.join(" و")}. هاي الخطة المعدّلة تحت.`;
 
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
@@ -181,6 +192,18 @@ function readBareNumber(message, known, updates) {
   delete updates.guests;
 }
 
+// "no, 100" corrects whichever number was said last: the guests or the budget
+function readFixedNumber(message, earlier, updates) {
+  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16)).trim();
+  const found = /^(?:(?:no|nope|sorry|actually|i meant?|make it|لا|قصدي|غلط)[\s,،]+)+(\d{2,6})\s*[.!]*$/i.exec(text);
+  if (!found) return;
+  const last = [...earlier].reverse().find((m) => m.updates?.guests || m.updates?.budget)?.updates;
+  if (!last || (last.guests && last.budget)) return;
+  delete updates.guests;
+  delete updates.budget;
+  updates[last.guests ? "guests" : "budget"] = Number(found[1]);
+}
+
 // -> { reply, details } or null when no model could answer
 async function answer(messages, language, known, bookings, picked = {}) {
   const now = new Date();
@@ -195,6 +218,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
   const result = await router.complete(
     [{ role: "system", content: systemPrompt({ language, replyIn, now, details: known, bookings }) }, ...trimHistory(messages)],
     {
+      // Gemini writes far more natural Jordanian Arabic than the other free models; they back it up
+      prefer: replyIn === "ar" ? "gemini" : undefined,
       accept: (text) => {
         const output = parseModelOutput(text);
         if (!output) return false;
@@ -204,7 +229,9 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const theirServices = Array.isArray(output.updates.addServices) ? output.updates.addServices : [];
         const misread =
           request.services.some((slug) => slug !== "venues") && !theirServices.some((slug) => request.services.includes(slug));
-        const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
+        // A planner or a studio the words never mention is the model's own idea
+        const asked = theirServices.filter((slug) => !["planners", "studios"].includes(slug) || request.services.includes(slug));
+        const named = [...new Set([...(misread ? [] : asked), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
         // Asking where a request stands changes nothing in the plan
@@ -213,6 +240,14 @@ async function answer(messages, language, known, bookings, picked = {}) {
           delete updates.removeServices;
         }
         readBareNumber(messages.at(-1).content, known, updates);
+        readFixedNumber(messages.at(-1).content, messages.slice(0, -1), updates);
+        const day = !updates.date && spokenDay(messages.at(-1).content);
+        if (day) updates.date = day;
+        // "just the hall and a cake": everything else leaves the plan
+        if (request.only) {
+          updates.addServices = request.services;
+          updates.removeServices = SERVICES.filter((slug) => !request.services.includes(slug));
+        }
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
         if (occasion) updates.eventType = occasion;
@@ -285,10 +320,14 @@ async function reply(userId, { message, language, picks }) {
   const changed = Boolean(readCorrection(message) && known.eventType && known.eventType !== details.eventType && EVENT_NAMES[details.eventType]);
   const total = !status && !readRequest(message).services.length && details.services?.length > 0 && asksTotal(message);
   const cheapest = !status && !readRequest(message).services.length && details.services?.length > 1 && asksCheaper(message);
-  const request = { ...readRequest(message), cheapest, all: Boolean(picks || starter || dropped || total || cheapest || (changed && details.services?.length)) };
+  // "Show me others": leave out what this conversation has already put on cards
+  const others = !status && asksOthers(message);
+  const seen = others ? new Set(earlier.flatMap((m) => m.suggestions || []).flatMap((g) => g.listings.map((l) => l.id))) : undefined;
+  const everything = others && !readRequest(message).services.length && details.services?.length > 0;
+  const request = { ...readRequest(message), cheapest, seen, all: Boolean(picks || starter || dropped || total || cheapest || everything || (changed && details.services?.length)) };
   const { named, groups: suggestions } = status
     ? { named: false, groups: statusGroups(bookings, replyIn) }
-    : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en");
+    : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en", earlier.filter((m) => m.role === "user").map((m) => m.content));
   const empty = !status && suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
   const written = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
@@ -298,7 +337,14 @@ async function reply(userId, { message, language, picks }) {
   let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
   const summed = total && !named && totalAnswer(suggestions, details, replyIn);
   const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
-  if (summed || lowest) said = summed || lowest;
+  // The cards changed: the model tends to send people elsewhere instead of pointing at them
+  if (others && !named && !empty && suggestions.length) said = replyIn === "ar" ? "هاي خيارات تانية تحت." : "Here are some other options below.";
+  const howToBook = replyIn === "ar" && !named && !status && !readRequest(message).services.length && suggestions.length > 0 && !empty && asksToBook(message);
+  // Only when dropping a service is all the message did
+  const onlyDropped = replyIn === "ar" && dropped && !named && suggestions.length > 0 && !empty && Object.keys(updates).every((key) => key === "removeServices");
+  if (howToBook) said = HOW_TO_BOOK;
+  else if (onlyDropped) said = removedLine(updates.removeServices.map((slug) => SERVICE_NAMES[slug]));
+  else if (summed || lowest) said = summed || lowest;
   else if (asksTotal(message) && !details.eventType && !details.services?.length) {
     said = replyIn === "ar" ? "لسا ما في خطة أجمعها. شو المناسبة؟" : "There is no plan to add up yet. What is the occasion?";
   }
@@ -306,15 +352,19 @@ async function reply(userId, { message, language, picks }) {
   // The reply must match what is under it: nothing yet, or a plan that does not fit
   else if (!status && !named) {
     const honest = suggestions.length
-      ? suggestions.length > 1 && planProblem(suggestions, details, replyIn)
+      ? planProblem(suggestions, details, replyIn)
       : await nothingShown({ reply: said, message, updates: updates || {}, details, language: replyIn, failed });
-    if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
+    if (honest) said = suggestions.length > 1 ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
     // "Try again" above the cards that did come would be wrong
     else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
     // "Want to see a suggestion?" above the suggestion itself
     else if (suggestions.some((g) => g.listings.length) && offersWhatIsShown(said)) {
       said = suggestions.length > 1 ? PLAN_INTRO[replyIn] : SHOWN_BELOW[replyIn];
     }
+  }
+  // A first plan that just appeared is said, not only shown
+  if (replyIn === "ar" && starter && !named && suggestions.length && !empty && !/تحت|خطه|خطة|اقتراح/.test(said)) {
+    said = `${said}\nوهاي خطة أولية تحت، بدّل فيها اللي بدك ياه.`;
   }
   const now = Date.now();
   await prisma.$transaction([

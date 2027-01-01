@@ -10,7 +10,7 @@ const spoken = (title) => fold(String(title || "").replace(/\s*[([][^)\]]*[)\]]\
 // "النخيل" for "قاعة النخيل": only right after a word that shows a hall or a booking is meant
 const shortName = (name) => name.replace(/^(?:قاعه|صاله)\s+|\s+(?:hall|venue)$/, "");
 const TAIL = /(?:\s+-\s+.*|\s+(?:للاحتفالات|للافراح|للمناسبات|للتصوير|halls?|studio))$/;
-const BEFORE_SHORT = "(?:قاعه|صاله|احجز(?:لي|لنا)?|book(?: the)?)\\s+";
+const BEFORE_SHORT = "(?:قاعه|صاله|قصدي|احجز(?:لي|لنا)?|book(?: the)?)\\s+";
 
 // The listings whose Arabic or English name is written in the message
 function namedIn(message, listings) {
@@ -32,6 +32,12 @@ function namedIn(message, listings) {
   };
   return listings.filter((l) => says(l.titleAr) || says(l.titleEn)).slice(0, 2);
 }
+
+// A question that only makes sense about the business just talked about: "شو رقمهم؟"
+const ASKS_CONTACT = /رقم(?:هم|ها|ه)?(?![\u0621-\u064A])|وين (?:صاله|قاعه|محل)|تلفون|(?:كيف )?(?:اتواصل|احكي) معهم|وين (?:مكانهم|مكانها|موقعهم|موقعها|محلهم|هم|هي)(?![\u0621-\u064A])|عنوان(?:هم|ها)|موقع(?:هم|ها)/;
+const ASKS_MORE = /(?:سعر|تقييم|خدمات|اسعار|منيو)(?:هم|ها)(?![\u0621-\u064A])|بتساع|بيساعو/;
+const asksContact = (message) => ASKS_CONTACT.test(fold(message));
+const followsUp = (message) => asksContact(message) || ASKS_MORE.test(fold(message));
 
 const MONTHS = [
   "january|كانون (?:ال)?ثاني", "february|شباط", "march|اذار", "april|نيسان", "may|ايار", "june|حزيران",
@@ -117,7 +123,7 @@ function serviceLines(listing, message, language) {
   return `${rows.map(line).join("")}${more}${listing.priceApproximate ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : ""}`;
 }
 
-const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|cheaper|cheapest|less expensive|lower price|more affordable/.test(fold(message));
+const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|هالغلا|غالي (?:علي|علينا|كتير|شوي)|cheaper|cheapest|less expensive|lower price|more affordable/.test(fold(message));
 
 // Cheaper than the one named, in the same city and category, and not rated lower
 function cheaperThan(listing, rivals, details, language) {
@@ -141,10 +147,10 @@ function cheaperThan(listing, rivals, details, language) {
   return { category: listing.category.slug, note: `${note}${found.map(about).join("")}${approximate}`, listings: found };
 }
 
-const INTRO = { ar: "هاد الجواب من معلومات الموقع نفسه.", en: "This is what the site itself says." };
+const INTRO = { ar: "هاي المعلومات من الموقع:", en: "This is what the site itself says." };
 
 // "Book it for me": the answer says it is the user who books
 const BOOK_INTRO = { ar: "ما بحجز لحالي. هاي معلوماتها من الموقع، وإذا مناسبة اكبس «احجز» وأكد الطلب بنفسك.", en: "I don't book by myself. This is what the site says; if it suits you, press Book and confirm." };
 const introFor = (message, language) => (/احجز|\bbook\b/i.test(message) ? BOOK_INTRO : INTRO)[language];
 
-module.exports = { namedIn, factsAbout, readDate, readGuests, introFor, asksCheaper, cheaperThan };
+module.exports = { asksContact, followsUp, namedIn, factsAbout, readDate, readGuests, introFor, asksCheaper, cheaperThan };

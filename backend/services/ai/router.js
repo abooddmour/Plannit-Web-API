@@ -20,7 +20,8 @@ function createRouter(groups, { call, now = Date.now, log = console.warn, deadli
   const passing = new Set(); // set aside after a fault that may already be over
   const turn = groups.map(() => 0);
 
-  function candidates() {
+  // `prefer` names the provider to try first for this request; the rest keep their order
+  function candidates(prefer) {
     const ordered = [];
     groups.forEach((group, index) => {
       const ready = group.filter((target) => (readyAt.get(target) || 0) <= now());
@@ -28,7 +29,8 @@ function createRouter(groups, { call, now = Date.now, log = console.warn, deadli
       const start = turn[index] % ready.length;
       ordered.push({ index, targets: [...ready.slice(start), ...ready.slice(0, start)] });
     });
-    return ordered;
+    const first = (entry) => (entry.targets[0].provider === prefer ? 0 : 1);
+    return prefer ? ordered.sort((a, b) => first(a) - first(b)) : ordered;
   }
 
   return {
@@ -38,10 +40,10 @@ function createRouter(groups, { call, now = Date.now, log = console.warn, deadli
      * @returns {Promise<{reply: string} | {rejected: true} | null>} null when no model
      *   could answer, `rejected` when models answered but no reply passed the check
      */
-    async complete(messages, { accept = () => true } = {}) {
+    async complete(messages, { accept = () => true, prefer } = {}) {
       let rejected = 0;
       const started = now();
-      let queue = candidates().flatMap(({ index, targets }) => targets.map((target) => ({ index, target })));
+      let queue = candidates(prefer).flatMap(({ index, targets }) => targets.map((target) => ({ index, target })));
       // Last resort: a timeout or server error may have passed, so those are worth another try
       const resting = all
         .filter((target) => passing.has(target) && readyAt.get(target) > started)

@@ -7,7 +7,7 @@ const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require(
 const { priceFor, choose, levels } = require("./plan");
 const { english } = require("./english");
 const { priceAnswer } = require("./prices");
-const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan } = require("./named");
+const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan, asksContact, followsUp } = require("./named");
 
 // Halls that already have an accepted booking on that day
 async function takenHalls(date) {
@@ -61,17 +61,32 @@ async function withServices(listings) {
   return listings.map((l) => ({ ...l, services: byId.get(l.id) }));
 }
 
+// Where a business is and how to reach it, as its own page shows it
+async function contactLines(id, language) {
+  const row = await prisma.listing.findUnique({ where: { id }, select: { contactPhone: true, locationAr: true, area: true } });
+  const ar = language === "ar";
+  const place = row?.locationAr || row?.area;
+  return [row?.contactPhone && `\n${ar ? "رقمهم" : "Phone"}: ${row.contactPhone}`, place && `\n${ar ? "العنوان" : "Address"}: ${place}`]
+    .filter(Boolean)
+    .join("") || `\n${ar ? "ما في رقم ولا عنوان مسجل إلهم." : "No phone or address is listed."}`;
+}
+
 // Facts about the listings the message names. When one cannot be booked for this event,
 // the usual choices for its category follow it.
-async function namedGroups(message, updates, details, language) {
+async function namedGroups(message, updates, details, language, earlier = []) {
   const { listings } = await searchPublicListings({ page: 1, limit: 200 });
-  const named = namedIn(message, listings);
+  let named = namedIn(message, listings);
+  // "شو رقمهم؟" is about the business named in the last few messages
+  if (!named.length && followsUp(message)) {
+    named = [...earlier].reverse().slice(0, 3).map((text) => namedIn(text, listings)).find((found) => found.length) || [];
+  }
   if (!named.length) return null;
   // The day asked about, even when the model did not record it
   const asked = { ...details, date: resolveDate(readDate(message)) || details.date, guests: readGuests(message) || details.guests };
   const taken = await takenHalls(asked.date);
   const priced = await withServices(named);
   const groups = priced.map((listing) => factsAbout(listing, asked, taken, language, message));
+  if (asksContact(message)) for (const [i, listing] of priced.entries()) groups[i].note += await contactLines(listing.id, language);
   if (asksCheaper(message)) {
     const rivals = await withServices(listings.filter((l) => l.category.slug === named[0].category.slug && !taken.has(l.id)));
     return [...groups.map(({ blocked: _, ...group }) => group), cheaperThan(priced[0], rivals, asked, language)];
@@ -79,6 +94,14 @@ async function namedGroups(message, updates, details, language) {
   const blocked = groups.find((group) => group.blocked);
   const others = blocked ? await suggestionsFor({ addServices: [blocked.category] }, {}, { ...asked, services: [blocked.category] }, language) : [];
   return [...groups.map(({ blocked: _, ...group }) => group), ...others];
+}
+
+// Everything a recommendation may come from: the same city and size rules as the cards
+function poolFor(listings, ranked, details) {
+  const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
+  return (inCity.length ? inCity : listings)
+    .filter((l) => ranked.status === "too_small" || !details.guests || !l.capacity || l.capacity >= details.guests)
+    .map((l) => ({ ...l, ...priceFor(l, details) }));
 }
 
 // Real listings for what this message was looking for, one group for each service
@@ -96,7 +119,10 @@ async function suggestionsFor(updates, request, details, language) {
     const found = await searchPublicListings({ category: slug, page: 1, limit: 200 });
     // The price lists: halls are priced by guest count, others by occasion
     const listings = await withServices(found.listings);
-    const free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    let free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    // "Others": ones not shown yet, unless everything has been
+    const fresh = request.seen ? free.filter((l) => !request.seen.has(l.id)) : [];
+    if (fresh.length) free = fresh;
     // Booked out where the user wants it: say that, rather than offering another city
     const inCity = (list) => list.filter((l) => !details.city || cityKey(l.city) === details.city);
     const allTaken = inCity(listings).length > 0 && !inCity(free).length;
@@ -107,11 +133,7 @@ async function suggestionsFor(updates, request, details, language) {
       const category = categories.find((c) => c.slug === slug) || { slug, nameAr: slug, nameEn: slug };
       const { listings, allTaken } = await search(slug);
       const ranked = rank(listings, details);
-      // Everything the recommendation may come from: the same city and size rules as the cards
-      const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
-      const pool = (inCity.length ? inCity : listings)
-        .filter((l) => ranked.status === "too_small" || !details.guests || !l.capacity || l.capacity >= details.guests)
-        .map((l) => ({ ...l, ...priceFor(l, details) }));
+      const pool = poolFor(listings, ranked, details);
       return { slug, category, listings, allTaken, ranked, pool };
     })
   );
@@ -148,17 +170,14 @@ async function suggestionsFor(updates, request, details, language) {
   const priced = await Promise.all(
     (details.services || []).map(async (slug) => {
       const { listings } = await search(slug);
-      const ranked = rank(listings, details);
-      const fits = ["within", "nearest", "found"].includes(ranked.status);
+      const found = rank(listings, details);
+      const fits = ["within", "nearest", "found"].includes(found.status);
       const category = categories.find((c) => c.slug === slug);
       const name = category ? (language === "ar" ? category.nameAr : category.nameEn) : slug;
-      // Counted like the plan's own cheapest pick, so the two totals never disagree
-      const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
-      const pool = (inCity.length ? inCity : listings)
-        .filter((l) => !details.guests || !l.capacity || l.capacity >= details.guests)
-        .map((l) => ({ ...l, ...priceFor(l, details) }));
-      const cheapest = fits && choose([{ slug, options: pool }], 0).get(slug);
-      return { name, cost: cheapest ? pool.find((l) => l.id === cheapest.id).cost : null };
+      // Priced for this event, like the plan under the reply: the cheapest that can be picked
+      const options = poolFor(listings, found, details);
+      const pick = fits ? choose([{ slug, options }], 0).get(slug) : null;
+      return { name, cost: options.find((o) => o.id === pick?.id)?.cost ?? null };
     })
   );
   const total = totalNote(
@@ -175,9 +194,9 @@ async function suggestionsFor(updates, request, details, language) {
  * The card groups under an answer. The answer still goes out if the listings cannot be read.
  * Card lines speak `language`. `named` means they answer a question about a listing by name.
  */
-async function listingsFor(updates, request, details, message, language) {
+async function listingsFor(updates, request, details, message, language, earlier) {
   try {
-    const named = await namedGroups(message, updates, details, language);
+    const named = await namedGroups(message, updates, details, language, earlier);
     if (named) return { named: true, groups: named };
     const asked = await priceAnswer(message, details, language, {
       load: async () => withServices((await searchPublicListings({ page: 1, limit: 200 })).listings),

@@ -41,6 +41,37 @@ const withoutClaims = (text) =>
     .filter((sentence) => /[؟?]\s*$/.test(sentence) || NOT.test(sentence) || !HAVE.test(sentence))
     .join("");
 
+// An Arabic reply must read as Jordanian: no category ids in English, Levantine month names,
+// and none of the stiff or foreign phrasings the free models fall into
+const CATEGORY_AR = {
+  venues: "القاعات", videography: "الفيديو", photography: "التصوير", catering: "الضيافة", decor: "الديكور",
+  "beauty[-\u2010\u2011 ]makeup": "المكياج", makeup: "المكياج", "cakes[-\u2010\u2011 ]sweets": "الكيك والحلويات",
+  flowers: "الورد", invitations: "الدعوات", transportation: "المواصلات",
+};
+const CATEGORY_WORD = Object.entries(CATEGORY_AR).map(([word, arabic]) => [new RegExp(`(?<![\\u0621-\\u064A])(و?)(?:ال\u0640?[-\u2010\u2011]?\\s?)?(?<![a-z])${word}(?![a-z])`, "gi"), `$1${arabic}`]);
+const MONTHS_AR = {
+  "يناير": "كانون الثاني", "فبراير": "شباط", "مارس": "آذار", "أبريل": "نيسان", "ابريل": "نيسان", "مايو": "أيار",
+  "يونيو": "حزيران", "يوليو": "تموز", "أغسطس": "آب", "اغسطس": "آب", "سبتمبر": "أيلول", "أكتوبر": "تشرين الأول",
+  "اكتوبر": "تشرين الأول", "نوفمبر": "تشرين الثاني", "ديسمبر": "كانون الأول",
+};
+const word = (words) => new RegExp(`(?<![\\u0621-\\u064A])(?:${words})(?![\\u0621-\\u064A])`, "g");
+const MONTH = word(Object.keys(MONTHS_AR).join("|"));
+const STIFF = [
+  [word("حسناً|حسنا|حسنًا"), "تمام"],
+  [word("إيش|ايش"), "شو"],
+  [word("مو"), "مش"],
+  [word("الجاحة"), "الجاهة"],
+  [word("شكد|اشكد"), "قديش"],
+  [word("ما هو عدد|ما عدد|ما هي عدد"), "قديش عدد"],
+  [word("ما موجود(ة)?"), "مش موجود$1"],
+  // Lebanese "you can", only before a verb
+  [/(?<![\u0621-\u064A])(و?)فيك(?= ت)/g, "$1تقدر"],
+];
+const jordanian = (text) => {
+  const named = CATEGORY_WORD.reduce((out, [pattern, arabic]) => out.replace(pattern, arabic), text.replace(MONTH, (m) => MONTHS_AR[m]));
+  return STIFF.reduce((out, [pattern, plain]) => out.replace(pattern, plain), named);
+};
+
 /** For a reply whose card groups all came out empty: the notes under it say why. */
 function dropPointer(reply) {
   const text = withoutClaims(reply.replace(POINTS, "").replace(BUTTON, "")).trim();
@@ -58,7 +89,9 @@ function askForService(reply) {
 
 /** @param {string[]} services the services this message gets cards for */
 function tidyReply(reply, services = []) {
-  const text = reply
+  // An Arabic reply, even one crowded with English names: it starts in Arabic or is mostly Arabic
+  const arabic = mostlyArabic(reply) || /^[^a-z\u0621-\u064A]*[\u0621-\u064A]/i.test(reply);
+  const text = (arabic ? jordanian(reply.replace(SLUG, "")) : reply)
     .replace(DINAR, "$1دينار")
     .replace(DINAR_EN, "dinar")
     .replace(WANT, (_, it) => (it ? "بدك ياه" : "بدك"))
@@ -75,7 +108,9 @@ function tidyReply(reply, services = []) {
     return text
       .replace(new RegExp(Object.keys(NAMES).join("|"), "g"), (name) => NAMES[name])
       // "a henna night (حنّا)": the gloss in brackets goes, the English stays
-      .replace(/\s*\([^()]*[\u0600-\u06FF][^()]*\)/g, "");
+      .replace(/\s*\([^()]*[\u0600-\u06FF][^()]*\)/g, "")
+      // "«My bookings» (My bookings)"
+      .replace(/(My bookings|My events|Explore|Saved)(["»”’']?)\s*\(\1\)/g, "$1$2");
   }
   return services.length && !services.includes("venues") ? text.replace(POINTER, "$1") : text;
 }
