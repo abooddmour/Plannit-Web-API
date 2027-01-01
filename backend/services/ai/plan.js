@@ -38,6 +38,8 @@ function priceFor(listing, { guests, eventType }) {
     const words = eventType === "wedding" ? WEDDING_DAY : EVENT_WORDS[eventType];
     const own = services.filter((s) => words.test(s.name) && Number(s.min) > 0).sort((a, b) => Number(a.min) - Number(b.min))[0];
     if (own) return { cost: Number(own.min), what: own.name, suitable };
+    // Nothing listed for this occasion (an engagement cake for a birthday): keep it, and say so
+    return { cost: costOf(listing, guests), what: listing.priceFor || null, suitable, otherEvent: true };
   }
   return { cost: costOf(listing, guests), what: listing.priceFor || null, suitable };
 }

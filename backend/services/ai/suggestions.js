@@ -37,7 +37,7 @@ const priceList = (services) =>
   }));
 
 // One card of the plan. `what` says what the price pays for, in both languages when known
-function card({ services, cost, what, tier, suitable, over, ...listing }, budget) {
+function card({ services, cost, what, tier, suitable, over, otherEvent, ...listing }, budget) {
   const row = (services || []).find((s) => s.name === what);
   return {
     ...listing,
@@ -46,6 +46,7 @@ function card({ services, cost, what, tier, suitable, over, ...listing }, budget
     whatEn: row?.nameEn || english(what) || (what === listing.priceFor && listing.priceForEn) || null,
     tier: tier || null,
     suitable,
+    otherEvent: Boolean(otherEvent),
     over: budget && cost > budget ? cost - budget : null,
     prices: priceList(services),
   };
@@ -146,13 +147,18 @@ async function suggestionsFor(updates, request, details, language) {
   // listings that fit: cheapest first, so the first card is the cheapest one that does
   const priced = await Promise.all(
     (details.services || []).map(async (slug) => {
-      const found = rank((await search(slug)).listings, details);
-      const fits = ["within", "nearest", "found"].includes(found.status);
+      const { listings } = await search(slug);
+      const ranked = rank(listings, details);
+      const fits = ["within", "nearest", "found"].includes(ranked.status);
       const category = categories.find((c) => c.slug === slug);
       const name = category ? (language === "ar" ? category.nameAr : category.nameEn) : slug;
-      const costs = (await search(slug)).listings;
-      const first = fits && found.listings[0] ? costs.find((l) => l.id === found.listings[0].id) : null;
-      return { name, cost: first ? costOf(first, details.guests) : null };
+      // Counted like the plan's own cheapest pick, so the two totals never disagree
+      const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
+      const pool = (inCity.length ? inCity : listings)
+        .filter((l) => !details.guests || !l.capacity || l.capacity >= details.guests)
+        .map((l) => ({ ...l, ...priceFor(l, details) }));
+      const cheapest = fits && choose([{ slug, options: pool }], 0).get(slug);
+      return { name, cost: cheapest ? pool.find((l) => l.id === cheapest.id).cost : null };
     })
   );
   const total = totalNote(

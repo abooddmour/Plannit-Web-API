@@ -110,6 +110,9 @@ export default function PlanView({ groups, details, onBooked }) {
           {listing.rating != null && <span> · ★ {listing.rating}</span>}
         </p>
         {what(listing) && <p className="text-[11px] leading-snug text-gray-500 dark:text-purple-300/60">{what(listing)}</p>}
+        {listing.otherEvent && (
+          <p className="text-[11px] font-bold text-amber-600 dark:text-amber-300">{ar ? "ما ذكروا سعر خاص لمناسبتك، اسألهم" : "No price listed for your event, ask them"}</p>
+        )}
         {listing.suitable === false && (
           <p className="text-[11px] font-bold text-amber-600 dark:text-amber-300">{ar ? "مش مؤكد إنها متوفرة لمناسبتك، اسألهم" : "Not confirmed for your event, ask them"}</p>
         )}
