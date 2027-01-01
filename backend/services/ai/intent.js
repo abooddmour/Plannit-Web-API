@@ -133,4 +133,12 @@ function readRequest(message) {
   return { services, show, ...(services.length && !show && saysOnly(text) && { only: true }) };
 }
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers };
+// "الغيلي الحجز", "can I change the booking date?": about a request already sent
+const CANCEL = `${ar("الغي|الغيلي|الغيلنا|الغيه|الغيها|الغاء|بلغي|نلغي|الغو|كنسل|كنسلي|كنسلت|اكنسل")}.{0,20}?${ar("حجز|حجزي|حجزنا|حجوزاتي|طلب|طلبي|طلبنا")}`;
+const CHANGE = `${ar("غير|غيرلي|اغير|نغير|عدل|عدلي|اعدل|نعدل|تعديل|تغيير|اجل|اجلي|ااجل|اوجل|ناجل|نوجل|تاجيل")}.{0,25}?${ar("حجز|حجزي|حجزنا|حجوزاتي")}`;
+const ASKS_TO_CHANGE = new RegExp(
+  `${CANCEL}|${CHANGE}|\\bcancel\\w*\\b.{0,30}?\\b(?:booking|reservation|request|appointment)\\b|\\b(?:change|edit|modify|reschedule|postpone|move)\\b.{0,30}?\\b(?:booking|reservation|appointment)\\b`
+);
+const asksToChange = (message) => ASKS_TO_CHANGE.test(fold(message));
+
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange };

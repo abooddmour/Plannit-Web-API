@@ -28,6 +28,16 @@ const SENT = [
   /(^|[\s،.!])(و)?(انبعت\s+(طلب|الطلب)|تم\s+(إرسال|ارسال)\s+(طلب|الطلب|الحجز))/,
   /\b(booking )?request (was|has been) sent\b/i,
 ];
+// Cancelling or changing a request: the chat can do neither
+BY_IT.push(
+  /(^|[\s،.!])(و)?(ألغيت|الغيت|لغيت|ألغينا|الغينا|كنسلت|كنسلنا|عدلت|عدّلت|أجلت|أجّلت)(لك|لكم|لكِ)?\s+(ال)?(حجز|طلب|موعد)/,
+  /\bi(?:'ve| have|'ll| will| can)? (?:just )?(?:cancel(?:l?ed)?|changed?|updated?|rescheduled?|moved?) (?:your |the |that )(?:booking|reservation|request)\b/i
+);
+// True only once the user has cancelled one
+const CANCELLED = [
+  /(^|[\s،.!])(و)?(تم(ت)?\s+(إلغاء|الغاء|تعديل|تغيير|تأجيل)\s+(ال)?(حجز|طلب|موعد)|(حجزك|طلبك)\s+(انلغى|الغي|ملغي))/,
+  /\b(?:booking|reservation|request) (?:has been |was |is now |is )(?:cancell?ed|changed|updated|moved|rescheduled)\b/i,
+];
 // "not", "not yet", "if", "when", "after": the thing has not been claimed
 const NEGATION = /(^|\s)(ما|مش|مو|لا|لسا|لما|إذا|اذا|بعد ما|بعدما|once|after|when|if)\s*$/i;
 
@@ -39,12 +49,14 @@ const LATER = /(لما|بعد ما|بعدما|بمجرد ما|\bonce\b|\bafter\b
 /** @param {{status: string}[]} bookings the user's own booking requests */
 function claimsBooking(reply, bookings = []) {
   const accepted = bookings.some((b) => b.status === "ACCEPTED");
-  const patterns = [...BY_IT, ...(accepted ? [] : CONFIRMED), ...(bookings.length ? [] : SENT)];
+  const cancelled = bookings.some((b) => b.status === "CANCELLED");
+  const patterns = [...BY_IT, ...(accepted ? [] : CONFIRMED), ...(bookings.length ? [] : SENT), ...(cancelled ? [] : CANCELLED)];
   return patterns.some((pattern) => {
     const match = pattern.exec(reply);
     if (!match) return false;
     const before = reply.slice(0, match.index + (match[1] || "").length);
     if (bookings.length && YOU.test(before)) return false;
+    if (CANCELLED.includes(pattern) && LATER.test(before)) return false;
     if (CONFIRMED.includes(pattern) && LATER.test(before)) return false;
     return !NEGATION.test(before);
   });

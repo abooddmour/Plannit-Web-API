@@ -9,7 +9,7 @@ const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, langu
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -56,6 +56,12 @@ const SHOWN_BELOW = {
 // "احجزلي ياها": models answer this loosely, so the server says how booking works
 const HOW_TO_BOOK = "ما بحجز لحالي، بس الموضوع سهل: اكبس «احجز» على الخيار اللي بعجبك تحت وأكد الطلب، وبتتابعه من «حجوزاتي».";
 const removedLine = (names) => `تمام، شلت ${names.join(" و")}. هاي الخطة المعدّلة تحت.`;
+
+// Cancelling and changing happen on "My bookings": the server says so itself, no model
+const CHANGE_BOOKING = {
+  ar: "ما بقدر ألغي أو أعدّل حجز من الشات. افتح «حجوزاتي» واكبس «إلغاء الطلب»، ولتغيير التاريخ ألغيه وابعت طلب جديد.",
+  en: "I can't cancel or change a booking from the chat. Open My bookings and press Cancel request; for a new date, cancel it and send a new request.",
+};
 
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
@@ -292,6 +298,19 @@ async function reply(userId, { message, language, picks }) {
   language = spokenLanguage(earlier, language);
   // Recorded before the model is asked, so its memory line already has them
   const known = picks ? applyUpdates(saved, picked) : saved;
+  if (!picks && asksToChange(message)) {
+    const lang = languageOf(message, language);
+    const said = CHANGE_BOOKING[lang];
+    const suggestions = statusGroups(bookings, lang);
+    const now = Date.now();
+    await prisma.chatMessage.createMany({
+      data: [
+        { userId, role: "USER", content: message, createdAt: new Date(now) },
+        { userId, role: "ASSISTANT", content: said, suggestions, createdAt: new Date(now + 1) },
+      ],
+    });
+    return { reply: said, mode: "live", details: known, suggestions };
+  }
   const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings, picked);
   const status = !picks && !readRequest(message).services.length && asksStatus(message);
   // Saved only with its answer: a failed message can be sent again without repeating it
