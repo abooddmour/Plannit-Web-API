@@ -5,6 +5,8 @@ const bcrypt = require("bcryptjs");
 const { PrismaClient } = require("@prisma/client");
 const VENDORS = require("./irbid/vendors.json");
 const takedown = require("./irbid/takedown.json");
+// Vendors whose price data was fixed after their listing was created
+const CORRECTED = require("./irbid/corrected.json");
 const { inEnglish } = require("../backend/services/ai/names");
 
 const ACCOUNTS = [
@@ -67,6 +69,16 @@ async function main() {
         await prisma.listing.updateMany({ where: { id: { in: ids } }, data: { status: "DRAFT" } });
       }
       if (takedown.photos.includes(v.id)) await prisma.listingImage.deleteMany({ where: { listingId: { in: ids } } });
+      // Only the price fields of a listing whose description was never edited
+      for (const listing of CORRECTED.includes(v.id) ? existing?.providerProfile?.listings || [] : []) {
+        const untouched = listing.descriptionAr?.startsWith(v.descriptionAr) && listing.descriptionAr.endsWith(NOT_JOINED.ar);
+        const current = listing.priceFor === v.priceFor && listing.services?.map((s) => s.name).join() === v.services.map((s) => s.name).join();
+        if (untouched && !current) {
+          const fixed = { priceAmount: v.price, priceFor: v.priceFor, services: v.services, ...descriptions(v) };
+          await prisma.listing.update({ where: { id: listing.id }, data: fixed });
+          Object.assign(listing, fixed);
+        }
+      }
       // Listings added before the English price list get it now; edited descriptions stay
       for (const listing of existing?.providerProfile?.listings || []) {
         const old = listing.descriptionEn || "";

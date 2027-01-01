@@ -2,6 +2,7 @@
 // answers from the database: a model never sees listing text, so it can only guess.
 const { fold, cityKey } = require("./details");
 const { costOf, tierFor, rank, APPROXIMATE } = require("./recommend");
+const { inEnglish } = require("./names");
 
 // Titles as people say them: without a bracketed note such as "(test)"
 const spoken = (title) => fold(String(title || "").replace(/\s*[([][^)\]]*[)\]]\s*$/, ""));
@@ -74,7 +75,7 @@ function factsAbout(listing, { guests, date }, taken, language, message = "") {
   if (cost !== null) {
     const about = listing.priceApproximate ? (ar ? "تقريباً " : "about ") : "";
     const tier = tierFor(listing, guests);
-    const covers = tier ? (ar ? ` لـ${tier.guests} شخص` : ` for ${tier.guests} guests`) : listing.priceFor && ar ? ` (${listing.priceFor})` : "";
+    const covers = tier ? (ar ? ` لـ${tier.guests} شخص` : ` for ${tier.guests} guests`) : listing.priceFor ? ` (${ar ? listing.priceFor : inEnglish(listing.priceFor)})` : "";
     const from = !tier && listing.pricingType === "STARTING_FROM" ? (ar ? "يبدأ من " : "from ") : "";
     facts.push(ar ? `السعر ${from}${about}${cost} دينار${covers}` : `costs ${from}${about}${cost} JOD`);
   }
@@ -101,7 +102,7 @@ function serviceLines(listing, message, language) {
   const all = listing.services || [];
   const words = text.split(/[^a-z0-9\u0621-\u064A]+/).filter((w) => w.length > 2);
   const own = fold(`${listing.titleAr} ${listing.titleEn}`);
-  const hit = all.filter((s) => words.some((w) => !own.includes(w) && !ASKS_SERVICES.test(w) && fold(s.name).includes(w.replace(/^ال/, ""))));
+  const hit = all.filter((s) => words.some((w) => !own.includes(w) && !ASKS_SERVICES.test(w) && fold(`${s.name} ${inEnglish(s.name)}`).includes(w.replace(/^ال/, ""))));
   if (!hit.length && !ASKS_SERVICES.test(text)) return "";
   const rows = (hit.length ? hit : all).slice(0, MAX_SERVICES);
   if (!rows.length) return "";
@@ -109,7 +110,8 @@ function serviceLines(listing, message, language) {
   const line = (s) => {
     const price = s.min === s.max ? `${s.min}` : `${s.min}–${s.max}`;
     const unsure = s.unconfirmed ? (ar ? " (توفرها بده تأكيد)" : " (availability to confirm)") : "";
-    return `\n• ${s.name}: ${price} ${ar ? "دينار" : "JOD"} ${s.unit}${unsure}`;
+    const [name, unit] = ar ? [s.name, s.unit] : [inEnglish(s.name), inEnglish(s.unit)];
+    return `\n• ${name}: ${price} ${ar ? "دينار" : "JOD"} ${unit}${unsure}`;
   };
   const more = !hit.length && all.length > rows.length ? (ar ? `\nوفي كمان ${all.length - rows.length} بصفحة المحل.` : `\n${all.length - rows.length} more on its page.`) : "";
   return `${rows.map(line).join("")}${more}${listing.priceApproximate ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : ""}`;

@@ -1,0 +1,2790 @@
+{
+ "note": "General Irbid estimates collected by the project owner; none belongs to a particular business.",
+ "rows": [
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "قطعة جاتوه",
+   "min": 0.35,
+   "max": 0.6,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "كيك بارد",
+   "min": 0.5,
+   "max": 0.8,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "كنافة ناعمة",
+   "min": 0.6,
+   "max": 1,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "كنافة خشنة",
+   "min": 0.6,
+   "max": 1,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "كنافة ملوكية",
+   "min": 0.8,
+   "max": 1.25,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "حلويات عربية مشكلة",
+   "min": 0.75,
+   "max": 1.5,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "مشروب غازي",
+   "min": 0.2,
+   "max": 0.4,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "عصير طبيعي",
+   "min": 0.5,
+   "max": 1,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "مياه معدنية",
+   "min": 0.1,
+   "max": 0.25,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "قهوة عربية",
+   "min": 0.15,
+   "max": 0.35,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "موالح ومكسرات",
+   "min": 0.5,
+   "max": 1,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "معجنات وسناك",
+   "min": 1.5,
+   "max": 3,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "ضيافة عادية كاملة",
+   "min": 1,
+   "max": 1.5,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "منيو الضيافة المتوقع",
+   "name": "ضيافة فاخرة كاملة",
+   "min": 2,
+   "max": 3.5,
+   "unit": "للشخص"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "إيجار قاعة فقط",
+   "min": 200,
+   "max": 400,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "DJ",
+   "min": 70,
+   "max": 120,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "زفة أردنية",
+   "min": 50,
+   "max": 100,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "فرقة دبكة واستعراض",
+   "min": 100,
+   "max": 220,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "كوشة إضافية",
+   "min": 75,
+   "max": 200,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "ورد طبيعي",
+   "min": 100,
+   "max": 300,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "تصوير فوتوغرافي",
+   "min": 80,
+   "max": 150,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "تصوير فيديو",
+   "min": 100,
+   "max": 200,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "تصوير كرين",
+   "min": 80,
+   "max": 150,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "شاشة عرض",
+   "min": 40,
+   "max": 100,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "جهاز دخان",
+   "min": 20,
+   "max": 40,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "أرضية رقص مضيئة",
+   "min": 50,
+   "max": 120,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "كيكة عرسان",
+   "min": 30,
+   "max": 80,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "ساعة إضافية",
+   "min": 50,
+   "max": 100,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "إضافات منفصلة (إذا مش ضمن البكج)",
+   "name": "ضيف إضافي بضيافة خفيفة",
+   "min": 1,
+   "max": 2.5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "venues",
+   "section": "متوسط ميزانية حفلة 300 شخص",
+   "name": "قاعة اقتصادية وضيافة",
+   "min": 450,
+   "max": 600,
+   "unit": "للحفلة"
+  },
+  {
+   "category": "venues",
+   "section": "متوسط ميزانية حفلة 300 شخص",
+   "name": "قاعة متوسطة وضيافة وتصوير",
+   "min": 600,
+   "max": 800,
+   "unit": "للحفلة"
+  },
+  {
+   "category": "venues",
+   "section": "متوسط ميزانية حفلة 300 شخص",
+   "name": "قاعة فخمة مع تجهيزات إضافية",
+   "min": 850,
+   "max": 1200,
+   "unit": "للحفلة"
+  },
+  {
+   "category": "venues",
+   "section": "متوسط ميزانية حفلة 300 شخص",
+   "name": "قاعة مع عشاء دجاج",
+   "min": 2000,
+   "max": 3300,
+   "unit": "للحفلة"
+  },
+  {
+   "category": "venues",
+   "section": "متوسط ميزانية حفلة 300 شخص",
+   "name": "قاعة مع بوفيه لحوم ودجاج",
+   "min": 2900,
+   "max": 5400,
+   "unit": "للحفلة"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان زفاف اقتصادي",
+   "min": 150,
+   "max": 250,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان زفاف فاخر",
+   "min": 350,
+   "max": 600,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان زفاف أول لبسة",
+   "min": 400,
+   "max": 700,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "تفصيل فستان زفاف للتملك (ممكن أكتر من 1500)",
+   "min": 700,
+   "max": 1500,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "شراء فستان خطوبة",
+   "min": 150,
+   "max": 400,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "شراء فستان سهرة",
+   "min": 40,
+   "max": 180,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "تفصيل فستان سهرة",
+   "min": 100,
+   "max": 300,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان عقد قران",
+   "min": 50,
+   "max": 120,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان حنة",
+   "min": 40,
+   "max": 100,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "إيجار فستان محجبات",
+   "min": 30,
+   "max": 80,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إيجار وتفصيل وشراء",
+   "name": "شراء قفطان",
+   "min": 50,
+   "max": 150,
+   "unit": "للفستان"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "طرحة عروس",
+   "min": 10,
+   "max": 40,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "تاج عروس",
+   "min": 10,
+   "max": 30,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "طقم إكسسوارات",
+   "min": 15,
+   "max": 50,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "مسكة ورد",
+   "min": 18,
+   "max": 40,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "جاكيت أو برنص عروس",
+   "min": 15,
+   "max": 40,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "تعديل وتضييق بسيط",
+   "min": 5,
+   "max": 20,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "إضافة أكمام أو تبطين",
+   "min": 15,
+   "max": 50,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "إضافات الفستان (ممكن تكون مشمولة)",
+   "name": "توصيل",
+   "min": 3,
+   "max": 7,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "dresses",
+   "section": "متوسط مبدئي للميزانية",
+   "name": "فستان الزفاف",
+   "min": 350,
+   "max": 350,
+   "unit": "للمناسبة"
+  },
+  {
+   "category": "dresses",
+   "section": "متوسط مبدئي للميزانية",
+   "name": "فستان الخطوبة",
+   "min": 120,
+   "max": 120,
+   "unit": "للمناسبة"
+  },
+  {
+   "category": "dresses",
+   "section": "متوسط مبدئي للميزانية",
+   "name": "فستان السهرة",
+   "min": 50,
+   "max": 50,
+   "unit": "للمناسبة"
+  },
+  {
+   "category": "dresses",
+   "section": "متوسط مبدئي للميزانية",
+   "name": "بكج العروس الكامل",
+   "min": 550,
+   "max": 550,
+   "unit": "للمناسبة"
+  },
+  {
+   "category": "dresses",
+   "section": "متوسط مبدئي للميزانية",
+   "name": "بكج فستان ومكياج وشعر",
+   "min": 400,
+   "max": 750,
+   "unit": "للمناسبة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "غسيل شعر",
+   "min": 2,
+   "max": 4,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "قص أطراف",
+   "min": 2,
+   "max": 5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "قص شعر كامل",
+   "min": 5,
+   "max": 12,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "سشوار قصير",
+   "min": 5,
+   "max": 7,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "سشوار متوسط",
+   "min": 7,
+   "max": 10,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "سشوار طويل",
+   "min": 10,
+   "max": 15,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "ويفي",
+   "min": 10,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "نصف رفعة",
+   "min": 15,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "رفعة كاملة",
+   "min": 20,
+   "max": 35,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "تسريحة ملكية",
+   "min": 30,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "صبغة جذور",
+   "min": 10,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "صبغة كاملة",
+   "min": 15,
+   "max": 45,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "هايلايت ولولايت",
+   "min": 25,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "بالياج",
+   "min": 40,
+   "max": 90,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "أومبريه",
+   "min": 20,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "سحب وتصحيح لون",
+   "min": 25,
+   "max": 70,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "تريتمنت",
+   "min": 10,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "نانو تريتمنت",
+   "min": 15,
+   "max": 30,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "تنظيف فروة الرأس",
+   "min": 10,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "إزالة التقصف",
+   "min": 8,
+   "max": 15,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "بروتين وكيراتين",
+   "min": 40,
+   "max": 100,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الشعر والصبغات",
+   "name": "GK أمريكي",
+   "min": 70,
+   "max": 180,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مكياج يومي",
+   "min": 15,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مكياج سهرة",
+   "min": 25,
+   "max": 40,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مكياج HD",
+   "min": 40,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مكياج تخرج",
+   "min": 20,
+   "max": 35,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج تخرج كامل",
+   "min": 30,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مكياج مرافقة العروس",
+   "min": 25,
+   "max": 40,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "مرافقة مع تسريحة",
+   "min": 40,
+   "max": 65,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج حنة",
+   "min": 70,
+   "max": 120,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج عقد قران",
+   "min": 75,
+   "max": 120,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج خطوبة",
+   "min": 100,
+   "max": 160,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج عروس بدون فستان",
+   "min": 150,
+   "max": 350,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "المكياج والمناسبات",
+   "name": "بكج عروس مع فستان",
+   "min": 250,
+   "max": 600,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "منكير",
+   "min": 5,
+   "max": 8,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "بديكير",
+   "min": 5,
+   "max": 10,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "بديكير ومنكير",
+   "min": 10,
+   "max": 15,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "بديكير ومنكير مع لون",
+   "min": 14,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "بارافين يدين أو قدمين",
+   "min": 4,
+   "max": 7,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "جل كلر",
+   "min": 10,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "جل فرنش",
+   "min": 15,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "جل إكستنشن",
+   "min": 30,
+   "max": 45,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "جل إكستنشن فرنش",
+   "min": 35,
+   "max": 50,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "تركيب أظافر عادية",
+   "min": 5,
+   "max": 12,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "تركيب أظافر مع جل",
+   "min": 20,
+   "max": 30,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "رموش أسبوعية",
+   "min": 5,
+   "max": 10,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "رموش كلاسيك",
+   "min": 13,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "رموش هايبرد",
+   "min": 18,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "رموش فوليوم",
+   "min": 23,
+   "max": 35,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "تنظيف حواجب",
+   "min": 2,
+   "max": 5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "صبغة أو تشقير حواجب",
+   "min": 2,
+   "max": 5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "الأظافر والرموش والحواجب",
+   "name": "مايكروبليدنج",
+   "min": 35,
+   "max": 80,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "خيط وجه كامل",
+   "min": 3,
+   "max": 7,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "واكس وجه كامل",
+   "min": 5,
+   "max": 10,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "حواجب وشارب",
+   "min": 3,
+   "max": 5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "تنظيف بشرة سطحي",
+   "min": 10,
+   "max": 20,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "تنظيف بشرة عميق",
+   "min": 20,
+   "max": 35,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "تنظيف بأجهزة",
+   "min": 25,
+   "max": 45,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "هيدرافيشل",
+   "min": 15,
+   "max": 50,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "سكر جسم كامل",
+   "min": 15,
+   "max": 30,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "واكس جسم كامل",
+   "min": 20,
+   "max": 40,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "حمام مغربي",
+   "min": 15,
+   "max": 35,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "حمام عروس",
+   "min": 30,
+   "max": 60,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "مساج استرخائي",
+   "min": 25,
+   "max": 45,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "beauty-makeup",
+   "section": "البشرة والجسم والسبا",
+   "name": "مساج زيوت عطرية",
+   "min": 30,
+   "max": 50,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة اقتصادية قطعتين",
+   "min": 30,
+   "max": 50,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة كلاسيكية",
+   "min": 50,
+   "max": 80,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة Slim Fit",
+   "min": 55,
+   "max": 90,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة ثلاث قطع",
+   "min": 65,
+   "max": 110,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة تركية",
+   "min": 80,
+   "max": 140,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة Double Breasted",
+   "min": 65,
+   "max": 120,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة توكسيدو",
+   "min": 70,
+   "max": 130,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة عريس VIP",
+   "min": 120,
+   "max": 200,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة خطوبة",
+   "min": 60,
+   "max": 100,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة تخرج",
+   "min": 35,
+   "max": 70,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة والد العريس",
+   "min": 60,
+   "max": 110,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "بدلة أطفال للمناسبات",
+   "min": 20,
+   "max": 45,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "تفصيل بدلة حسب المقاس",
+   "min": 150,
+   "max": 350,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "بدلات ومناسبات",
+   "name": "إيجار بدلة عريس (مش أكيد إنه متوفر)",
+   "min": 30,
+   "max": 70,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "جاكيت بليزر",
+   "min": 25,
+   "max": 55,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "فيست منفصل",
+   "min": 10,
+   "max": 25,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "بنطلون رسمي",
+   "min": 12,
+   "max": 30,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "قميص رسمي",
+   "min": 10,
+   "max": 25,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "قميص توكسيدو",
+   "min": 15,
+   "max": 30,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "حذاء رسمي",
+   "min": 20,
+   "max": 40,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "حذاء جلد طبيعي",
+   "min": 30,
+   "max": 60,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "حزام",
+   "min": 5,
+   "max": 20,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "ربطة عنق",
+   "min": 5,
+   "max": 15,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "بابيون",
+   "min": 3,
+   "max": 10,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "منديل جيب",
+   "min": 2,
+   "max": 7,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "كبك قميص",
+   "min": 5,
+   "max": 15,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "مشبك ربطة",
+   "min": 3,
+   "max": 8,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "جوارب رسمية",
+   "min": 1,
+   "max": 4,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "حمالات بنطلون",
+   "min": 5,
+   "max": 12,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "قطع وإكسسوارات",
+   "name": "طقم إكسسوارات عريس",
+   "min": 15,
+   "max": 30,
+   "unit": "للقطعة"
+  },
+  {
+   "category": "menswear",
+   "section": "تعديلات",
+   "name": "تقصير بنطلون",
+   "min": 2,
+   "max": 5,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "menswear",
+   "section": "تعديلات",
+   "name": "تضييق بنطلون",
+   "min": 3,
+   "max": 7,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "menswear",
+   "section": "تعديلات",
+   "name": "تعديل جاكيت",
+   "min": 5,
+   "max": 15,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "menswear",
+   "section": "تعديلات",
+   "name": "تعديل بدلة كاملة",
+   "min": 10,
+   "max": 25,
+   "unit": "للخدمة"
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كوشة خطوبة منزلية بسيطة",
+   "min": 50,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كوشة خطوبة فخمة",
+   "min": 100,
+   "max": 180,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كوشة عرس متوسطة",
+   "min": 150,
+   "max": 300,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كوشة عرس VIP",
+   "min": 300,
+   "max": 600,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كوشة حناء تراثية",
+   "min": 65,
+   "max": 125,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "خلفية تصوير Backdrop",
+   "min": 30,
+   "max": 70,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "قوس ورد للمدخل",
+   "min": 25,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "قوس بالونات",
+   "min": 20,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "لوحة ترحيبية",
+   "min": 10,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "أسماء العروسين المضيئة",
+   "min": 15,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "مرآة ترحيبية",
+   "min": 15,
+   "max": 30,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "طاولة كتب كتاب مزينة",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "طاولة استقبال وضيافة",
+   "min": 30,
+   "max": 70,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "طاولة كيك مزينة",
+   "min": 15,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "طاولة ذهب ومهر",
+   "min": 15,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "صينية دبل",
+   "min": 5,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "صندوق مهر",
+   "min": 10,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "ممر دخول العروس",
+   "min": 40,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "سجادة حمراء أو بيضاء",
+   "min": 15,
+   "max": 40,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "ستاند ورد (للواحد)",
+   "min": 10,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "شموع وفوانيس ديكور",
+   "min": 10,
+   "max": 30,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كرسي عادي",
+   "min": 0.5,
+   "max": 1,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "كرسي ذهبي أو شيافاري",
+   "min": 1,
+   "max": 2.5,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "طاولة ضيوف",
+   "min": 3,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "غطاء طاولة",
+   "min": 2,
+   "max": 5,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "إضاءة ديكور",
+   "min": 30,
+   "max": 80,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "سماعات وصوتيات",
+   "min": 30,
+   "max": 80,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "ماكينة دخان",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "صيوان أفراح",
+   "min": 100,
+   "max": 300,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: خدمات",
+   "name": "توصيل وتركيب وفك",
+   "min": 15,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "اقتصادي: كوشة وأسماء ولوحة ترحيبية",
+   "min": 70,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "فضي: كوشة و30 كرسي وقوس ورد",
+   "min": 100,
+   "max": 150,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "ذهبي: كوشة و50 كرسي وطاولة كتب كتاب ومدخل",
+   "min": 150,
+   "max": 250,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "حناء: كوشة تراثية وجرار وصواني وإكسسوارات",
+   "min": 65,
+   "max": 130,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "عرس متكامل: كوشة وممر وإضاءة ومدخل وديكور استقبال",
+   "min": 300,
+   "max": 550,
+   "unit": ""
+  },
+  {
+   "category": "decor",
+   "section": "الديكور: بكجات مقترحة",
+   "name": "VIP: كوشة فخمة وديكور موسع وإضاءة وورد",
+   "min": 550,
+   "max": 1000,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس صناعية بسيطة",
+   "min": 15,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس صناعية فخمة",
+   "min": 25,
+   "max": 40,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس طبيعية",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس طبيعية فخمة",
+   "min": 50,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس أوركيد",
+   "min": 45,
+   "max": 80,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة عروس متدلية",
+   "min": 35,
+   "max": 65,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "مسكة خطوبة",
+   "min": 15,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه طلبة / جاهة",
+   "min": 20,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه كتب كتاب",
+   "min": 15,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه 10 وردات",
+   "min": 8,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه 20 وردة",
+   "min": 15,
+   "max": 40,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه 40 وردة",
+   "min": 30,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه 50 وردة",
+   "min": 40,
+   "max": 65,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه 100 وردة",
+   "min": 70,
+   "max": 130,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "وردة بدلة العريس",
+   "min": 2,
+   "max": 5,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "أساور ورد للوصيفات",
+   "min": 3,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تاج ورد",
+   "min": 8,
+   "max": 20,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ورد شعر العروس",
+   "min": 5,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين سيارة صناعي",
+   "min": 15,
+   "max": 30,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين سيارة طبيعي",
+   "min": 30,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين سيارة VIP",
+   "min": 60,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين سيارات الموكب (للسيارة)",
+   "min": 3,
+   "max": 8,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ورد طاولات صناعي (للطاولة)",
+   "min": 5,
+   "max": 10,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ورد طاولات طبيعي بسيط (للطاولة)",
+   "min": 12,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ورد طاولات طبيعي فخم (للطاولة)",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين كوشة موجودة بالصناعي",
+   "min": 40,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين كوشة موجودة بالطبيعي",
+   "min": 80,
+   "max": 200,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "قوس ورد طبيعي",
+   "min": 60,
+   "max": 150,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ممر ورد",
+   "min": 40,
+   "max": 120,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين درج العروس",
+   "min": 30,
+   "max": 80,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "تزيين غرفة العروس",
+   "min": 30,
+   "max": 80,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "نثر بتلات ورد",
+   "min": 5,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكس ورد",
+   "min": 15,
+   "max": 45,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكس ورد وشوكولاتة",
+   "min": 25,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "بوكيه ورد وكيك",
+   "min": 30,
+   "max": 55,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "ستاند ورد للمناسبات",
+   "min": 30,
+   "max": 70,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: خدمات",
+   "name": "توصيل داخل إربد",
+   "min": 2,
+   "max": 5,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: بكجات مقترحة",
+   "name": "اقتصادي: مسكة صناعية وزينة سيارة ووردة العريس",
+   "min": 35,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: بكجات مقترحة",
+   "name": "فضي: مسكة طبيعية وسيارة ووردة العريس",
+   "min": 60,
+   "max": 115,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: بكجات مقترحة",
+   "name": "ذهبي: مسكة فخمة وسيارة وبوكيه خطوبة وإكسسوارات",
+   "min": 120,
+   "max": 200,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: بكجات مقترحة",
+   "name": "متكامل: مسكة وسيارة وتزيين كوشة ومدخل",
+   "min": 180,
+   "max": 350,
+   "unit": ""
+  },
+  {
+   "category": "flowers",
+   "section": "الورد: بكجات مقترحة",
+   "name": "VIP: مسكة وسيارة وكوشة ومدخل وورد 30 طاولة",
+   "min": 500,
+   "max": 1100,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "طابق واحد، 20 شخص",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "طابقين، 30 شخص",
+   "min": 38,
+   "max": 75,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "طابقين، 50 شخص",
+   "min": 63,
+   "max": 125,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "3 طوابق، 75 شخص تقريباً",
+   "min": 94,
+   "max": 188,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "3 طوابق، 100 شخص",
+   "min": 125,
+   "max": 250,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "4 طوابق، 150 شخص",
+   "min": 188,
+   "max": 375,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "4 أو 5 طوابق، 200 شخص",
+   "min": 250,
+   "max": 500,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الأعراس حسب العدد",
+   "name": "5 طوابق مع كيك إضافي، 300 شخص",
+   "min": 375,
+   "max": 750,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "سعر الحصة حسب التصميم",
+   "name": "تصميم بسيط",
+   "min": 1.25,
+   "max": 1.5,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "سعر الحصة حسب التصميم",
+   "name": "تصميم متوسط",
+   "min": 1.5,
+   "max": 2,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "سعر الحصة حسب التصميم",
+   "name": "تصميم فاخر",
+   "min": 2,
+   "max": 2.5,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "سعر الحصة حسب التصميم",
+   "name": "تصميم فاخر جداً (من 4 وطالع)",
+   "min": 4,
+   "max": 4,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "10 أشخاص",
+   "min": 15,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "15 شخص",
+   "min": 20,
+   "max": 38,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "20 شخص",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "25 شخص",
+   "min": 32,
+   "max": 63,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "30 شخص",
+   "min": 38,
+   "max": 75,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "40 شخص",
+   "min": 50,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "كيك الخطوبة حسب العدد",
+   "name": "50 شخص",
+   "min": 63,
+   "max": 125,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "كنافة ناعمة",
+   "min": 5,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "كنافة خشنة",
+   "min": 5,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "كنافة ملوكية",
+   "min": 7,
+   "max": 10,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بقلاوة جوز",
+   "min": 7,
+   "max": 12,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بقلاوة مشكلة",
+   "min": 10,
+   "max": 16,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بقلاوة بالفستق الحلبي",
+   "min": 14,
+   "max": 22,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بقلاوة فاخرة",
+   "min": 20,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بيتي فور عادي",
+   "min": 5,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الحلويات بالكيلو",
+   "name": "بيتي فور سبيشال",
+   "min": 8,
+   "max": 11,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "كنافة 150 غرام",
+   "min": 0.75,
+   "max": 1.05,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "بقلاوة 50 غرام",
+   "min": 0.5,
+   "max": 0.8,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "بيتي فور 50 غرام",
+   "min": 0.25,
+   "max": 0.55,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "قطعة كيك عادية",
+   "min": 0.3,
+   "max": 0.75,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "قطعة كيك سبيشال",
+   "min": 1,
+   "max": 1.75,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "كيك وعصير",
+   "min": 1,
+   "max": 2,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "الضيافة للشخص",
+   "name": "بقلاوة وبيتي فور (50 غرام من كل صنف)",
+   "min": 0.75,
+   "max": 1.35,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "توصيل وتركيب",
+   "name": "توصيل طلب عادي داخل إربد",
+   "min": 1,
+   "max": 3,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "توصيل وتركيب",
+   "name": "توصيل كيكة خطوبة",
+   "min": 2,
+   "max": 5,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "توصيل وتركيب",
+   "name": "توصيل كيكة عرس طابقين",
+   "min": 3,
+   "max": 8,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "توصيل وتركيب",
+   "name": "توصيل وتركيب كيكة 3 طوابق",
+   "min": 5,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "cakes-sweets",
+   "section": "توصيل وتركيب",
+   "name": "توصيل وتركيب كيكة 4–5 طوابق",
+   "min": 10,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "كيلو كنافة",
+   "min": 3.5,
+   "max": 6,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "كيلو بقلاوة",
+   "min": 8,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "كيلو معمول",
+   "min": 5,
+   "max": 10,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "كيلو شوكولاتة ضيافة",
+   "min": 8,
+   "max": 18,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "قهوة سادة للشخص",
+   "min": 0.2,
+   "max": 0.4,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "عصير للشخص",
+   "min": 0.25,
+   "max": 0.5,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "مياه للشخص",
+   "min": 0.15,
+   "max": 0.35,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "مشروب غازي",
+   "min": 0.35,
+   "max": 0.6,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "حصة كنافة للشخص",
+   "min": 0.5,
+   "max": 0.8,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "عامل تقديم للمناسبة",
+   "min": 20,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "صباب قهوة للمناسبة",
+   "min": 25,
+   "max": 50,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "بوفيه مفتوح للشخص",
+   "min": 8,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "catering",
+   "section": "ضيافة إضافية للأعراس (توفرها عند المطاعم مش مؤكد)",
+   "name": "خروف محشي كامل",
+   "min": 220,
+   "max": 350,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "دي جي اقتصادي",
+   "min": 60,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "دي جي متوسط",
+   "min": 100,
+   "max": 150,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "دي جي مع صوت وإضاءة",
+   "min": 100,
+   "max": 200,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "دي جي بتجهيزات متقدمة",
+   "min": 150,
+   "max": 250,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "زفة شعبية أساسية",
+   "min": 50,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "زفة صبايا",
+   "min": 60,
+   "max": 140,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "زفة طبول وقربة",
+   "min": 80,
+   "max": 150,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "زفة استعراضية كبيرة",
+   "min": 150,
+   "max": 250,
+   "unit": ""
+  },
+  {
+   "category": "djs-music",
+   "section": "ملخص الدي جي والزفة في إربد",
+   "name": "ساعة دي جي إضافية",
+   "min": 20,
+   "max": 40,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "صورة 10×15",
+   "min": 0.15,
+   "max": 0.3,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "صورة 13×18",
+   "min": 0.2,
+   "max": 0.5,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "صورة 15×21",
+   "min": 0.3,
+   "max": 0.75,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "صورة 21×30",
+   "min": 0.75,
+   "max": 2,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "تكبير 30×45",
+   "min": 3,
+   "max": 7,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "طباعة 100 صورة",
+   "min": 10,
+   "max": 20,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "برواز صغير",
+   "min": 2,
+   "max": 5,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "برواز متوسط",
+   "min": 5,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "طباعة على خشب",
+   "min": 5,
+   "max": 20,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "طباعة Canvas",
+   "min": 10,
+   "max": 30,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "ألبوم صور",
+   "min": 15,
+   "max": 40,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "طباعة",
+   "name": "تعديل صورة إضافية",
+   "min": 1,
+   "max": 3,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "سيارة اقتصادية يومياً",
+   "min": 20,
+   "max": 35,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "سيارة متوسطة يومياً",
+   "min": 28,
+   "max": 55,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "سيارة فخمة يومياً",
+   "min": 55,
+   "max": 130,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "سيارة فخمة مع سائق",
+   "min": 85,
+   "max": 180,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "سيارة فخمة مع سائق وتزيين",
+   "min": 110,
+   "max": 220,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "تزيين سيارة",
+   "min": 10,
+   "max": 65,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "فان للمعازيم",
+   "min": 45,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "باص متوسط",
+   "min": 75,
+   "max": 170,
+   "unit": ""
+  },
+  {
+   "category": "transportation",
+   "section": "السيارات والنقل",
+   "name": "باص كبير",
+   "min": 150,
+   "max": 300,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "تغطية عرس أساسية",
+   "min": 120,
+   "max": 200,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "تغطية متوسطة",
+   "min": 200,
+   "max": 350,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "تغطية كبيرة",
+   "min": 320,
+   "max": 550,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "برومو",
+   "min": 40,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "درون",
+   "min": 60,
+   "max": 130,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "ريلز",
+   "min": 20,
+   "max": 45,
+   "unit": ""
+  },
+  {
+   "category": "videography",
+   "section": "الفيديو",
+   "name": "فيديو خطوبة",
+   "min": 80,
+   "max": 180,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "الاستوديوهات",
+   "name": "جلسة عرسان",
+   "min": 40,
+   "max": 140,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "الاستوديوهات",
+   "name": "جلسة خطوبة",
+   "min": 30,
+   "max": 90,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "الاستوديوهات",
+   "name": "تصوير خارجي",
+   "min": 50,
+   "max": 160,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "الاستوديوهات",
+   "name": "ألبوم عادي",
+   "min": 20,
+   "max": 55,
+   "unit": ""
+  },
+  {
+   "category": "studios",
+   "section": "الاستوديوهات",
+   "name": "ألبوم فاخر",
+   "min": 45,
+   "max": 100,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "باقة صغيرة",
+   "min": 70,
+   "max": 250,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "باقة متوسطة",
+   "min": 150,
+   "max": 550,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "باقة كبيرة",
+   "min": 300,
+   "max": 1200,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "تنظيم عرس كامل",
+   "min": 450,
+   "max": 2000,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "تنظيم خطوبة",
+   "min": 100,
+   "max": 450,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "تنظيم حناء",
+   "min": 90,
+   "max": 350,
+   "unit": ""
+  },
+  {
+   "category": "planners",
+   "section": "تنظيم المناسبات",
+   "name": "تنسيق يوم العرس فقط",
+   "min": 80,
+   "max": 300,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "100 بطاقة عادية",
+   "min": 15,
+   "max": 25,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "200 بطاقة عادية",
+   "min": 25,
+   "max": 45,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "300 بطاقة عادية",
+   "min": 35,
+   "max": 60,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "100 بطاقة فخمة",
+   "min": 35,
+   "max": 65,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "200 بطاقة فخمة",
+   "min": 60,
+   "max": 120,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "300 بطاقة فخمة",
+   "min": 85,
+   "max": 170,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "تصميم رقمي بسيط",
+   "min": 3,
+   "max": 15,
+   "unit": ""
+  },
+  {
+   "category": "invitations",
+   "section": "بطاقات الدعوة",
+   "name": "دعوة إلكترونية تفاعلية متقدمة",
+   "min": 25,
+   "max": 150,
+   "unit": ""
+  }
+ ],
+ "decorFlowerLevels": {
+  "guests": 300,
+  "levels": [
+   {
+    "level": "اقتصادي",
+    "decor": 150,
+    "flowers": 200
+   },
+   {
+    "level": "متوسط",
+    "decor": 300,
+    "flowers": 400
+   },
+   {
+    "level": "فاخر",
+    "decor": 500,
+    "flowers": 700
+   },
+   {
+    "level": "VIP",
+    "decor": 800,
+    "flowers": 1100
+   }
+  ]
+ }
+}
