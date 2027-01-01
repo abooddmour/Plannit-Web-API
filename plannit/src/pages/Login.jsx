@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { useAppData } from "../context/AppDataContext";
 import { useLanguage } from "../context/LanguageContext";
 import { OrbitalDecor } from "../components/CosmicBackdrop";
 import LanguageButton from "../components/LanguageButton";
@@ -21,7 +20,6 @@ import { authText, getAuthErrorMessage, takeSessionNotice, validateAuthForm } fr
 import { homePathFor, homeText } from "../i18n/homeMessages";
 
 // Client-side checks mirror the backend (validators/auth.validators.js)
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const BUSINESS_NAME_MAX = 120;
 
 const inputClass =
@@ -55,7 +53,6 @@ function Field({ label, icon: IconComp, right, endSlot, ...inputProps }) {
 export default function Login() {
   const { t, language } = useLanguage();
   const { signIn, signUp } = useAuth();
-  const { pushToast } = useAppData();
   const navigate = useNavigate();
   const authMsg = authText(language);
   // Links from the homepage can open the sign-up tab (?mode=signup) and pre-select
@@ -73,9 +70,6 @@ export default function Login() {
 
   // Forgot password modal state
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetSent, setResetSent] = useState(false);
-  const [resetErr, setResetErr] = useState("");
 
   // Signed out because the account was suspended: say so once
   const [blockedNotice, setBlockedNoticeShown] = useState(false);
@@ -125,17 +119,6 @@ export default function Login() {
       setFormError(getAuthErrorMessage(err, language));
       setIsSubmitting(false);
     }
-  };
-
-  const handleResetSubmit = (e) => {
-    e.preventDefault();
-    if (!EMAIL_RE.test(resetEmail.trim())) {
-      setResetErr(t.errEmail);
-      return;
-    }
-    setResetErr("");
-    setResetSent(true);
-    pushToast(t.resetSentMsg, "success");
   };
 
   const accountTypes = [
@@ -291,9 +274,6 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => {
-                      setResetEmail(form.email);
-                      setResetSent(false);
-                      setResetErr("");
                       setForgotOpen(true);
                     }}
                     className="text-xs text-[#8c3ddd] dark:text-fuchsia-300 font-bold hover:underline"
@@ -390,28 +370,6 @@ export default function Login() {
               {t.forgotDesc}
             </p>
 
-            {resetSent ? (
-              <div className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-500/15 text-xs font-bold text-[#8c3ddd] dark:text-fuchsia-200">
-                {t.resetSentMsg}
-              </div>
-            ) : (
-              <form onSubmit={handleResetSubmit} className="space-y-3">
-                <input
-                  type="email"
-                  value={resetEmail}
-                  onChange={(e) => setResetEmail(e.target.value)}
-                  placeholder="alex@example.com"
-                  className="w-full bg-gray-50 dark:bg-[#1e1240] border border-gray-200 dark:border-purple-500/25 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#8c3ddd]"
-                />
-                {resetErr && <p className="text-xs text-red-500 font-semibold">{resetErr}</p>}
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6036de] to-[#9b2fd9] text-white text-xs font-bold shadow-cosmic"
-                >
-                  {t.sendResetBtn}
-                </button>
-              </form>
-            )}
           </div>
         </div>
       )}
