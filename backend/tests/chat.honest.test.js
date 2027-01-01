@@ -62,3 +62,19 @@ test("a question about the city is replaced by the next real one", async () => {
   assert.match(said, /عدد المعازيم/);
   assert.doesNotMatch(said, /المدينة/);
 });
+
+test("offering to show what is already shown is spotted; other questions are not", () => {
+  const { offersWhatIsShown } = require("../services/ai/honest");
+  for (const reply of ["حلو. تحب تشوف خدمات معينة أو نعرض لك أول مجموعة مقترحة؟", "جاهز أطلع لكم القاعات المتاحة؟", "بدك تشوف اقتراح؟", "Would you like to see a first suggestion?", "Want me to show you some halls?"]) assert.equal(offersWhatIsShown(reply), true, reply);
+  for (const reply of ["قديش ميزانيتك؟", "بدك تضيف تصوير؟", "What date do you have in mind?", "هاي الخطة تحت."]) assert.equal(offersWhatIsShown(reply), false, reply);
+});
+
+test("three plan levels: lowest price, balanced within budget, highest rated", () => {
+  const { levels } = require("../services/ai/plan");
+  const option = (id, cost, rating) => ({ id, cost, rating, suitable: true });
+  const groups = [{ slug: "venues", options: [option("cheap", 300, 3), option("mid", 500, 4), option("top", 900, 5)] }];
+  const plans = levels(groups, 600);
+  assert.equal(plans.saver.get("venues"), "cheap");
+  assert.equal(plans.balanced.get("venues"), "mid");
+  assert.equal(plans.best.get("venues"), "top");
+});

@@ -7,6 +7,15 @@ import { FALLBACK_IMG, handleImgError } from "../../utils/images";
 import BookingRequestModal from "../bookings/BookingRequestModal";
 import { SERVICES } from "./choices";
 
+// Three ways to fill the same services, as the server picked them
+const LEVELS = [
+  ["saver", "اقتصادية", "Saver"],
+  ["balanced", "متوازنة", "Balanced"],
+  ["best", "الأعلى تقييماً", "Top rated"],
+];
+
+const range = (row) => (row.min && row.max && row.min !== row.max ? `${row.min}–${row.max}` : `${row.min || row.max || ""}`);
+
 const REASONS = {
   rated: ["أعلى تقييم يناسبك", "Best rated that fits"],
   cheapest: ["أوفر خيار مناسب", "Best value that fits"],
@@ -24,6 +33,7 @@ export default function PlanView({ groups, details, onBooked }) {
   const [booking, setBooking] = useState(null);
   const [picked, setPicked] = useState({});
   const [open, setOpen] = useState(null);
+  const [listed, setListed] = useState(null);
 
   // It speaks the language of the answer it sits under, not of the app's buttons
   const ar = /[\u0600-\u06FF]/.test(groups[0].note);
@@ -46,8 +56,46 @@ export default function PlanView({ groups, details, onBooked }) {
 
   const price = (listing) => (listing.cost != null ? money(listing.cost) : listingPrice(listing, language));
   const what = (listing) => {
-    if (listing.tier) return ar ? listing.what : `for ${listing.tier} guests`;
-    return ar ? listing.what : null;
+    if (ar) return listing.what;
+    return listing.whatEn || (listing.tier ? `for ${listing.tier} guests` : null);
+  };
+
+  // Each level as a choice per service, with its total; levels that come out the same are shown once
+  const choiceAt = (level) =>
+    Object.fromEntries(rows.map(({ group }) => [group.category, group.levels?.[level] || group.listings[0]?.id]));
+  const totalAt = (choice) =>
+    rows.reduce((sum, { group }) => sum + (group.listings.find((l) => l.id === choice[group.category])?.cost || 0), 0);
+  const plans = [];
+  if (plan && rows.every(({ group }) => group.levels)) {
+    const preferred = groups[0].level || "balanced";
+    for (const [key, ...labels] of [...LEVELS].sort((a) => (a[0] === preferred ? -1 : 0))) {
+      const choice = choiceAt(key);
+      const same = JSON.stringify(choice);
+      if (!plans.some((p) => p.same === same)) plans.push({ key, label: labels[i], choice, same, total: totalAt(choice) });
+    }
+    plans.sort((a, b) => LEVELS.findIndex((l) => l[0] === a.key) - LEVELS.findIndex((l) => l[0] === b.key));
+  }
+  const current = JSON.stringify(Object.fromEntries(rows.map(({ group, chosen }) => [group.category, chosen?.id])));
+
+  // Every price the business has, with the size that fits this guest count marked
+  const priceRows = (listing) => {
+    const fits = listing.tier ? listing.what : null;
+    return (
+      <ul className="mt-1 rounded-xl bg-gray-50 dark:bg-purple-500/10 divide-y divide-gray-100 dark:divide-purple-500/15">
+        {listing.prices.map((row, at) => (
+          <li key={at} className={`flex items-baseline justify-between gap-3 px-3 py-1.5 text-[11px] ${fits && row.name === fits ? "font-extrabold text-[#6b2bc0] dark:text-fuchsia-200" : "text-gray-600 dark:text-purple-200/80"}`}>
+            <span dir="auto" className="min-w-0">
+              {(ar ? row.name : row.nameEn || row.name)}
+              {row.unconfirmed && <span className="text-amber-600 dark:text-amber-300"> ({ar ? "بده تأكيد" : "to confirm"})</span>}
+            </span>
+            <span dir={ar ? "rtl" : "ltr"} className="shrink-0 whitespace-nowrap font-bold">
+              {range(row)} {ar ? "دينار" : "JOD"}
+              {(ar ? row.unit : row.unitEn) && <span className="font-normal opacity-70"> {ar ? row.unit : row.unitEn}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
   };
 
   const option = (listing, group, main) => (
@@ -107,6 +155,22 @@ export default function PlanView({ groups, details, onBooked }) {
             </>
           )}
           {unpriced > 0 && <p className="mt-1 text-[11px] opacity-80">{ar ? `${unpriced} خدمة سعرها مش محسوب` : `${unpriced} not priced yet`}</p>}
+          {plans.length > 1 && (
+            <div className="mt-3 flex gap-1.5">
+              {plans.map((p) => (
+                <button
+                  key={p.key}
+                  type="button"
+                  aria-pressed={p.same === current}
+                  onClick={() => setPicked(p.choice)}
+                  className={`flex-1 rounded-2xl px-2 py-1.5 text-center transition ${p.same === current ? "bg-white text-[#6b2bc0]" : "bg-white/15 text-white"}`}
+                >
+                  <span className="block text-[11px] font-bold">{p.label}</span>
+                  <span className="block text-sm font-extrabold">{money(p.total)}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </header>
       )}
 
@@ -119,12 +183,20 @@ export default function PlanView({ groups, details, onBooked }) {
               <p className="flex items-center gap-1.5 text-xs font-extrabold text-gray-600 dark:text-purple-200">
                 <span aria-hidden="true">{meta?.icon}</span>
                 {meta?.[language] || group.name}
-                {chosen && chosen.id === group.listings[0]?.id && !group.warning && REASONS[group.reason] && (
+                {chosen && chosen.id === group.listings[0]?.id && !group.warning && (!group.level || group.level === "balanced") && REASONS[group.reason] && (
                   <span className="ms-auto rounded-full bg-purple-50 dark:bg-purple-500/20 px-2 py-0.5 text-[10px] text-[#6b2bc0] dark:text-purple-100">{REASONS[group.reason][i]}</span>
                 )}
               </p>
               {group.warning && <p className="text-xs text-amber-700 dark:text-amber-300">{group.warning}</p>}
               {chosen && option(chosen, group, true)}
+              {chosen?.prices?.length > 1 && (
+                <div>
+                  <button type="button" aria-expanded={listed === group.category} onClick={() => setListed(listed === group.category ? null : group.category)} className="text-xs font-bold text-gray-500 dark:text-purple-300/80 underline underline-offset-2">
+                    {listed === group.category ? (ar ? "إخفاء الأسعار" : "Hide prices") : ar ? `كل الأسعار (${chosen.prices.length})` : `All prices (${chosen.prices.length})`}
+                  </button>
+                  {listed === group.category && priceRows(chosen)}
+                </div>
+              )}
               {others.length > 0 && expanded && <div className="ms-3 ps-3 space-y-2 border-s-2 border-purple-100 dark:border-purple-500/25">{others.map((l) => option(l, group, false))}</div>}
               {others.length > 0 && plan && (
                 <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : group.category)} className="text-xs font-bold text-[#8c3ddd] dark:text-fuchsia-300">

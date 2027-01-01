@@ -4,7 +4,8 @@ const { prisma } = require("../../lib/prisma");
 const { searchPublicListings, listActiveCategories } = require("../marketplace.service");
 const { cityKey, resolveDate } = require("./details");
 const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
-const { priceFor, choose } = require("./plan");
+const { priceFor, choose, levels } = require("./plan");
+const { english } = require("./english");
 const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan } = require("./named");
 
 // Halls that already have an accepted booking on that day
@@ -15,6 +16,38 @@ async function takenHalls(date) {
     select: { listingId: true },
   });
   return new Set(rows.map((row) => row.listingId));
+}
+
+const MAX_PRICES = 12;
+const MAX_OPTIONS = 5;
+// A note from collecting the data, not something for the customer
+const clean = (text) => text?.replace(/\s*\(نفس التقدير[^)]*\)/, "") || null;
+
+// The business's own price list, sent with its card so every price it has can be opened
+const priceList = (services) =>
+  (Array.isArray(services) ? services : []).slice(0, MAX_PRICES).map((s) => ({
+    name: clean(s.name),
+    nameEn: s.nameEn || english(s.name),
+    min: Number(s.min) || null,
+    max: Number(s.max) || null,
+    unit: s.unit || null,
+    unitEn: s.unitEn || english(s.unit),
+    unconfirmed: Boolean(s.unconfirmed),
+  }));
+
+// One card of the plan. `what` says what the price pays for, in both languages when known
+function card({ services, cost, what, tier, suitable, over, ...listing }, budget) {
+  const row = (services || []).find((s) => s.name === what);
+  return {
+    ...listing,
+    cost,
+    what: clean(what),
+    whatEn: row?.nameEn || english(what) || (what === listing.priceFor && listing.priceForEn) || null,
+    tier: tier || null,
+    suitable,
+    over: budget && cost > budget ? cost - budget : null,
+    prices: priceList(services),
+  };
 }
 
 const ALL_TAKEN = { ar: "كل القاعات المطابقة محجوزة بهداك اليوم. جرّب تاريخ تاني.", en: "Every matching hall is booked that day. Try another date." };
@@ -80,14 +113,20 @@ async function suggestionsFor(updates, request, details, language) {
       return { slug, category, listings, allTaken, ranked, pool };
     })
   );
-  const picks = choose(found.map((g) => ({ slug: g.slug, options: g.pool })), request.cheapest ? 0 : details.budget); // no upgrades when cheaper is asked for
+  const options = found.map((g) => ({ slug: g.slug, options: g.pool }));
+  const plans = levels(options, details.budget);
+  const level = request.cheapest ? "saver" : "balanced";
+  const picks = choose(options, request.cheapest ? 0 : details.budget); // no upgrades when cheaper is asked for
   const groups = found.map(({ slug, category, listings, allTaken, ranked, pool }) => {
     const note = allTaken ? ALL_TAKEN[language] : noteFor(ranked, details, category, language) + extrasFor(ranked.listings, language, details, new Map(listings.map((l) => [l.id, costOf(l, details.guests)])));
     const pick = picks.get(slug);
     const byId = new Map(pool.map((o) => [o.id, o]));
-    // The recommended one first, then up to two others
-    const others = ranked.listings.filter((l) => l.id !== pick?.id).slice(0, 2);
-    const shown = [...(pick ? [byId.get(pick.id)] : []), ...others.map((l) => byId.get(l.id) || { ...l, ...priceFor(l, details) })];
+    // The recommended one first, then the other plan levels' picks, then the ranked others
+    const own = Object.fromEntries(Object.entries(plans).map(([name, map]) => [name, map.get(slug) || null]));
+    const order = [pick?.id, ...Object.values(own), ...ranked.listings.map((l) => l.id)].filter(Boolean);
+    const shown = [...new Set(order)]
+      .slice(0, MAX_OPTIONS)
+      .map((id) => byId.get(id) || { ...ranked.listings.find((l) => l.id === id), ...priceFor(listings.find((l) => l.id === id), details), services: listings.find((l) => l.id === id)?.services });
     const problem = allTaken || ["none", "other_city", "too_small"].includes(ranked.status);
     return {
       category: slug,
@@ -97,15 +136,9 @@ async function suggestionsFor(updates, request, details, language) {
       reason: pick?.reason || null,
       budget: details.budget || null,
       guests: details.guests || null,
-      listings: shown.map(({ services: _, cost, what, tier, suitable, over, ...l }) => ({
-        ...l,
-        cost,
-        // A note from collecting the data, not something for the customer
-        what: what?.replace(/\s*\(نفس التقدير[^)]*\)/, "") || null,
-        tier: tier || null,
-        suitable,
-        over: details.budget && cost > details.budget ? cost - details.budget : null,
-      })),
+      level,
+      levels: own,
+      listings: shown.map((l) => card(l, details.budget)),
     };
   });
   // The total counts every service of the event, not only the ones shown now, and only

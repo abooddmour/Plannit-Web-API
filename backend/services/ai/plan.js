@@ -76,4 +76,22 @@ function choose(groups, budget) {
   );
 }
 
-module.exports = { priceFor, choose };
+const ids = (picks) => new Map([...picks].map(([slug, p]) => [slug, p.id]));
+
+/** The highest rated suitable business for each service, the cheaper one on a tie. */
+function topRated(groups) {
+  return new Map(
+    groups.flatMap(({ slug, options }) => {
+      const fit = options.filter((o) => o.suitable && o.cost !== null);
+      const [first] = [...(fit.length ? fit : options)].sort((a, b) => rated(b) - rated(a) || (a.cost ?? Infinity) - (b.cost ?? Infinity));
+      return first ? [[slug, first.id]] : [];
+    })
+  );
+}
+
+/** Three ways to fill the same services: lowest price, best within the budget, highest rated. */
+function levels(groups, budget) {
+  return { saver: ids(choose(groups, 0)), balanced: ids(choose(groups, budget)), best: topRated(groups) };
+}
+
+module.exports = { priceFor, choose, levels };

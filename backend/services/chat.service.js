@@ -8,7 +8,7 @@ const { claimsBooking } = require("./ai/bookingGuard");
 const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
-const { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
+const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
@@ -40,6 +40,11 @@ function statusGroups(bookings, language) {
   const note = bookings.map((b) => `• ${b.title[language]}، ${b.date}: ${STATUS[b.status][language]}`).join("\n");
   return [{ category: "bookings", note: language === "en" ? note.replaceAll("،", ",") : note, listings: [] }];
 }
+
+const SHOWN_BELOW = {
+  ar: "هاي الخيارات تحت. اكبس «احجز» على اللي بعجبك.",
+  en: "Here are the options. Press Book on the one you like.",
+};
 
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
@@ -295,6 +300,10 @@ async function reply(userId, { message, language, picks }) {
     if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
     // "Try again" above the cards that did come would be wrong
     else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
+    // "Want to see a suggestion?" above the suggestion itself
+    else if (suggestions.some((g) => g.listings.length) && offersWhatIsShown(said)) {
+      said = suggestions.length > 1 ? PLAN_INTRO[replyIn] : SHOWN_BELOW[replyIn];
+    }
   }
   const now = Date.now();
   await prisma.$transaction([

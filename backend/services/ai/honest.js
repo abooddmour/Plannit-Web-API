@@ -4,6 +4,10 @@ const { searchPublicListings } = require("../marketplace.service");
 
 // A reply that announces cards or a plan
 const ANNOUNCES = /start(?:ing|er) (?:set|lineup|list|plan|point)|first (?:suggestion|plan|set)|here(?:’|'|)s (?:a|an|some|the)\b|\b(?:below|lined up)\b|شوف(?:ي)? تحت|خطة أولية|اقتراح أولي|رتبت(?:لك)?|هاي (?:أول )?(?:اقتراح|مجموعة|قائمة)/i;
+// Offering to show what is already under the reply
+const OFFERS = /(?:تحب(?:ي|وا)?|بتحب(?:ي|وا)?|بدك(?:م)?|بدكو|حابب(?:ة|ين)?|جاهز|خليني|أقدر)[^.!؟?\n]*(?:تشوف|أشوف|نشوف|أطلع|نطلع|أعرض|نعرض|اعرض|أورجيك|نورجيك|تطلع على)[^.!؟?\n]*[؟?]|\b(?:would you like|do you want|want me|shall i|should i|can i|ready)\b[^.!?\n]*\b(?:see|show|pull up|view|look at)\b[^.!?\n]*\?/i;
+const offersWhatIsShown = (reply) => OFFERS.test(reply);
+
 // Every business is in one city, so asking for it leads nowhere
 const ASKS_CITY = /(?:مدين[ةه]|بأي منطق[ةه])[^.!\n]*[?؟]|\b(?:which|what) city\b[^.!\n]*\?/i;
 const QUESTION = /[?؟]|(?:^|\s)(?:كيف|ليش|وين|متى|قديش|بكم|هل|شو)(?=\s|$)|^\s*(?:how|why|where|when|what|is|are|can|do|does)\b/i;
@@ -68,6 +72,18 @@ function occasionChanged(details, language, shown) {
   return ar ? `تمام، المناسبة ${name}. ${next}` : `Got it, it is ${name}. ${next}`;
 }
 
+const LEVELS = { saver: ["الاقتصادية", "saver"], balanced: ["المتوازنة", "balanced"], best: ["الأعلى تقييماً", "top rated"] };
+
+// The other ways to fill the same services, so the answer holds whichever the customer has tapped
+function otherLevels(groups, ar) {
+  const totalOf = (level) =>
+    groups.reduce((sum, g) => sum + ((g.listings.find((l) => l.id === g.levels?.[level]) || g.listings[0])?.cost || 0), 0);
+  const all = Object.keys(LEVELS).map((level) => [level, totalOf(level)]);
+  if (new Set(all.map(([, total]) => total)).size < 2) return "";
+  const list = all.map(([level, total]) => `${LEVELS[level][ar ? 0 : 1]} ${total}`).join(" · ");
+  return ar ? `\nالخطط التلاتة (دينار): ${list}.` : `\nThe three plans (JOD): ${list}.`;
+}
+
 /** "What is the total?": added up from the plan under the reply, not left to the model. */
 function totalAnswer(groups, details, language) {
   const ar = language === "ar";
@@ -84,7 +100,7 @@ function totalAnswer(groups, details, language) {
     );
   } else lines.push(".");
   if (unpriced.length) lines.push(ar ? ` بدون ${unpriced.join(" و")} لأنه سعرها مش محدد.` : ` Not counted (no price): ${unpriced.join(", ")}.`);
-  return lines.join("");
+  return lines.join("") + otherLevels(groups, ar);
 }
 
 /** "Anything cheaper?": the plan under the reply is the lowest priced one. */
@@ -115,4 +131,4 @@ function planProblem(groups, details, language) {
   return lines.length ? lines.join("\n") : null;
 }
 
-module.exports = { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES };
+module.exports = { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES };
