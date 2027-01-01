@@ -9,7 +9,7 @@ const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, langu
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -175,10 +175,28 @@ function starterFor(updates, details, tapped) {
 // "2000" alone, once the guests are known and the budget is not, is the budget. Models
 // often read it as a new guest count.
 function readBareNumber(message, known, updates) {
-  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16)).trim();
+  const text = message
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16))
+    .trim()
+    // "2,000", "2k", "2000 JD" are the same bare amount
+    .replace(/(\d),(?=\d{3})/g, "$1")
+    .replace(/\s*(?:jd|jod)$/i, "")
+    .replace(/^(\d+(?:\.\d+)?)k$/i, (_, n) => String(Math.round(n * 1000)));
   if (!/^\d{3,6}$/.test(text) || !known.guests || known.budget || updates.budget != null) return;
   updates.budget = Number(text);
   delete updates.guests;
+}
+
+// "no, 100" corrects whichever number was said last: the guests or the budget
+function readFixedNumber(message, earlier, updates) {
+  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16)).trim();
+  const found = /^(?:(?:no|nope|sorry|actually|i meant?|make it|لا|قصدي|غلط)[\s,،]+)+(\d{2,6})\s*[.!]*$/i.exec(text);
+  if (!found) return;
+  const last = [...earlier].reverse().find((m) => m.updates?.guests || m.updates?.budget)?.updates;
+  if (!last || (last.guests && last.budget)) return;
+  delete updates.guests;
+  delete updates.budget;
+  updates[last.guests ? "guests" : "budget"] = Number(found[1]);
 }
 
 // -> { reply, details } or null when no model could answer
@@ -211,9 +229,20 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const named = [...new Set([...(misread ? [] : asked), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
+        // Asking where a request stands changes nothing in the plan
+        if (asksStatus(messages.at(-1).content)) {
+          delete updates.addServices;
+          delete updates.removeServices;
+        }
         readBareNumber(messages.at(-1).content, known, updates);
+        readFixedNumber(messages.at(-1).content, messages.slice(0, -1), updates);
         const day = !updates.date && spokenDay(messages.at(-1).content);
         if (day) updates.date = day;
+        // "just the hall and a cake": everything else leaves the plan
+        if (request.only) {
+          updates.addServices = request.services;
+          updates.removeServices = SERVICES.filter((slug) => !request.services.includes(slug));
+        }
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
         if (occasion) updates.eventType = occasion;
@@ -227,7 +256,7 @@ async function answer(messages, language, known, bookings, picked = {}) {
         // "فikiranك": two alphabets inside one word is a garbled reply
         if (/[\u0621-\u063F\u0641-\u064A][a-z]|[a-z][\u0621-\u063F\u0641-\u064A]/i.test(reply)) return false;
         // Models drift into Arabic on an English conversation
-        if (english && mostlyArabic(reply)) return false;
+        if (english && (mostlyArabic(reply) || (!isArabic(messages.at(-1).content) && isArabic(reply)))) return false;
         if (claimsBooking(reply, bookings)) {
           claimed = true;
           return false;
@@ -286,7 +315,11 @@ async function reply(userId, { message, language, picks }) {
   const changed = Boolean(readCorrection(message) && known.eventType && known.eventType !== details.eventType && EVENT_NAMES[details.eventType]);
   const total = !status && !readRequest(message).services.length && details.services?.length > 0 && asksTotal(message);
   const cheapest = !status && !readRequest(message).services.length && details.services?.length > 1 && asksCheaper(message);
-  const request = { ...readRequest(message), cheapest, all: Boolean(picks || starter || dropped || total || cheapest || (changed && details.services?.length)) };
+  // "Show me others": leave out what this conversation has already put on cards
+  const others = !status && asksOthers(message);
+  const seen = others ? new Set(earlier.flatMap((m) => m.suggestions || []).flatMap((g) => g.listings.map((l) => l.id))) : undefined;
+  const everything = others && !readRequest(message).services.length && details.services?.length > 0;
+  const request = { ...readRequest(message), cheapest, seen, all: Boolean(picks || starter || dropped || total || cheapest || everything || (changed && details.services?.length)) };
   const { named, groups: suggestions } = status
     ? { named: false, groups: statusGroups(bookings, replyIn) }
     : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en", earlier.filter((m) => m.role === "user").map((m) => m.content));
@@ -299,6 +332,8 @@ async function reply(userId, { message, language, picks }) {
   let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
   const summed = total && !named && totalAnswer(suggestions, details, replyIn);
   const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
+  // The cards changed: the model tends to send people elsewhere instead of pointing at them
+  if (others && !named && !empty && suggestions.length) said = replyIn === "ar" ? "هاي خيارات تانية تحت." : "Here are some other options below.";
   const howToBook = replyIn === "ar" && !named && !status && !readRequest(message).services.length && suggestions.length > 0 && !empty && asksToBook(message);
   // Only when dropping a service is all the message did
   const onlyDropped = replyIn === "ar" && dropped && !named && suggestions.length > 0 && !empty && Object.keys(updates).every((key) => key === "removeServices");
@@ -312,9 +347,9 @@ async function reply(userId, { message, language, picks }) {
   // The reply must match what is under it: nothing yet, or a plan that does not fit
   else if (!status && !named) {
     const honest = suggestions.length
-      ? suggestions.length > 1 && planProblem(suggestions, details, replyIn)
+      ? planProblem(suggestions, details, replyIn)
       : await nothingShown({ reply: said, message, updates: updates || {}, details, language: replyIn, failed });
-    if (honest) said = suggestions.length ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
+    if (honest) said = suggestions.length > 1 ? `${PLAN_INTRO[replyIn]}\n${honest}` : honest;
     // "Try again" above the cards that did come would be wrong
     else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
   }

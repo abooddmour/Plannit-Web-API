@@ -7,6 +7,7 @@ const { prisma } = require("../lib/prisma");
 const { ApiError } = require("../utils/ApiError");
 const { toDecimal, toMoneyString } = require("./budget.service");
 const { getCategoryRequirements } = require("./listingRules");
+const { inEnglish } = require("./ai/names");
 
 const categorySelect = {
   id: true,
@@ -131,6 +132,12 @@ function formatPublicListing(listing) {
     // Admin-managed businesses take no PLANNIT bookings: customers contact them directly
     bookable: providerProfile?.managementType === "OWNER",
   };
+  const areaEn = inEnglish(listing.area);
+  if (areaEn !== listing.area) formatted.areaEn = areaEn;
+  if (listing.locationAr && !listing.locationEn) {
+    const street = inEnglish(listing.locationAr);
+    if (street !== listing.locationAr) formatted.locationEn = street;
+  }
   if ("latitude" in listing) {
     formatted.latitude = listing.latitude == null ? null : Number(listing.latitude);
     formatted.longitude = listing.longitude == null ? null : Number(listing.longitude);

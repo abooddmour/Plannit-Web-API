@@ -5,6 +5,7 @@ const { searchPublicListings, listActiveCategories } = require("../marketplace.s
 const { cityKey, resolveDate } = require("./details");
 const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
 const { priceFor, choose } = require("./plan");
+const { priceAnswer } = require("./prices");
 const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan, asksContact, followsUp } = require("./named");
 
 // Halls that already have an accepted booking on that day
@@ -84,7 +85,10 @@ async function suggestionsFor(updates, request, details, language) {
     const found = await searchPublicListings({ category: slug, page: 1, limit: 200 });
     // The price lists: halls are priced by guest count, others by occasion
     const listings = await withServices(found.listings);
-    const free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    let free = slug === "venues" ? listings.filter((l) => !taken.has(l.id)) : listings;
+    // "Others": ones not shown yet, unless everything has been
+    const fresh = request.seen ? free.filter((l) => !request.seen.has(l.id)) : [];
+    if (fresh.length) free = fresh;
     // Booked out where the user wants it: say that, rather than offering another city
     const inCity = (list) => list.filter((l) => !details.city || cityKey(l.city) === details.city);
     const allTaken = inCity(listings).length > 0 && !inCity(free).length;
@@ -160,6 +164,11 @@ async function listingsFor(updates, request, details, message, language, earlier
   try {
     const named = await namedGroups(message, updates, details, language, earlier);
     if (named) return { named: true, groups: named };
+    const asked = await priceAnswer(message, details, language, {
+      load: async () => withServices((await searchPublicListings({ page: 1, limit: 200 })).listings),
+      costOf,
+    });
+    if (asked) return { named: true, groups: asked };
     return { named: false, groups: await suggestionsFor(updates, request, details, language) };
   } catch (error) {
     console.error("[ai] listings lookup failed:", error.message);

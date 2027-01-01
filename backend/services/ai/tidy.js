@@ -104,7 +104,14 @@ function tidyReply(reply, services = []) {
     .replace(SLUG, "")
     // "recommended!" used as "great!"
     .replace(/^مستحسن(?=\s*[!،.])/, "ممتاز");
-  if (!mostlyArabic(text)) return text.replace(new RegExp(Object.keys(NAMES).join("|"), "g"), (name) => NAMES[name]);
+  if (!mostlyArabic(text)) {
+    return text
+      .replace(new RegExp(Object.keys(NAMES).join("|"), "g"), (name) => NAMES[name])
+      // "a henna night (حنّا)": the gloss in brackets goes, the English stays
+      .replace(/\s*\([^()]*[\u0600-\u06FF][^()]*\)/g, "")
+      // "«My bookings» (My bookings)"
+      .replace(/(My bookings|My events|Explore|Saved)(["»”’']?)\s*\(\1\)/g, "$1$2");
+  }
   return services.length && !services.includes("venues") ? text.replace(POINTER, "$1") : text;
 }
 

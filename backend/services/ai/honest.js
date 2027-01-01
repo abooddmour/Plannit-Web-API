@@ -105,7 +105,15 @@ function planProblem(groups, details, language) {
     lines.push(noHall(details.guests, Math.max(...halls.map((l) => l.capacity)), ar));
   }
   const total = groups.reduce((sum, g) => sum + (g.listings[0]?.cost || 0), 0);
-  if (details.budget && total > details.budget) {
+  if (details.budget && total > details.budget && groups.length === 1) {
+    // One service: its cheapest fitting choice is already dearer than the whole budget
+    const over = total - details.budget;
+    lines.push(
+      ar
+        ? `أوفر خيار بقسم «${groups[0].name}» تحت ${total} دينار، يعني فوق ميزانيتك بـ ${over}.`
+        : `The lowest priced choice under ${groups[0].name} is ${total} JOD, ${over} over your budget.`
+    );
+  } else if (details.budget && total > details.budget) {
     lines.push(
       ar
         ? `الخطة اللي تحت مجموعها ${total} دينار، يعني فوق ميزانيتك بـ ${total - details.budget}. شيل خدمة أو زيد الميزانية.`

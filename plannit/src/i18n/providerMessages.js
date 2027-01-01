@@ -515,14 +515,16 @@ export function governorateName(city, language) {
   return known && language === "ar" ? known.ar : city;
 }
 
+const areaName = (listing, language) => (language === "en" && listing.areaEn) || listing.area;
+
 /** Short location for cards: "Area, City" */
 export const listingLocation = (listing, language) =>
-  [listing.area, governorateName(listing.city, language)].filter(Boolean).join(language === "ar" ? "، " : ", ") || "—";
+  [areaName(listing, language), governorateName(listing.city, language)].filter(Boolean).join(language === "ar" ? "، " : ", ") || "—";
 
 /** Full address for the details page: street, area, city */
 export function listingAddress(listing, language) {
   const street = language === "ar" ? listing.locationAr || listing.locationEn : listing.locationEn || listing.locationAr;
-  return [street, listing.area, governorateName(listing.city, language)]
+  return [street, areaName(listing, language), governorateName(listing.city, language)]
     .filter(Boolean)
     .join(language === "ar" ? "، " : ", ");
 }
