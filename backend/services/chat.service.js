@@ -202,6 +202,11 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const named = [...new Set([...(misread ? [] : theirServices), ...request.services])];
         const updates = { ...output.updates, addServices: named };
         if (!named.length) delete updates.addServices;
+        // Asking where a request stands changes nothing in the plan
+        if (asksStatus(messages.at(-1).content)) {
+          delete updates.addServices;
+          delete updates.removeServices;
+        }
         readBareNumber(messages.at(-1).content, known, updates);
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);

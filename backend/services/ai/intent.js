@@ -99,6 +99,8 @@ const asksTotal = (message) => ASKS_TOTAL.test(fold(message));
 
 /** @returns {{services: string[], show: boolean}} */
 function readRequest(message) {
+  // "Did the hall reply?" asks about a request already sent: it names no service to show
+  if (asksStatus(message)) return { services: [], show: false };
   const text = fold(message);
   return {
     services: PATTERNS.filter(([, pattern]) => wanted(text, pattern)).map(([slug]) => slug),

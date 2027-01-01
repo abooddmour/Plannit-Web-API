@@ -35,6 +35,7 @@ test("occasions, corrections, totals, cheaper asks and request status", () => {
   assert.equal(asksStatus("did they accept my request?"), true);
   assert.equal(asksStatus("has the hall replied?"), true);
   assert.equal(asksStatus("cancel my booking"), false);
+  assert.deepEqual(readRequest("did the hall reply to my booking?"), { services: [], show: false });
   assert.equal(readGuests("do you have room for 150?"), 150);
 });
 
