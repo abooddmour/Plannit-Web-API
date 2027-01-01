@@ -54,7 +54,7 @@ export default function ListingDetails({ listing, language, actions = null }) {
   const images = listing.images?.length ? listing.images : [];
   const current = images[Math.min(active, images.length - 1)];
   const address = listingAddress(listing, language);
-  const areaCity = [listing.area, governorateName(listing.city, language)].filter(Boolean).join(language === "ar" ? "، " : ", ");
+  const areaCity = [(language === "en" && listing.areaEn) || listing.area, governorateName(listing.city, language)].filter(Boolean).join(language === "ar" ? "، " : ", ");
   const mapEmbed = googleMapsEmbedUrl(listing, language);
   const mapsLink = googleMapsOpenUrl(listing, [listing.locationEn, listing.area, listing.city].filter(Boolean).join(", "));
 
