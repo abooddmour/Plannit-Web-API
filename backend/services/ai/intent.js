@@ -140,5 +140,10 @@ const ASKS_TO_CHANGE = new RegExp(
   `${CANCEL}|${CHANGE}|\\bcancel\\w*\\b.{0,30}?\\b(?:booking|reservation|request|appointment)\\b|\\b(?:change|edit|modify|reschedule|postpone|move)\\b.{0,30}?\\b(?:booking|reservation|appointment)\\b`
 );
 const asksToChange = (message) => ASKS_TO_CHANGE.test(fold(message));
+// "غيرلي التاريخ للخميس", "move the date to Friday": only about a request when one is on file
+const NEW_DATE = new RegExp(
+  `${ar("غير|غيرلي|اغير|نغير|تغير|تغيرلي|عدل|عدلي|بدل|بدلي|اجل|اجلي|ااجل|ناجل|تاجيل|تغيير")}.{0,20}?${ar("تاريخ|تاريخي|موعد|موعدي")}|\\b(?:change|move|postpone|reschedule|edit)\\b.{0,20}?\\bdate\\b`
+);
+const asksNewDate = (message) => NEW_DATE.test(fold(message));
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange };
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate };

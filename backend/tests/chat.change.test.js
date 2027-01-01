@@ -1,7 +1,8 @@
 // The chat can neither cancel nor change a booking, and never says it did
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { asksToChange } = require("../services/ai/intent");
+const { asksToChange, asksNewDate } = require("../services/ai/intent");
+const { parseModelOutput } = require("../services/ai/details");
 const { claimsBooking } = require("../services/ai/bookingGuard");
 
 test("asking to cancel or change a booking is recognised", () => {
@@ -20,4 +21,16 @@ test("a reply that says a booking was cancelled or changed is refused", () => {
   }
   assert.equal(claimsBooking("تم إلغاء الحجز.", [{ status: "CANCELLED" }]), false);
   assert.equal(claimsBooking("ما بقدر ألغي الحجز من الشات.", pending), false);
+});
+
+test("a new date and a claim that the request can be edited", () => {
+  assert.equal(asksNewDate("وتغيرلي التاريخ للخميس"), true);
+  assert.equal(asksNewDate("move the date to Friday"), true);
+  assert.equal(asksNewDate("التاريخ الخميس"), false);
+  assert.equal(claimsBooking("تم، عدّل الطلب من حجوزاتي", [{ status: "PENDING" }]), true);
+});
+
+test("a model's notes about its instructions are not shown", () => {
+  assert.equal(parseModelOutput('ينهم؟" (How many guests?) * Check constraints: * Arabic only'), null);
+  assert.equal(parseModelOutput("أكيد، كم عدد المعازيم؟").reply, "أكيد، كم عدد المعازيم؟");
 });

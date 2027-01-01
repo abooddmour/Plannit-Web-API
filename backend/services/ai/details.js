@@ -227,11 +227,14 @@ function firstObject(text) {
   return null;
 }
 
+// A model thinking out loud about its instructions is not an answer
+const THINKING = /(?:^|\n)\s*\*\s|\s\*\s+\S[^*\n]*:|\b(?:constraints?|jordanian dialect|arabic only|english only|system prompt|json)\b/i;
+
 /** @returns {{reply: string, updates: object} | null} null when it cannot be shown */
 function parseModelOutput(text) {
   const body = String(text).trim();
   // No JSON at all: an ordinary answer
-  if (!body.includes("{") && !body.includes("```")) return body ? { reply: body, updates: {} } : null;
+  if (!body.includes("{") && !body.includes("```")) return body && !THINKING.test(body) ? { reply: body, updates: {} } : null;
   try {
     const data = JSON.parse(firstObject(body));
     const reply = typeof data.reply === "string" ? data.reply.trim() : "";

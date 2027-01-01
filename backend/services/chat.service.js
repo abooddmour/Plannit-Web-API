@@ -9,7 +9,7 @@ const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, langu
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -268,6 +268,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
         if (/[\u0621-\u063F\u0641-\u064A][a-z]|[a-z][\u0621-\u063F\u0641-\u064A]/i.test(reply)) return false;
         // Models drift into Arabic on an English conversation
         if (english && (mostlyArabic(reply) || (!isArabic(messages.at(-1).content) && isArabic(reply)))) return false;
+        // A run of English in an Arabic conversation is the model's own notes
+        if (isArabic(messages.at(-1).content) && /(?:\b[a-z]{2,}\b[\s,.?'()-]+){5,}/i.test(reply)) return false;
         if (claimsBooking(reply, bookings)) {
           claimed = true;
           return false;
@@ -298,7 +300,9 @@ async function reply(userId, { message, language, picks }) {
   language = spokenLanguage(earlier, language);
   // Recorded before the model is asked, so its memory line already has them
   const known = picks ? applyUpdates(saved, picked) : saved;
-  if (!picks && asksToChange(message)) {
+  // With a request on file, "move the date to Thursday" is about that request too
+  const onFile = bookings.some((b) => b.status === "PENDING" || b.status === "ACCEPTED");
+  if (!picks && (asksToChange(message) || (onFile && asksNewDate(message)))) {
     const lang = languageOf(message, language);
     const said = CHANGE_BOOKING[lang];
     const suggestions = statusGroups(bookings, lang);

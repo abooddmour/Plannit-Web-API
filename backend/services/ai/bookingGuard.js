@@ -33,6 +33,11 @@ BY_IT.push(
   /(^|[\s،.!])(و)?(ألغيت|الغيت|لغيت|ألغينا|الغينا|كنسلت|كنسلنا|عدلت|عدّلت|أجلت|أجّلت)(لك|لكم|لكِ)?\s+(ال)?(حجز|طلب|موعد)/,
   /\bi(?:'ve| have|'ll| will| can)? (?:just )?(?:cancel(?:l?ed)?|changed?|updated?|rescheduled?|moved?) (?:your |the |that )(?:booking|reservation|request)\b/i
 );
+// Nor can a request be edited on "My bookings": it is cancelled and sent again
+BY_IT.push(
+  /(^|[\s،.!])(و)?(عدل|عدّل|تعدل|تعدّل|بتعدل|بتعدّل)(ه)?\s+(ال)?(طلب|حجز|تاريخ)[^.!؟\n]{0,25}حجوزاتي/,
+  /\b(?:update|edit|change|modify)\b[^.!?\n]{0,40}\b(?:in|from|under) my bookings\b/i
+);
 // True only once the user has cancelled one
 const CANCELLED = [
   /(^|[\s،.!])(و)?(تم(ت)?\s+(إلغاء|الغاء|تعديل|تغيير|تأجيل)\s+(ال)?(حجز|طلب|موعد)|(حجزك|طلبك)\s+(انلغى|الغي|ملغي))/,
