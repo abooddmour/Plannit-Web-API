@@ -145,5 +145,10 @@ const NEW_DATE = new RegExp(
   `${ar("غير|غيرلي|اغير|نغير|تغير|تغيرلي|عدل|عدلي|بدل|بدلي|اجل|اجلي|ااجل|ناجل|تاجيل|تغيير")}.{0,20}?${ar("تاريخ|تاريخي|موعد|موعدي")}|\\b(?:change|move|postpone|reschedule|edit)\\b.{0,20}?\\bdate\\b`
 );
 const asksNewDate = (message) => NEW_DATE.test(fold(message));
+// A short question about what the plan already holds: price, place, which is best
+const FOLLOWS_UP = new RegExp(
+  `${ar("كم|قديش|بكم|بكلف|بتكلف|السعر|الاسعار|اسعارهم|سعرهم|وين|مكانهم|احسن|تقييم|شو اعمل")}|\\b(?:how much|prices?|where|best|rated|what now)\\b`
+);
+const followsUpPlan = (message) => FOLLOWS_UP.test(fold(message));
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate };
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan };

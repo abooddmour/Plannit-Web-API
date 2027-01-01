@@ -34,3 +34,9 @@ test("a model's notes about its instructions are not shown", () => {
   assert.equal(parseModelOutput('ينهم؟" (How many guests?) * Check constraints: * Arabic only'), null);
   assert.equal(parseModelOutput("أكيد، كم عدد المعازيم؟").reply, "أكيد، كم عدد المعازيم؟");
 });
+
+test("a short question about the plan is recognised", () => {
+  const { followsUpPlan } = require("../services/ai/intent");
+  for (const message of ["قديش بكلف؟", "وين مكانهم؟", "how much?", "احسن وحدة تقييم", "طيب شو اعمل هسا"]) assert.equal(followsUpPlan(message), true, message);
+  for (const message of ["مرحبا", "بدي عرس", "thanks"]) assert.equal(followsUpPlan(message), false, message);
+});

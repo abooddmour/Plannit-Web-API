@@ -9,7 +9,7 @@ const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, langu
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
@@ -348,9 +348,14 @@ async function reply(userId, { message, language, picks }) {
   const seen = others ? new Set(earlier.flatMap((m) => m.suggestions || []).flatMap((g) => g.listings.map((l) => l.id))) : undefined;
   const everything = others && !readRequest(message).services.length && details.services?.length > 0;
   const request = { ...readRequest(message), cheapest, seen, all: Boolean(picks || starter || dropped || total || cheapest || everything || (changed && details.services?.length)) };
-  const { named, groups: suggestions } = status
+  let { named, groups: suggestions } = status
     ? { named: false, groups: statusGroups(bookings, replyIn) }
     : await listingsFor({ ...updates, ...(starter && { addServices: starter }) }, request, details, message, mostlyArabic(text) ? "ar" : replyIn === "ar" ? "ar" : "en", earlier.filter((m) => m.role === "user").map((m) => m.content));
+  // "How much?", "where are they?" once the services are known: show the plan again, do not ask which
+  if (!status && !named && !suggestions.length && details.services?.length && (followsUpPlan(message) || askForService(text) !== text)) {
+    const cardsIn = mostlyArabic(text) || replyIn === "ar" ? "ar" : "en";
+    ({ groups: suggestions } = await listingsFor({}, { ...request, all: true }, details, message, cardsIn, []));
+  }
   const empty = !status && suggestions.length && suggestions.every((group) => !group.listings.length);
   // About a listing named by the user the model can only guess: the facts under the reply answer
   const written = named ? introFor(message, replyIn) : empty ? dropPointer(text) : suggestions.length ? text : askForService(text);
