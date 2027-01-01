@@ -164,7 +164,13 @@ function starterFor(updates, details, tapped) {
 // "2000" alone, once the guests are known and the budget is not, is the budget. Models
 // often read it as a new guest count.
 function readBareNumber(message, known, updates) {
-  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16)).trim();
+  const text = message
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16))
+    .trim()
+    // "2,000", "2k", "2000 JD" are the same bare amount
+    .replace(/(\d),(?=\d{3})/g, "$1")
+    .replace(/\s*(?:jd|jod)$/i, "")
+    .replace(/^(\d+(?:\.\d+)?)k$/i, (_, n) => String(Math.round(n * 1000)));
   if (!/^\d{3,6}$/.test(text) || !known.guests || known.budget || updates.budget != null) return;
   updates.budget = Number(text);
   delete updates.guests;
@@ -210,7 +216,7 @@ async function answer(messages, language, known, bookings, picked = {}) {
         // "فikiranك": two alphabets inside one word is a garbled reply
         if (/[\u0621-\u063F\u0641-\u064A][a-z]|[a-z][\u0621-\u063F\u0641-\u064A]/i.test(reply)) return false;
         // Models drift into Arabic on an English conversation
-        if (english && mostlyArabic(reply)) return false;
+        if (english && (mostlyArabic(reply) || (!isArabic(messages.at(-1).content) && isArabic(reply)))) return false;
         if (claimsBooking(reply, bookings)) {
           claimed = true;
           return false;

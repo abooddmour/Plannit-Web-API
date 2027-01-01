@@ -55,7 +55,7 @@ function readDate(message) {
 // "بتيساع 280؟": the number in a question about room, when the model did not record it
 function readGuests(message) {
   const text = fold(message).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16));
-  const found = /(?:ساع\S*|يساع\S*|\bholds?|\bfits?|\bcapacity(?: for)?)\s*(?:ل|لـ)?\s*(\d{2,5})(?!\d)|(\d{2,5})\s*(?:شخص|واحد|معزوم|people|guests)/.exec(text);
+  const found = /(?:ساع\S*|يساع\S*|\bholds?|\bfits?|\bcapacity(?: for)?|\b(?:room|space|seats?) for)\s*(?:ل|لـ)?\s*(\d{2,5})(?!\d)|(\d{2,5})\s*(?:شخص|واحد|معزوم|people|persons?|guests|invitees|pax)/.exec(text);
   return found ? Number(found[1] || found[2]) : null;
 }
 
@@ -115,7 +115,7 @@ function serviceLines(listing, message, language) {
   return `${rows.map(line).join("")}${more}${listing.priceApproximate ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : ""}`;
 }
 
-const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|cheaper/.test(fold(message));
+const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|cheaper|cheapest|less expensive|lower price|more affordable/.test(fold(message));
 
 // Cheaper than the one named, in the same city and category, and not rated lower
 function cheaperThan(listing, rivals, details, language) {
