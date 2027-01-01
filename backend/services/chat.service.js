@@ -315,6 +315,8 @@ async function reply(userId, { message, language, picks }) {
   let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
   const summed = total && !named && totalAnswer(suggestions, details, replyIn);
   const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
+  // The cards changed: the model tends to send people elsewhere instead of pointing at them
+  if (others && !named && !empty && suggestions.length) said = replyIn === "ar" ? "هاي خيارات تانية تحت." : "Here are some other options below.";
   if (summed || lowest) said = summed || lowest;
   else if (asksTotal(message) && !details.eventType && !details.services?.length) {
     said = replyIn === "ar" ? "لسا ما في خطة أجمعها. شو المناسبة؟" : "There is no plan to add up yet. What is the occasion?";
