@@ -153,6 +153,22 @@ const FIELDS = {
 const saysLunchNotTomorrow = (message) =>
   /(^|\s)(و|ب|ال|وال|عال)?غدا(ء)?($|[\s.,!?؟،])/.test(message) && !/بكر[اةه]|tomorrow|bokra|bukra/i.test(message);
 
+// "خليها السبت" said about a saved date means the Saturday next to that date, not the next one
+// from today. "أجّلها" looks after it and "قدّمها" before it; "السبت الجاي" stays as it is.
+const MOVES = /(^|\s)(و)?(خلي|خليها|خليه|غيرها|غيره|بدلها|اجلها|أجلها|أجّلها|قدمها|قدّمها)/;
+const FROM_TODAY = /الجاي|القادم|بكر[اةه]/;
+function movedDate(meaning, message, stored, now) {
+  const target = WEEKDAYS.indexOf(String(meaning?.weekday || "").toLowerCase());
+  const other = ["day", "month", "nth", "inDays", "year"].some((key) => Number.isInteger(meaning?.[key]));
+  if (target < 0 || other || !stored || !MOVES.test(message) || FROM_TODAY.test(message)) return null;
+  const saved = new Date(`${stored}T00:00:00Z`);
+  const after = (target - saved.getUTCDay() + 7) % 7;
+  const text = fold(message);
+  const step = /اجل/.test(text) ? after || 7 : /قدمها/.test(text) ? (after || 7) - 7 : after > 3 ? after - 7 : after;
+  const date = new Date(saved.getTime() + step * DAY_MS);
+  return date > ammanToday(now) ? iso(date) : null;
+}
+
 /** A field left out is unchanged, null cancels it, an unusable value is ignored. */
 function applyUpdates(current, updates, now = new Date(), message = "") {
   if (!updates || typeof updates !== "object") return { ...current };
@@ -162,7 +178,8 @@ function applyUpdates(current, updates, now = new Date(), message = "") {
     if (name === "date" && updates.date?.inDays === 1 && saysLunchNotTomorrow(message)) continue;
     if (updates[name] === null) delete next[name];
     else {
-      const value = read(updates[name], now, next.date);
+      const moved = name === "date" && movedDate(updates.date, message, next.date, now);
+      const value = moved || read(updates[name], now, next.date);
       if (value !== null) next[name] = value;
     }
   }
@@ -209,7 +226,11 @@ function parseModelOutput(text) {
   }
 }
 
-const describeDetails = (details) => (Object.keys(details).length ? JSON.stringify(details) : "nothing yet");
+const describeDetails = (details) => {
+  if (!Object.keys(details).length) return "nothing yet";
+  const day = details.date && WEEKDAYS[new Date(`${details.date}T00:00:00Z`).getUTCDay()];
+  return JSON.stringify(details) + (day ? ` (the date is a ${day})` : "");
+};
 
 const isArabic = (text) => /[\u0600-\u06FF]/.test(text);
 

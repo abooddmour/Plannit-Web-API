@@ -115,7 +115,7 @@ function serviceLines(listing, message, language) {
   return `${rows.map(line).join("")}${more}${listing.priceApproximate ? `\n${APPROXIMATE[ar ? "ar" : "en"]}` : ""}`;
 }
 
-const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|cheaper/.test(fold(message));
+const asksCheaper = (message) => /ارخص|اوفر|اقل سعر|هالغلا|غالي (?:علي|علينا|كتير|شوي)|cheaper/.test(fold(message));
 
 // Cheaper than the one named, in the same city and category, and not rated lower
 function cheaperThan(listing, rivals, details, language) {

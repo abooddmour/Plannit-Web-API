@@ -9,12 +9,19 @@ const { applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spok
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal } = require("./ai/intent");
+const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
 const HISTORY_LIMIT = 50;
+
+const SERVICE_NAMES = {
+  venues: "القاعة", photography: "التصوير", videography: "الفيديو", dresses: "الفستان", menswear: "البدلة",
+  "beauty-makeup": "المكياج", decor: "الديكور", catering: "الضيافة", "cakes-sweets": "الكيك والحلويات",
+  flowers: "الورد", "djs-music": "الدي جي", studios: "الاستوديو", planners: "المنظم", invitations: "الدعوات",
+  transportation: "المواصلات",
+};
 
 const GONE = { ar: "الإعلانات اللي كانت هون ما عادت متاحة.", en: "The listings shown here are no longer available." };
 
@@ -40,6 +47,10 @@ function statusGroups(bookings, language) {
   const note = bookings.map((b) => `• ${b.title[language]}، ${b.date}: ${STATUS[b.status][language]}`).join("\n");
   return [{ category: "bookings", note: language === "en" ? note.replaceAll("،", ",") : note, listings: [] }];
 }
+
+// "احجزلي ياها": models answer this loosely, so the server says how booking works
+const HOW_TO_BOOK = "ما بحجز لحالي، بس الموضوع سهل: اكبس «احجز» على الخيار اللي بعجبك تحت وأكد الطلب، وبتتابعه من «حجوزاتي».";
+const removedLine = (names) => `تمام، شلت ${names.join(" و")}. هاي الخطة المعدّلة تحت.`;
 
 // Used when no reply could even be read
 const TRY_AGAIN = { ar: "ما زبط الرد هالمرة، جرّب كمان مرة.", en: "That reply did not come through, please try again." };
@@ -184,6 +195,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
   const result = await router.complete(
     [{ role: "system", content: systemPrompt({ language, replyIn, now, details: known, bookings }) }, ...trimHistory(messages)],
     {
+      // Gemini writes far more natural Jordanian Arabic than the other free models; they back it up
+      prefer: replyIn === "ar" ? "gemini" : undefined,
       accept: (text) => {
         const output = parseModelOutput(text);
         if (!output) return false;
@@ -282,7 +295,12 @@ async function reply(userId, { message, language, picks }) {
   let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
   const summed = total && !named && totalAnswer(suggestions, details, replyIn);
   const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
-  if (summed || lowest) said = summed || lowest;
+  const howToBook = replyIn === "ar" && !named && !status && !readRequest(message).services.length && suggestions.length > 0 && !empty && asksToBook(message);
+  // Only when dropping a service is all the message did
+  const onlyDropped = replyIn === "ar" && dropped && !named && suggestions.length > 0 && !empty && Object.keys(updates).every((key) => key === "removeServices");
+  if (howToBook) said = HOW_TO_BOOK;
+  else if (onlyDropped) said = removedLine(updates.removeServices.map((slug) => SERVICE_NAMES[slug]));
+  else if (summed || lowest) said = summed || lowest;
   else if (asksTotal(message) && !details.eventType && !details.services?.length) {
     said = replyIn === "ar" ? "لسا ما في خطة أجمعها. شو المناسبة؟" : "There is no plan to add up yet. What is the occasion?";
   }

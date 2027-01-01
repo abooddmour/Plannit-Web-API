@@ -11,7 +11,7 @@ const SERVICE_WORDS = {
   venues: [ar("قاعه|قاعات|صاله|صالات"), en("halls?|venues?")],
   videography: [ar("فيديو"), en("videos?|videograph\\w*")],
   photography: [ar("(?:تصوير|مصور|مصورين|مصوره|يصور|يصورنا)(?! (?:ال)?فيديو)"), en("photo\\w*|musawer|taswir|tasweer")],
-  catering: [ar("ضيافه|اكل|بوفيه|غدا|غداء|مناسف|منسف"), en("catering|buffet|food")],
+  catering: [ar("ضيافه|اكل|بوفيه|غدا|غداء|مناسف|منسف|توكل|تاكل|ياكلو|ياكلوا|نطعمي"), en("catering|buffet|food")],
   "cakes-sweets": [ar("كيك|كيكه|جاتو|حلويات|كنافه"), en("cakes?|sweets")],
   flowers: [ar("ورد|ورود|زهور"), en("flowers?")],
   "djs-music": [ar("دي ?جي|ديجيه|موسيقي|فرقه|زفه"), en("dj|music")],
@@ -29,7 +29,7 @@ const PATTERNS = Object.entries(SERVICE_WORDS).map(([slug, [arabic, english]]) =
 // Dropped or already arranged, said right before the service ("بدون ورد") or right after it
 // ("التصوير عنا"): the model decides what those mean. The same words elsewhere drop nothing.
 const DROP_BEFORE = new RegExp(
-  `(?:${ar("بطلت|بطلنا|شيل|شيلو|بدون|بلاش|الغي|الغينا|لغينا|بلا|شيلي|الغيلي|(?<!ما )(?:حجزت|حجزنا|عنا|عندنا)")}|(?:مش|ما) (?:بدي|بدنا|لازم)|ما (?:في )?(?:داعي|لزوم)|مش (?:محتاج(?:ه|ين)?|ضروري)|ما (?:بلزمنا|بلزمني|عاد بدي|عاد بدنا)|بدون لا|(?:بدون|بلا|ما بدنا|ما بدي)[^.!؟?،,]* ولا|(?:don.?t|do not) (?:need|want)|${en("no|without|cancel|remove")})(?: (?:بدي|بدنا|the|a|an))?\\s*$`
+  `(?:${ar("بطلت|بطلنا|انسي|طنش|طنشي|استغنينا عن|شيل|شيلو|بدون|بلاش|الغي|الغينا|لغينا|بلا|شيلي|الغيلي|(?<!ما )(?:حجزت|حجزنا|عنا|عندنا)")}|(?:مش|ما) (?:بدي|بدنا|لازم)|ما (?:في )?(?:داعي|لزوم)|مش (?:محتاج(?:ه|ين)?|ضروري)|ما (?:بلزمنا|بلزمني|عاد بدي|عاد بدنا)|بدون لا|(?:بدون|بلا|ما بدنا|ما بدي)[^.!؟?،,]* ولا|(?:don.?t|do not) (?:need|want)|${en("no|without|cancel|remove")})(?: (?:بدي|بدنا|the|a|an))?\\s*$`
 );
 const DROP_AFTER = /^\s*(?:(?:عنا|عندنا)(?=\s*(?:$|[،,.!؟?]| و| بس))|مش (?:لازم|لازمه|بدنا|بدي)(?![\u0621-\u064A])|مش ضروري(?=\s*(?:$|[،,.!؟?]|هلا|هسا)))/;
 
@@ -42,21 +42,27 @@ const SHOW = new RegExp(`${ar("فرجيني|فرجينا|ورجيني|اعرض|�
 // The customer's own occasion, said with "my" or "our" ("خطوبتي قربت"). Used only when no
 // occasion is known yet and the model recorded none, so a question about halls stays a question.
 const EVENT_WORDS = [
-  ["engagement", new RegExp(`${ar("خطوبت(?:ي|نا)")}|${en("(?:my|our) engagement")}`)],
+  ["engagement", new RegExp(`${ar("خطوبت(?:ي|نا)|خطبت(?:ي|نا)")}|${en("(?:my|our) engagement")}`)],
   ["wedding", new RegExp(`${ar("عرس(?:ي|نا)|زفاف(?:ي|نا)")}|${en("(?:my|our) wedding")}`)],
   ["graduation", new RegExp(`${ar("تخرج(?:ي|نا)")}|${en("(?:my|our) graduation")}`)],
   ["birthday", new RegExp(`${ar("عيد ميلادي|عيد ميلادنا")}|${en("(?:my|our) birthday")}`)],
+  ["katb_kitab", new RegExp(ar("كتب كتاب(?:ي|نا)"))],
 ];
 
-// "بدي اعمل خطوبة", "i want a wedding": said right after wanting or having one
-const PLANS = new RegExp(`(?:^|[\\s،,.!])(?:بدي|بدنا|عندي|عندنا|حابب|حابه)(?: (?:ا|ن)عمل)? (عرس|خطوبه|حفله تخرج|عيد ميلاد)(?![\\u0621-\\u064A])|\\b(?:i want|i am planning|i'?m planning|we are planning|planning|we have|i have)(?: to (?:plan|have|do))? (?:a|an|my|our) (wedding|engagement|graduation|birthday)\\b`);
-const PLANNED = { "عرس": "wedding", "خطوبه": "engagement", "حفله تخرج": "graduation", "عيد ميلاد": "birthday" };
+// "بدي اعمل خطوبة", "بدنا نرتب لعرس", "i want a wedding": said right after wanting or having one
+const ARABIC_PLANNED = {
+  "عرس": "wedding", "خطوبه": "engagement", "حفله تخرج": "graduation", "عيد ميلاد": "birthday",
+  "كتب كتاب": "katb_kitab", "كتب الكتاب": "katb_kitab", "جاهه": "jaha", "حنا": "henna", "سهره": "sahra",
+};
+const WANTS = "بدي|بدنا|عندي|عندنا|حابب|حابه|حابين|ناوي|ناويه|ناويين";
+const ARRANGES = "(?:ا|ن)(?:عمل|رتب|سوي|جهز|حضر|نظم|خطط)";
+const PLANS = new RegExp(`(?:^|[\\s،,.!])(?:${WANTS}) (?:(?:${ARRANGES}) (?:ل|لل)?)?(${Object.keys(ARABIC_PLANNED).join("|")})(?![\\u0621-\\u064A])|\\b(?:i want|i am planning|i'?m planning|we are planning|planning|we have|i have)(?: to (?:plan|have|do))? (?:a|an|my|our) (wedding|engagement|graduation|birthday)\\b`);
 
 /** The one occasion the message names, or null when there is none or more than one. */
 function readEvent(message) {
   const text = fold(message);
   const plan = PLANS.exec(text);
-  if (plan) return PLANNED[plan[1]] || plan[2];
+  if (plan) return ARABIC_PLANNED[plan[1]] || plan[2];
   const found = EVENT_WORDS.filter(([, pattern]) => pattern.test(text));
   return found.length === 1 ? found[0][0] : null;
 }
@@ -72,7 +78,7 @@ function asksStatus(message) {
 }
 
 // "لا خطوبة", "مش عرس، خطوبة", "no, a birthday": the occasion alone, naming or correcting it
-const OCCASION = { "خطوبه": "engagement", "عرس": "wedding", "زفاف": "wedding", "تخرج": "graduation", "عيد ميلاد": "birthday", engagement: "engagement", wedding: "wedding", graduation: "graduation", birthday: "birthday" };
+const OCCASION = { "خطوبه": "engagement", "عرس": "wedding", "زفاف": "wedding", "تخرج": "graduation", "عيد ميلاد": "birthday", "كتب كتاب": "katb_kitab", "كتب الكتاب": "katb_kitab", "جاهه": "jaha", "حنا": "henna", "سهره": "sahra", engagement: "engagement", wedding: "wedding", graduation: "graduation", birthday: "birthday" };
 const NAMES = Object.keys(OCCASION).join("|");
 const CORRECTION = new RegExp(`^\\s*(?:(?:لا|بل|قصدي|يعني|خليها|غلط|no|actually|i mean|it is|it'?s|مش (?:${NAMES})|not an? (?:${NAMES}))[\\s,،.]+)+(?:(?:هي|هو|a|an|my)\\s+)?(?:ال)?(${NAMES})(?: party)?\\s*[.!]*\\s*$`);
 
@@ -82,8 +88,12 @@ function readCorrection(message) {
   return found ? OCCASION[found[1]] : null;
 }
 
-const ASKS_TOTAL = new RegExp(`${ar("المجموع|مجموعهم|مجموعها|(?:قديش|كم) (?:بيطلع|بطلع|التكلفه|بتكلف|صار المبلغ)")}|${en("total|how much (?:is )?(?:it|all|everything|the plan)(?: all)?(?: cost)?")}`);
+const ASKS_TOTAL = new RegExp(`${ar("المجموع|مجموعهم|مجموعها|الحسبه|(?:قديش|كم) (?:بيطلع|بطلع|بتطلع|بيطلعو|التكلفه|بتكلف|صار المبلغ|الحساب)")}|${en("total|how much (?:is )?(?:it|all|everything|the plan)(?: all)?(?: cost)?")}`);
 const asksTotal = (message) => ASKS_TOTAL.test(fold(message));
+
+// "احجزلي ياها": the customer asks the assistant to do the booking
+const ASKS_TO_BOOK = new RegExp(ar("احجزلي|احجزلنا|احجزها|احجزه|احجزهم|احجز ?لي|احجز ?لنا"));
+const asksToBook = (message) => ASKS_TO_BOOK.test(fold(message));
 
 /** @returns {{services: string[], show: boolean}} */
 function readRequest(message) {
@@ -94,4 +104,4 @@ function readRequest(message) {
   };
 }
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal };
+module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook };

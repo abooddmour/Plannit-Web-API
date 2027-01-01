@@ -46,6 +46,14 @@ async function namedGroups(message, updates, details, language) {
   return [...groups.map(({ blocked: _, ...group }) => group), ...others];
 }
 
+// Everything a recommendation may come from: the same city and size rules as the cards
+function poolFor(listings, ranked, details) {
+  const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
+  return (inCity.length ? inCity : listings)
+    .filter((l) => ranked.status === "too_small" || !details.guests || !l.capacity || l.capacity >= details.guests)
+    .map((l) => ({ ...l, ...priceFor(l, details) }));
+}
+
 // Real listings for what this message was looking for, one group for each service
 async function suggestionsFor(updates, request, details, language) {
   let services = wantedServices(updates, details, request.all);
@@ -72,11 +80,7 @@ async function suggestionsFor(updates, request, details, language) {
       const category = categories.find((c) => c.slug === slug) || { slug, nameAr: slug, nameEn: slug };
       const { listings, allTaken } = await search(slug);
       const ranked = rank(listings, details);
-      // Everything the recommendation may come from: the same city and size rules as the cards
-      const inCity = listings.filter((l) => !details.city || cityKey(l.city) === details.city);
-      const pool = (inCity.length ? inCity : listings)
-        .filter((l) => ranked.status === "too_small" || !details.guests || !l.capacity || l.capacity >= details.guests)
-        .map((l) => ({ ...l, ...priceFor(l, details) }));
+      const pool = poolFor(listings, ranked, details);
       return { slug, category, listings, allTaken, ranked, pool };
     })
   );
@@ -112,13 +116,15 @@ async function suggestionsFor(updates, request, details, language) {
   // listings that fit: cheapest first, so the first card is the cheapest one that does
   const priced = await Promise.all(
     (details.services || []).map(async (slug) => {
-      const found = rank((await search(slug)).listings, details);
+      const { listings } = await search(slug);
+      const found = rank(listings, details);
       const fits = ["within", "nearest", "found"].includes(found.status);
       const category = categories.find((c) => c.slug === slug);
       const name = category ? (language === "ar" ? category.nameAr : category.nameEn) : slug;
-      const costs = (await search(slug)).listings;
-      const first = fits && found.listings[0] ? costs.find((l) => l.id === found.listings[0].id) : null;
-      return { name, cost: first ? costOf(first, details.guests) : null };
+      // Priced for this event, like the plan under the reply: the cheapest that can be picked
+      const options = poolFor(listings, found, details);
+      const pick = fits ? choose([{ slug, options }], 0).get(slug) : null;
+      return { name, cost: options.find((o) => o.id === pick?.id)?.cost ?? null };
     })
   );
   const total = totalNote(
