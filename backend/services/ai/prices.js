@@ -4,14 +4,9 @@
 const { fold } = require("./details");
 const { readRequest } = require("./intent");
 const { APPROXIMATE } = require("./recommend");
+const { inEnglish } = require("./names");
 const market = require("../../data/market.json");
 
-let english = {};
-try {
-  english = require("../../data/names-en.json");
-} catch {
-  // Arabic names are shown until the English ones exist
-}
 
 const ASKS_PRICE = /قديش|(?<![\u0621-\u064A])(?:بكم|كم (?:سعر|حق|بكلف|بتكلف|تكلفه))|(?<![\u0621-\u064A])(?:ال)?(?:سعر|اسعار|اسعاركم|تكلفه)|بكلف|بتكلف|\b(?:how much|prices?|costs?|price range)\b/;
 // The plan's own total and "anything cheaper?" are answered from the plan
@@ -51,28 +46,45 @@ const WEAK = new Set("عرس فرح زفاف عروس عريس خطوبه".split
 // Add-ons are not the price of the thing itself
 const EXTRA = /اضافي|توصيل/;
 
+// How many of the words asked about the name has: what is sold, then whose or which occasion
 const matches = (name, item) => {
   const inName = words(name).map(canonical);
   const has = (w) => inName.some((n) => n === w || (w.length > 3 && n.startsWith(w)));
-  const strong = item.filter((w) => !WEAK.has(w));
-  const found = strong.filter(has).length;
+  const strong = item.filter((w) => !WEAK.has(w)).filter(has).length;
+  const weak = item.filter((w) => WEAK.has(w)).filter(has).length;
   // Something specific was asked: an occasion word alone is not a match
-  if (strong.length && !found) return 0;
-  return found * 2 + item.filter((w) => WEAK.has(w) && has(w)).length;
+  if (item.some((w) => !WEAK.has(w)) && !strong) return { strong: 0, weak: 0 };
+  return { strong, weak };
 };
 
-// Only the rows that match the most words asked about
+const most = (rows, of) => Math.max(0, ...rows.map(of));
+
+// The rows that match the most words. The occasion narrows them only when enough rows name it.
+// "without a driver" is not an answer to "with a driver"
+const leftOut = (name, item) => !item.includes("بدون") && [...fold(name).matchAll(/بدون (\S+)/g)].some((m) => item.includes(canonical(m[1])));
+
 function best(rows, item) {
   const asksExtra = item.some((w) => EXTRA.test(w));
-  const scored = rows.filter((row) => asksExtra || !EXTRA.test(fold(row.name))).map((row) => ({ row, score: matches(`${row.name} ${row.section || ""}`, item) })).filter((s) => s.score);
-  const top = Math.max(0, ...scored.map((s) => s.score));
-  return { top, rows: scored.filter((s) => s.score === top).map((s) => s.row) };
+  const scored = rows
+    .filter((row) => (asksExtra || !EXTRA.test(fold(row.name))) && !leftOut(row.name, item))
+    .map((row) => ({ row, ...matches(`${row.name} ${inEnglish(row.name)} ${row.section || ""}`, item) }))
+    .filter((s) => s.strong || s.weak);
+  const top = most(scored, (s) => s.strong);
+  let kept = scored.filter((s) => s.strong === top);
+  const weak = most(kept, (s) => s.weak);
+  const named = kept.filter((s) => s.weak === weak);
+  if (named.length >= 3) kept = named;
+  return { top: kept.length ? top * 10 + 1 : 0, rows: kept.map((s) => s.row) };
 }
 
 const MAX_LINES = 4;
 const amount = (min, max) => (Number(min) === Number(max) ? `${Number(min)}` : `${Number(min)}–${Number(max)}`);
 const UNITS = { للشخص: "per person", للقطعة: "each", للخدمة: "per service", للصنف: "per item", للكيلو: "per kilo", لليوم: "per day", للساعة: "per hour", للمناسبة: "per event", للحفلة: "per party", للفستان: "per dress", للقالب: "per cake", للبوكيه: "per bouquet" };
-const speak = (text, ar) => (ar ? text : english[text] || UNITS[text] || text);
+const speak = (text, ar) => {
+  if (ar || !text) return text;
+  const known = inEnglish(text);
+  return known !== text ? known : UNITS[text] || text;
+};
 
 // Up to `size` rows spread from the lowest price to the highest, so every level shows
 function spread(rows, size = MAX_LINES) {

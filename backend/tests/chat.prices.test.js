@@ -45,3 +45,11 @@ test("other messages are left alone", async () => {
     assert.equal(await ask(message), null, message);
   }
 });
+
+test("a business's own price list reads in English", () => {
+  const { factsAbout } = require("../services/ai/named");
+  const shop = listing("a", "beauty-makeup", 150, 4.9, [row("مكياج سهرة", 25, 40)]);
+  const { note } = factsAbout(shop, {}, new Set(), "en", "how much is evening makeup?");
+  assert.doesNotMatch(note, /مكياج/);
+  assert.match(note, /25–40 JOD/);
+});
