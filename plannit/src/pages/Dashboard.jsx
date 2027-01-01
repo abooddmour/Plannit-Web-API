@@ -120,7 +120,7 @@ export default function Dashboard() {
     // Send only what changed; empty phone/city clears the value (null)
     const values = {
       name: profileForm.name.trim(),
-      phone: profileForm.phone.trim().replace(/\s+/g, " ") || null,
+      phone: profileForm.phone.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).trim().replace(/\s+/g, " ") || null,
       city: profileForm.city.trim() || null,
     };
     const patch = {};

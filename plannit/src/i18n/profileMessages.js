@@ -97,7 +97,7 @@ const PHONE_RE = /^[0-9+\-() ]{3,30}$/;
 export function validateProfileForm({ name, phone, city }) {
   const cleanName = name.trim();
   if (cleanName.length < NAME_MIN || cleanName.length > NAME_MAX) return { key: "errName", field: "name" };
-  const cleanPhone = phone.trim().replace(/\s+/g, " ");
+  const cleanPhone = phone.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).trim().replace(/\s+/g, " ");
   if (cleanPhone && (!PHONE_RE.test(cleanPhone) || !/\d/.test(cleanPhone))) {
     return { key: "errPhone", field: "phone" };
   }

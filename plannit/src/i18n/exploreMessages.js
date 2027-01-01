@@ -5,6 +5,7 @@
 
 import { normalizeAmountInput } from "../utils/money";
 import { LIMITS } from "./providerMessages";
+import { normalizeText } from "../utils/smartSearch";
 
 const messages = {
   en: {
@@ -132,7 +133,8 @@ export const hasActiveFilters = (filters) =>
 
 /** Local text search within already-loaded listing cards (the API has no text search) */
 export function matchesListingSearch(listing, query) {
-  const q = query.trim().toLowerCase();
+  // صالة/صاله and أزهار/ازهار are the same word when searching
+  const q = normalizeText(query);
   if (!q) return true;
   const haystack = [
     listing.titleEn,
@@ -144,7 +146,6 @@ export function matchesListingSearch(listing, query) {
     listing.category?.nameAr,
   ]
     .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  return haystack.includes(q);
+    .join(" ");
+  return normalizeText(haystack).includes(q);
 }

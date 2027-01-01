@@ -37,7 +37,8 @@ function formFromGuest(guest) {
 
 // Same clean-up the backend applies, so "changed" checks compare like with like
 const normalizeEmail = (value) => value.trim().toLowerCase();
-const normalizePhone = (value) => value.trim().replace(/\s+/g, " ");
+// Arabic keyboards type ٠-٩; the API takes 0-9
+const normalizePhone = (value) => value.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).trim().replace(/\s+/g, " ");
 
 // Returns { key, field } (key in guestMessages), or null when the form is valid
 function validate(form) {

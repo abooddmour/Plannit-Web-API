@@ -145,6 +145,11 @@ export default function Explore() {
   const filtersActive = hasActiveFilters(appliedFilters) || activeCat !== "all";
   const hasMore = meta ? meta.page < meta.totalPages : false;
 
+  // The search box filters what is loaded, so while searching load the remaining pages too
+  useEffect(() => {
+    if (query.trim() && status === "ready" && hasMore && !loadingMore && !moreError) loadMore();
+  });
+
   return (
     <AppShell title={t.exploreTitle} subtitle={t.exploreSubtitle}>
       {/* Search + Category Filters */}
