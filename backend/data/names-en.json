@@ -851,5 +851,20 @@
  "اقتصادي": "Budget",
  "متوسط": "Mid-range",
  "فاخر": "Luxury",
- "VIP": "VIP"
+ "VIP": "VIP",
+ "بكج 400 شخص (ضيافة وتجهيزات)": "400-guest package (refreshments and setup)",
+ "جلسة تصوير عرسان (بدها تأكيد مع المحل)": "Couple photo session (to be confirmed with the business)",
+ "إيجار فستان زفاف (بدها تأكيد مع المحل)": "Wedding dress rental (to be confirmed with the business)",
+ "طقم عريس كامل (بدها تأكيد مع المحل)": "Full groom outfit (to be confirmed with the business)",
+ "تجهيز عروس بدون فستان (بدها تأكيد مع المحل)": "Bridal preparation without dress (to be confirmed with the business)",
+ "دي جي 3 ساعات (بدها تأكيد مع المحل)": "3-hour DJ (to be confirmed with the business)",
+ "عرض طبلين (إعلان)": "Two-drum show (advertised, contents not clear)",
+ "الباقة الصغيرة": "Small package",
+ "الباقة المتوسطة": "Medium package",
+ "الباقة الكبيرة": "Large package",
+ "حفلة عرس، تبدأ من (سعر منشور)": "Wedding party, starting from (published price)",
+ "حفلة خطوبة، تبدأ من (سعر منشور)": "Engagement party, starting from (published price)",
+ "اقتصادية مع سائق، حتى 8 ساعات": "Economy car with driver, up to 8 hours",
+ "سيارة عادية مع سائق، حتى 8 ساعات": "Standard car with driver, up to 8 hours",
+ "سيارة عرس عادية مع سائق، حتى 8 ساعات": "Standard wedding car with driver, up to 8 hours"
 }
