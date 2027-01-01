@@ -4,7 +4,8 @@ const { buildTargets } = require("./ai/providers");
 const { createRouter } = require("./ai/router");
 const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
-const { claimsBooking } = require("./ai/bookingGuard");
+const { claimsBooking, deniesWhatExists } = require("./ai/bookingGuard");
+const { readGuests } = require("./ai/named");
 const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
@@ -210,6 +211,15 @@ function readFixedNumber(message, earlier, updates) {
   updates[last.guests ? "guests" : "budget"] = Number(found[1]);
 }
 
+// Guests, budget and occasion written in digits and plain words
+function plainFacts(message) {
+  const text = message.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16));
+  const guests = readGuests(message) || Number(/(\d{2,5})\s*(?:معزوم|معازيم|ضيف|زلمة)/.exec(text)?.[1]) || null;
+  const budget = Number(/(?:ميزاني\S*|budget(?: is| of)?)\s*(\d{3,6})|(\d{3,6})\s*(?:دينار|ليرة|jds?\b|jod\b)/i.exec(text)?.slice(1).find(Boolean)) || null;
+  const eventType = readEvent(message);
+  return { ...(guests && { guests }), ...(budget && { budget }), ...(eventType && { eventType }) };
+}
+
 // -> { reply, details } or null when no model could answer
 async function answer(messages, language, known, bookings, picked = {}) {
   const now = new Date();
@@ -270,6 +280,7 @@ async function answer(messages, language, known, bookings, picked = {}) {
         if (english && (mostlyArabic(reply) || (!isArabic(messages.at(-1).content) && isArabic(reply)))) return false;
         // A run of English in an Arabic conversation is the model's own notes
         if (isArabic(messages.at(-1).content) && /(?:\b[a-z]{2,}\b[\s,.?'()-]+){5,}/i.test(reply)) return false;
+        if (deniesWhatExists(reply)) return false;
         if (claimsBooking(reply, bookings)) {
           claimed = true;
           return false;
@@ -327,13 +338,15 @@ async function reply(userId, { message, language, picks }) {
     // The listings asked for do not depend on a model
     const request = readRequest(message);
     const wanted = picks ? picked : request.services.length ? { addServices: request.services } : {};
-    const details = applyUpdates(known, wanted, new Date(), message);
+    // Numbers and the occasion said plainly are kept even when no model could read them
+    const facts = picks ? {} : plainFacts(message);
+    const details = applyUpdates(known, { ...facts, ...wanted }, new Date(), message);
     const starter = starterFor(wanted, details, Boolean(picks));
     if (starter) details.services = starter;
     const { groups: suggestions } = await listingsFor(wanted, { ...request, all: Boolean(picks || starter) }, details, message, languageOf(message, language));
     // Tapped choices are facts, not guesses: keep them for the next message
-    if (picks) await saveDetails(userId, details);
-    return { reply: null, mode: "unavailable", details: picks ? details : known, suggestions };
+    if (picks || Object.keys(facts).length) await saveDetails(userId, details);
+    return { reply: null, mode: "unavailable", details: picks || Object.keys(facts).length ? details : known, suggestions };
   }
   const { reply: text, details, updates, failed } = result;
   const replyIn = languageOf(message, language);

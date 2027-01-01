@@ -40,3 +40,12 @@ test("a short question about the plan is recognised", () => {
   for (const message of ["قديش بكلف؟", "وين مكانهم؟", "how much?", "احسن وحدة تقييم", "طيب شو اعمل هسا"]) assert.equal(followsUpPlan(message), true, message);
   for (const message of ["مرحبا", "بدي عرس", "thanks"]) assert.equal(followsUpPlan(message), false, message);
 });
+
+test("moving a request's date is never claimed, and the site is not denied", () => {
+  const { deniesWhatExists } = require("../services/ai/bookingGuard");
+  assert.equal(asksNewDate("طيب خلي الموعد يوم الخميس"), true);
+  assert.equal(claimsBooking("تمام، صار الموعد يوم الخميس", [{ status: "PENDING" }]), true);
+  assert.equal(claimsBooking("تمام، صار الموعد يوم الخميس", []), false);
+  for (const reply of ["ما عنا سيارات", "We don't have transportation.", "ما في أرقام تليفونات"]) assert.equal(deniesWhatExists(reply), true, reply);
+  assert.equal(deniesWhatExists("ما في قاعة بتوسع هالعدد"), false);
+});

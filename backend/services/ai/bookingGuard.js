@@ -38,6 +38,11 @@ BY_IT.push(
   /(^|[\s،.!])(و)?(عدل|عدّل|تعدل|تعدّل|بتعدل|بتعدّل)(ه)?\s+(ال)?(طلب|حجز|تاريخ)[^.!؟\n]{0,25}حجوزاتي/,
   /\b(?:update|edit|change|modify)\b[^.!?\n]{0,40}\b(?:in|from|under) my bookings\b/i
 );
+// The date of a request on file never changes from the chat
+const MOVED = [
+  /(^|[\s،.!])(و)?(صار(ت)?|غيرت(لك)?|غيّرت(لك)?|عدلت(لك)?|عدّلت(لك)?|أجلت(لك)?|أجّلت(لك)?)\s+(ال)?(موعد|تاريخ)/,
+  /\b(?:i(?:'ve| have)? (?:moved|changed|updated) (?:the|your) date|the date is now)\b/i,
+];
 // True only once the user has cancelled one
 const CANCELLED = [
   /(^|[\s،.!])(و)?(تم(ت)?\s+(إلغاء|الغاء|تعديل|تغيير|تأجيل)\s+(ال)?(حجز|طلب|موعد)|(حجزك|طلبك)\s+(انلغى|الغي|ملغي))/,
@@ -55,7 +60,7 @@ const LATER = /(لما|بعد ما|بعدما|بمجرد ما|\bonce\b|\bafter\b
 function claimsBooking(reply, bookings = []) {
   const accepted = bookings.some((b) => b.status === "ACCEPTED");
   const cancelled = bookings.some((b) => b.status === "CANCELLED");
-  const patterns = [...BY_IT, ...(accepted ? [] : CONFIRMED), ...(bookings.length ? [] : SENT), ...(cancelled ? [] : CANCELLED)];
+  const patterns = [...BY_IT, ...(accepted ? [] : CONFIRMED), ...(bookings.length ? [] : SENT), ...(cancelled ? [] : CANCELLED), ...(bookings.some((b) => b.status === "PENDING" || b.status === "ACCEPTED") ? MOVED : [])];
   return patterns.some((pattern) => {
     const match = pattern.exec(reply);
     if (!match) return false;
@@ -67,4 +72,8 @@ function claimsBooking(reply, bookings = []) {
   });
 }
 
-module.exports = { claimsBooking };
+// "We have no cars / ratings / phone numbers": the site has all three
+const DENIES = /(?:ما (?:عنا|عندنا|في(?: عنا| عندنا)?)|لا يوجد|مافي)\s+(?:أي\s+|اي\s+)?(?:ال)?(?:سيارات|مواصلات|تقييم|تقييمات|أرقام|ارقام)|\b(?:we (?:don't|do not) have|there(?: is|'s| are) no) (?:any )?(?:transport\w*|cars?|ratings?|reviews?|phone numbers?)\b/i;
+const deniesWhatExists = (reply) => DENIES.test(reply);
+
+module.exports = { claimsBooking, deniesWhatExists };

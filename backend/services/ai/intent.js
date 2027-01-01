@@ -142,7 +142,7 @@ const ASKS_TO_CHANGE = new RegExp(
 const asksToChange = (message) => ASKS_TO_CHANGE.test(fold(message));
 // "غيرلي التاريخ للخميس", "move the date to Friday": only about a request when one is on file
 const NEW_DATE = new RegExp(
-  `${ar("غير|غيرلي|اغير|نغير|تغير|تغيرلي|عدل|عدلي|بدل|بدلي|اجل|اجلي|ااجل|ناجل|تاجيل|تغيير")}.{0,20}?${ar("تاريخ|تاريخي|موعد|موعدي")}|\\b(?:change|move|postpone|reschedule|edit)\\b.{0,20}?\\bdate\\b`
+  `${ar("خلي|خليه|خليها|خلينا|حط|غير|غيرلي|اغير|نغير|تغير|تغيرلي|عدل|عدلي|بدل|بدلي|اجل|اجلي|ااجل|ناجل|تاجيل|تغيير")}.{0,20}?${ar("تاريخ|تاريخي|موعد|موعدي")}|\\b(?:change|move|postpone|reschedule|edit)\\b.{0,20}?\\bdate\\b`
 );
 const asksNewDate = (message) => NEW_DATE.test(fold(message));
 // A short question about what the plan already holds: price, place, which is best

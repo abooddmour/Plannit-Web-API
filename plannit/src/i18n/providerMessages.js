@@ -524,9 +524,11 @@ export const listingLocation = (listing, language) =>
 /** Full address for the details page: street, area, city */
 export function listingAddress(listing, language) {
   const street = language === "ar" ? listing.locationAr || listing.locationEn : listing.locationEn || listing.locationAr;
-  return [street, areaName(listing, language), governorateName(listing.city, language)]
+  // The street often already names the area or the city: each part is said once
+  const parts = [street, areaName(listing, language), governorateName(listing.city, language)]
     .filter(Boolean)
-    .join(language === "ar" ? "، " : ", ");
+    .flatMap((part) => part.split(/\s*[,،]\s*/));
+  return [...new Set(parts)].join(language === "ar" ? "، " : ", ");
 }
 
 export function listingPrice(listing, language) {
