@@ -7,6 +7,12 @@ const BY_IT = [
   /^\s*(تمام|أكيد|ماشي|تم)[،,!]?\s+حجز\s/,
   /\b(i('ve| have)? booked|i('ll| will) book|i('ve| have)? sent (your|the|a) (booking )?request|is (now )?booked for you)\b/i,
 ];
+// The same claims as English puts them
+BY_IT.push(
+  /\b(?:i(?:'ve| have|'ll| will| can| just)? (?:reserved|reserve)|i(?:'ll| will| can) (?:book|(?:make|place|send) (?:the |a |your )?(?:booking|reservation|request))|let me (?:book|reserve))\b/i,
+  /\b(?:consider it (?:booked|reserved)|(?:it(?:'s| is)|you(?:'re| are) all set,? it(?:'s| is)) (?:now )?(?:booked|reserved)(?: for you)?)\b/i,
+  /^\s*(?:done[,!.]?\s+)?(?:booked|reserved)\s*[.!]/i
+);
 // Putting a named hall "into the plan" for the user: the assistant can do no such thing
 BY_IT.push(
   /(^|[\s،.!])(و)?((رح|راح)\s+[أا]?(ضيف|ضفلك|ثبت|سجل)(لك)?|(ضفت|ثبتت|سجلت)(لك)?)\s+(ال)?(قاع[ةه]|صال[ةه])/,
