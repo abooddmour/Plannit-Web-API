@@ -218,8 +218,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
   const result = await router.complete(
     [{ role: "system", content: systemPrompt({ language, replyIn, now, details: known, bookings }) }, ...trimHistory(messages)],
     {
-      // Gemini writes far more natural Jordanian Arabic than the other free models; they back it up
-      prefer: replyIn === "ar" ? "gemini" : undefined,
+      // Groq answers first. AI_ARABIC_PROVIDER=gemini tries Gemini first for Arabic replies
+      prefer: replyIn === "ar" ? process.env.AI_ARABIC_PROVIDER || undefined : undefined,
       accept: (text) => {
         const output = parseModelOutput(text);
         if (!output) return false;
