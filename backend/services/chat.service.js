@@ -9,7 +9,7 @@ const { readGuests } = require("./ai/named");
 const { fold, spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
-const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
+const { namesUnshown, offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
 const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL } = require("./ai/facts");
@@ -444,7 +444,7 @@ async function reply(userId, { message, language, picks }) {
     // "Try again" above the cards that did come would be wrong
     else if (failed && suggestions.length && !empty) said = PLAN_INTRO[replyIn];
     // "Want to see a suggestion?" above the suggestion itself
-    else if (suggestions.some((g) => g.listings.length) && offersWhatIsShown(said)) {
+    else if (suggestions.some((g) => g.listings.length) && (offersWhatIsShown(said) || namesUnshown(said, suggestions, updates?.removeServices))) {
       said = suggestions.length > 1 ? PLAN_INTRO[replyIn] : SHOWN_BELOW[replyIn];
     }
   }

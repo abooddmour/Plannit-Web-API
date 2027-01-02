@@ -57,3 +57,13 @@ test("moving a request without the word date is caught, both ways", () => {
   for (const reply of ["تمام، أجلتها للخميس.", "ولا يهمك، عدلتها للخميس.", "قدمتلك الحجز يومين.", "Done, I made it Thursday.", "No problem, I pushed your booking back a week."]) assert.equal(claimsBooking(reply, pending), true, reply);
   for (const reply of ["عدلتها لـ ١٢٠ شخص.", "I've made it 120 guests.", "ما أجلتها للخميس."]) assert.equal(claimsBooking(reply, pending), false, reply);
 });
+
+test("a reply that names services the cards do not show is replaced", () => {
+  const { namesUnshown } = require("../services/ai/honest");
+  const plan = [{ category: "venues" }, { category: "photography" }, { category: "decor" }];
+  assert.equal(namesUnshown("رح تحتاج تقريباً: قاعة، كوشة، دي جي، ضيافة، وحلوى.", plan), true);
+  assert.equal(namesUnshown("You will need a hall, a DJ and catering.", plan), true);
+  assert.equal(namesUnshown("هاي القاعة والتصوير والديكور. بدك أضيف دي جي؟", plan), false);
+  assert.equal(namesUnshown("تمام، شلنا الدي جي.", plan, ["djs-music"]), false);
+  assert.equal(namesUnshown("شوف تحت، ورتبتلك قاعة وتصوير.", plan), false);
+});

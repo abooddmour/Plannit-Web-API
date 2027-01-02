@@ -1,12 +1,24 @@
 // What the server says itself when the model's words would not match what is on screen:
 // nothing shown yet, no hall big enough, or a plan above the budget.
 const { searchPublicListings } = require("../marketplace.service");
+const { readRequest } = require("./intent");
 
 // A reply that announces cards or a plan
 const ANNOUNCES = /start(?:ing|er) (?:set|lineup|list|plan|point)|first (?:suggestion|plan|set)|here(?:’|'|)s (?:a|an|some|the)\b|\b(?:below|lined up)\b|شوف(?:ي)? تحت|خطة أولية|اقتراح أولي|رتبت(?:لك)?|هاي (?:أول )?(?:اقتراح|مجموعة|قائمة)/i;
 // Offering to show what is already under the reply
 const OFFERS = /(?:تحب(?:ي|وا)?|بتحب(?:ي|وا)?|بدك(?:م)?|بدكو|حابب(?:ة|ين)?|جاهز|خليني|أقدر)[^.!؟?\n]*(?:تشوف|أشوف|نشوف|أطلع|نطلع|أعرض|نعرض|اعرض|أورجيك|نورجيك|تطلع على)[^.!؟?\n]*[؟?]|\b(?:would you like|do you want|want me|shall i|should i|can i|ready)\b[^.!?\n]*\b(?:see|show|pull up|view|look at)\b[^.!?\n]*\?/i;
 const offersWhatIsShown = (reply) => OFFERS.test(reply);
+
+// "you will need a hall, a DJ and sweets" above cards that show none of the last two
+const LEFT_OUT = /(شل|بدون|بلا |ما في|مش |removed|without|dropped|\bno\b|\bnot\b)/i;
+function namesUnshown(reply, groups, removed = []) {
+  const shown = new Set([...groups.map((g) => g.category), ...removed]);
+  // Questions and what was taken out are not claims about the cards
+  return reply
+    .split(/(?<=[.!?؟\n])/)
+    .filter((part) => !/[?؟]\s*$/.test(part) && !LEFT_OUT.test(part))
+    .some((part) => readRequest(part).services.some((slug) => !shown.has(slug)));
+}
 
 // Every business is in one city, so asking for it leads nowhere
 const ASKS_CITY = /(?:مدين[ةه]|بأي منطق[ةه])[^.!\n]*[?؟]|\b(?:which|what) city\b[^.!\n]*\?/i;
@@ -144,4 +156,4 @@ function planProblem(groups, details, language) {
   return lines.length ? lines.join("\n") : null;
 }
 
-module.exports = { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES };
+module.exports = { namesUnshown, offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES };
