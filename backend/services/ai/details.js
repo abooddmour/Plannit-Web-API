@@ -177,6 +177,9 @@ const anotherOccasion = (current, updates, message) =>
 // Tomorrow and the day after are certain, so they are recorded even when a model misses them
 function spokenDay(message) {
   const text = fold(message);
+  // Only when that ends the thought: "بعد اسبوعين من العيد" counts from something else
+  const weeks = /(^|\s)بعد (اسبوعين|اسبوع)(?=\s*(?:$|[.!،,؟?]))/.exec(text);
+  if (weeks) return { inDays: weeks[2] === "اسبوعين" ? 14 : 7 };
   if (/(^|\s)بعد (بكره|بكرا)(?![\u0621-\u064A])/.test(text)) return { inDays: 2 };
   return /(^|\s)(بكره|بكرا)(?![\u0621-\u064A])/.test(text) && !/(مش|مو) بكر/.test(text) ? { inDays: 1 } : null;
 }

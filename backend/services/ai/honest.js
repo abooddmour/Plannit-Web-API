@@ -3,7 +3,7 @@
 const { searchPublicListings } = require("../marketplace.service");
 
 // A reply that announces cards or a plan
-const ANNOUNCES = /start(?:ing|er) (?:set|lineup|list|plan|point)|first (?:suggestion|plan|set)|here(?:’|'|)s (?:a|an|some|the)\b|\b(?:below|lined up)\b|شوف(?:ي)? تحت|خطة أولية|اقتراح أولي|رتبت(?:لك)?|هاي (?:أول )?(?:اقتراح|مجموعة|قائمة)/i;
+const ANNOUNCES = /start(?:ing|er) (?:set|lineup|list|plan|point)|first (?:suggestion|plan|set)|here(?:’|'|)s (?:a|an|some|the)\b|\b(?:below|lined up)\b|شوف(?:ي)? تحت|خطة أولية|اقتراح أولي|رتبت(?:لك)?|هدول (?:خدمات|اهم|أهم)|هاي (?:أول )?(?:اقتراح|مجموعة|قائمة)/i;
 // Offering to show what is already under the reply
 const OFFERS = /(?:تحب(?:ي|وا)?|بتحب(?:ي|وا)?|بدك(?:م)?|بدكو|حابب(?:ة|ين)?|جاهز|خليني|أقدر)[^.!؟?\n]*(?:تشوف|أشوف|نشوف|أطلع|نطلع|أعرض|نعرض|اعرض|أورجيك|نورجيك|تطلع على)[^.!؟?\n]*[؟?]|\b(?:would you like|do you want|want me|shall i|should i|can i|ready)\b[^.!?\n]*\b(?:see|show|pull up|view|look at)\b[^.!?\n]*\?/i;
 const offersWhatIsShown = (reply) => OFFERS.test(reply);
