@@ -79,9 +79,19 @@ function readEvent(message) {
 
 // "لا خطوبة", "بطلنا، بدنا عرس": the same event corrected, so its services stay
 const CHANGED_MIND = /(^|[\s،,.])(لا|مش|قصدي|غلط|بطلنا|بطلت|بل|عفوا|غيرنا|غيرت)(?=$|[\s،,.])|\b(no|not|sorry|actually|meant|instead|changed)\b/;
+const OCCASION_SAID = {
+  wedding: /عرس|زفاف|\bwedding\b/, engagement: /خطوب|خطبه|\bengagement\b|\bengaged\b/, graduation: /تخرج|\bgraduat/,
+  birthday: /عيد ميلاد|\bbirthday\b/, jaha: /جاهه|\bjaha\b/, henna: /حنا(?![\u0621-\u064A])|حناء|\bhenna\b/, katb_kitab: /كتب (?:ال)?كتاب|\bkatb\b/,
+};
+// A baby party goes by either name
+OCCASION_SAID.baby_shower = OCCASION_SAID.newborn = /مولود|\bnewborn\b|\bbaby\b/;
+// "وكمان حنا" adds a night to the same plan
+const ADDS = /كمان|برضو|برضه|\b(?:also|too|as well)\b/;
 /** Another occasion, named outright: not a correction of the one in hand. */
-const newOccasion = (message, before, after) =>
-  Boolean(before && after && before !== after && readEvent(message) === after && !CHANGED_MIND.test(fold(message)));
+function newOccasion(message, before, after) {
+  const text = fold(message).toLowerCase();
+  return Boolean(before && before !== after && OCCASION_SAID[after]?.test(text) && !OCCASION_SAID[before]?.test(text) && !CHANGED_MIND.test(text) && !ADDS.test(text));
+}
 
 // "What happened with my booking?": the user's own requests, asked about rather than changed
 const MY_REQUESTS = new RegExp(`${ar("حجزي|حجوزاتي|حجوزاتنا|طلبي|طلباتي|طلب الحجز|طلبات الحجز")}|${en("my (?:bookings?|booking requests?|requests?|reservations?)")}`);

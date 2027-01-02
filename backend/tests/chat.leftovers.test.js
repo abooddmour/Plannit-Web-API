@@ -29,6 +29,10 @@ test("whether a cake is enough is answered by the server, not guessed", () => {
 test("another occasion, named by the customer, starts its own services", () => {
   assert.equal(newOccasion("بدنا خطوبة ١٠٠ شخص بميزانية ١٥٠٠", "baby-shower", "engagement"), true);
   assert.equal(newOccasion("i want a wedding for 200", "birthday", "wedding"), true);
+  assert.equal(newOccasion("عيد ميلاد ابني بدي اعمله ٢٠ ولد", "wedding", "birthday"), true);
+  assert.equal(newOccasion("مرتي ولدت وبدنا حفلة مولود", "wedding", "baby_shower"), true);
+  assert.equal(newOccasion("وكمان بدنا حنا", "wedding", "henna"), false);
+  assert.equal(newOccasion("بعد العرس بدنا عيد ميلاد", "wedding", "birthday"), false);
   for (const message of ["لا خطوبة", "قصدي بدنا خطوبة مش عرس", "بطلنا، بدنا عرس", "sorry i meant an engagement", "we changed our mind, we want a wedding"]) assert.equal(newOccasion(message, "birthday", "engagement"), false, message);
   assert.equal(newOccasion("بدنا خطوبة", "engagement", "engagement"), false);
   assert.equal(newOccasion("بدنا خطوبة", undefined, "engagement"), false);
