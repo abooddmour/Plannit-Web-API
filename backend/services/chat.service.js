@@ -12,7 +12,7 @@ const { introFor, asksCheaper } = require("./ai/named");
 const { namesUnshown, offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
-const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL } = require("./ai/facts");
+const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL, asksCapacity } = require("./ai/facts");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -263,7 +263,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
         }
         readBareNumber(messages.at(-1).content, known, updates);
         readFixedNumber(messages.at(-1).content, messages.slice(0, -1), updates);
-        readHeadCount(messages.at(-1).content, updates);
+        const headCount = readHeadCount(messages.at(-1).content, updates);
+        if (asksCapacity(messages.at(-1).content)) delete updates.guests;
         const day = !updates.date && spokenDay(messages.at(-1).content);
         if (day) updates.date = day;
         // "just the hall and a cake": everything else leaves the plan
@@ -290,6 +291,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
         // A run of English in an Arabic conversation is the model's own notes
         if (isArabic(messages.at(-1).content) && /(?:\b[a-z]{2,}\b[\s,.?'()-]+){5,}/i.test(reply)) return false;
         if (deniesWhatExists(reply)) return false;
+        // "٢٥ شب" answered as the 25th of February
+        if (headCount && /شباط|february/i.test(reply)) return false;
         // "3000 ضيف" when 3000 is the money
         if (details.budget && details.budget !== details.guests && new RegExp(`(?<![0-9])${details.budget}\\s*(?:ضيف|معزوم|معازيم|شخص|guests|people)`).test(reply)) return false;
         if (claimsBooking(reply, bookings)) {

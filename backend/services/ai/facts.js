@@ -47,7 +47,7 @@ const PRICES_APPROXIMATE = {
   en: "No, they are not certain. Most prices on the site are estimates and are marked \"approx.\", so confirm with the business before relying on one.",
 };
 
-const ANSWERED = /(انرفض|انقبل|رفضوا|رفضو|قبلوا|قبلو|وافقوا|وافقو|(?:الحجز|حجزي|الطلب|طلبي) (?:تاكد|مؤكد|موكد|مقبول|مرفوض))|\b(?:was|is|has) (?:it|my \w+) (?:been )?(?:accepted|rejected|declined|confirmed)\b|\bdid they (?:accept|reject|decline|confirm)\b/;
+const ANSWERED = /(انلغي|اتلغي|\bis (?:it|my \w+) cancell?ed\b|انرفض|انقبل|رفضوا|رفضو|قبلوا|قبلو|وافقوا|وافقو|(?:الحجز|حجزي|الطلب|طلبي) (?:تاكد|مؤكد|موكد|مقبول|مرفوض))|\b(?:was|is|has) (?:it|my \w+) (?:been )?(?:accepted|rejected|declined|confirmed)\b|\bdid they (?:accept|reject|decline|confirm)\b/;
 const asksAnswered = (message) => message.length <= 60 && ANSWERED.test(fold(message).toLowerCase());
 
 /** Catering is per person, so the cards differ: say the range instead of leaving it to a model. */
@@ -164,9 +164,10 @@ const NOT_BY_DISTANCE = {
 function readHeadCount(message, updates) {
   const text = digits(fold(message)).trim();
   const found = /^(\d{1,4}) ?(?:شب|شباب|بنت|بنات|صبيه|صبايا|ولد|اولاد|زلمه|وحده|نفر|واحد|شخص|موظف|معزوم)[.!]*$/.exec(text);
-  if (!found || Number(found[1]) < 1) return;
+  if (!found || Number(found[1]) < 1) return false;
   updates.guests = Number(found[1]);
   delete updates.date;
+  return true;
 }
 
 // "الغيه" alone: about the request on file, and nothing to cancel without one
@@ -176,8 +177,12 @@ const NOTHING_TO_CANCEL = {
   en: "You have no open booking request to cancel. If you mean a service in the plan, name it and I will remove it.",
 };
 
+// "بتوسع ٩٠٠؟" asks about a hall; it does not say how many are coming
+const CAPACITY = /(?:بتوسع|بتساع|بتكفي|بتساعي?) |\bcan (?:it|the hall|this hall) (?:fit|hold|take)\b/;
+const asksCapacity = (message) => /[?؟]\s*$/.test(message) && !/بدي|بدنا|\b(?:need|want)\b/i.test(message) && CAPACITY.test(fold(message).toLowerCase());
+
 module.exports = {
-  readHeadCount, asksCancelIt, NOTHING_TO_CANCEL,
+  asksCapacity, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL,
   asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER,
   asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE,
   impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal,
