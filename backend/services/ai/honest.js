@@ -104,9 +104,14 @@ function totalAnswer(groups, details, language) {
 }
 
 /** "Anything cheaper?": the plan under the reply is the lowest priced one. */
-function cheapestAnswer(groups, language) {
+function cheapestAnswer(groups, language, budget) {
   const total = groups.reduce((sum, g) => sum + (g.listings[0]?.cost || 0), 0);
   if (!total) return null;
+  if (budget && total > budget) {
+    return language === "ar"
+      ? `هاي أوفر خطة بلاقيها لهالخدمات: مجموعها ${total} دينار، يعني فوق ميزانيتك بـ ${total - budget}. شيل خدمة أو زيد الميزانية.`
+      : `This is the lowest priced plan I can find for these services: ${total} JOD, ${total - budget} over your budget. Drop a service or raise the budget.`;
+  }
   return language === "ar"
     ? `هاي أوفر خطة بلاقيها لهالخدمات: مجموعها ${total} دينار. إذا بدك أقل كمان، شيل خدمة.`
     : `This is the lowest priced plan I can find for these services: ${total} JOD. To go lower, drop a service.`;

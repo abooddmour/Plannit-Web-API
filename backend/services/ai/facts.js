@@ -90,7 +90,96 @@ const NO_ENTERTAINERS = {
   en: "There are no clowns or magicians on the site. There are DJs and bands, and event planners you can ask.",
 };
 
+// Opening hours, parking, cooling, outside food, separate halls: the listings do not record them
+const VENUE_RULES = /(?:من|لاي) (?:اي )?ساعه|اي ساعه (?:بتسكر|بتفتح|بيسكر|بيفتح)|(?:بتسكر|بتفتح|بيسكرو?ا?) .{0,15}ساعه|موقف (?:ل)?(?:ال)?سيارات|(?:في|فيها|عندهم|عندكم) (?:موقف|مواقف|مصف)|تكييف|مكيف|(?:اكل|حلو|اشي) من برا|مختلط|منفصله? ولا|ولا منفصل|\b(?:what time|when)\b.{0,30}\b(?:close|open)s?\b|\b(?:opening|closing) (?:hours|time)\b|\bparking\b|\bair.?condition|\bown food\b|\boutside (?:food|catering)\b|\bmen and women\b|\bsegregat|\bmixed or separate\b/;
+const asksVenueRules = (message) => {
+  const text = fold(message).toLowerCase();
+  return message.length <= 70 && !/[0-9]/.test(digits(text)) && /[?؟]/.test(message) && VENUE_RULES.test(text);
+};
+const VENUE_RULES_ANSWER = {
+  ar: "هاي الشغلات بتختلف من قاعة لقاعة وأغلبها مش مسجّل عندنا. اقرأ وصف القاعة بصفحتها، واسألهم على رقمهم قبل ما تحجز.",
+  en: "That differs from hall to hall and mostly is not recorded here. Read the hall's description on its page and ask them on their number before you book.",
+};
+
+const PAYMENT = /فاتوره|فواتير|(?:الدفع|ادفع|بدفع|تدفع|ندفع|احول|نحول|تحويل).{0,25}(?:بطاقه|فيزا|اونلاين|الكتروني|من خلالكم|عن طريقكم|بالتقسيط|كليك)|(?:احول|نحول|تحويل) (?:ال)?مبلغ|\binvoices?\b|\b(?:pay|payment)\b.{0,25}\b(?:card|online|visa|paypal|through you)\b/;
+const asksPayment = (message) => message.length <= 90 && PAYMENT.test(fold(message).toLowerCase());
+const PAYMENT_ANSWER = {
+  ar: "ما في دفع ولا تحويل على الموقع، وما بنطلّع فواتير. الموقع بيبعت طلب الحجز بس، والدفع والفاتورة بتتفق عليهم مع المحل مباشرة.",
+  en: "There is no payment on the site and it does not issue invoices. It only sends the booking request; arrange payment and any invoice with the business.",
+};
+
+const asksCommission = (message) => /عموله|\bcommission\b/.test(fold(message).toLowerCase());
+const COMMISSION_ANSWER = {
+  ar: "ما في دفع عبر الموقع، وما عندي معلومة عن عمولة على المزود. الزبون بيتفق معك وبيدفعلك مباشرة.",
+  en: "No money goes through the site, and I have no information about a commission for providers. Customers agree and pay with you directly.",
+};
+
+const FUNERAL = /(?:^|[^\u0621-\u064A])[وف]?(?:ال|لل|ل|بال)?(?:عزا|عزاء|تعزيه)(?![\u0621-\u064A])|\bfunerals?\b|\bcondolences?\b|\bwake for\b/;
+const asksFuneral = (message) => FUNERAL.test(fold(message).toLowerCase());
+const NO_FUNERALS = {
+  ar: "الله يرحمه وعظم الله أجركم. بلانيت معمول لمناسبات الفرح وما في عنا خدمات عزا. إذا بدكم أكل للمعزّين، اسألوا المطاعم اللي بقسم الضيافة على أرقامهم.",
+  en: "I am sorry for your loss. PLANNIT is made for celebrations and has no funeral services. For food for your guests, you can ask the restaurants under catering.",
+};
+
+// Dinars per unit on 2 January 2027: the dollar is pegged, the euro moves
+const RATES = [
+  ["EUR", 0.75, "(?:يورو|euros?\\b|eur\\b|€)"],
+  ["USD", 0.709, "(?:دولار\\w*|dollars?\\b|usd\\b|\\$)"],
+];
+function foreignBudget(message) {
+  const text = digits(fold(message)).toLowerCase().replace(/(\d),(?=\d{3})/g, "$1");
+  for (const [code, rate, unit] of RATES) {
+    const found = new RegExp(`([0-9]{2,7})\\s*${unit}|${unit}\\s*([0-9]{2,7})`).exec(text);
+    const amount = Number(found?.[1] || found?.[2]);
+    if (amount) return { amount, code, jod: Math.round((amount * rate) / 10) * 10 };
+  }
+  return null;
+}
+const converted = ({ amount, code, jod }, language) =>
+  language === "ar"
+    ? `${amount} ${code === "EUR" ? "يورو" : "دولار"} يعني تقريباً ${jod} دينار${code === "EUR" ? " بسعر اليوم، وسعر اليورو بتغير" : ""}.`
+    : `${amount} ${code} is about ${jod} JOD${code === "EUR" ? " at a recent rate; the euro moves, so check it" : ""}.`;
+
+const RECALL = /(?:حاكيلك|حكيتلك|حكيت لك|قلتلك|قلت لك|حكيتلكم)|\bdid i (?:say|tell)\b|\bwhat(?:'s| is| was) my budget\b/;
+function recall(message, known, language) {
+  const text = digits(fold(message)).toLowerCase();
+  if (!RECALL.test(text) || /[0-9]/.test(text) || !/[?؟]|قديش|كم|شو|what|how many/.test(text)) return null;
+  const ar = language === "ar";
+  const parts = [
+    known.guests && (ar ? `${known.guests} معزوم` : `${known.guests} guests`),
+    known.budget && (ar ? `ميزانيتك ${known.budget} دينار` : `a budget of ${known.budget} JOD`),
+  ].filter(Boolean);
+  if (!parts.length) return ar ? "لسا ما حكيتلي عدد المعازيم ولا الميزانية." : "You have not told me the guests or the budget yet.";
+  return ar ? `حكيتلي ${parts.join("، و")}.` : `You told me ${parts.join(" and ")}.`;
+}
+
+// "near such a roundabout": nothing is sorted by distance, so the reply must not say it is
+const asksNear = (message) => /(?:^|\s)(?:[بع]?دوار|[بع]?شارع|قريبه? (?:من|على|ع)|جنب)\s|\bnear\b|\bclose to\b/.test(fold(message).toLowerCase());
+const NOT_BY_DISTANCE = {
+  ar: "ما بقدر أرتّب حسب القرب. العنوان مكتوب على كل إعلان، فشوفه قبل ما تختار.",
+  en: "I can't sort by distance. Each listing shows its address, so check it before you choose.",
+};
+
+// "٢٥ شب" counts people: a model has read it as the 25th of شباط
+function readHeadCount(message, updates) {
+  const text = digits(fold(message)).trim();
+  const found = /^(\d{1,4}) ?(?:شب|شباب|بنت|بنات|صبيه|صبايا|ولد|اولاد|زلمه|وحده|نفر|واحد|شخص|موظف|معزوم)[.!]*$/.exec(text);
+  if (!found || Number(found[1]) < 1) return;
+  updates.guests = Number(found[1]);
+  delete updates.date;
+}
+
+// "الغيه" alone: about the request on file, and nothing to cancel without one
+const asksCancelIt = (message) => /^(?:(?:طيب|يلا|لا|خلص)[\s,،]+)*(?:الغيه|الغيها|الغي|كنسله|كنسلها|كنسل|cancel it|cancel that)\s*[.!؟?]*$/.test(fold(message).toLowerCase().trim());
+const NOTHING_TO_CANCEL = {
+  ar: "ما عندك طلب حجز قائم ألغيه. إذا قصدك خدمة بالخطة، احكيلي اسمها وبشيلها.",
+  en: "You have no open booking request to cancel. If you mean a service in the plan, name it and I will remove it.",
+};
+
 module.exports = {
+  readHeadCount, asksCancelIt, NOTHING_TO_CANCEL,
+  asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER,
+  asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE,
   impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal,
   asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS,
 };

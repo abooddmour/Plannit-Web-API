@@ -18,6 +18,13 @@ BY_IT.push(
   /(^|[\s،.!])(و)?((رح|راح)\s+[أا]?(ضيف|ضفلك|ثبت|سجل)(لك)?|(ضفت|ثبتت|سجلت)(لك)?)\s+(ال)?(قاع[ةه]|صال[ةه])/,
   /\bi('ll| will|'ve| have)? add(ed)? [^.!?]*\bhall\b[^.!?]*\bplan\b/i
 );
+// Promising to edit a request or to chase the business: the chat can do neither
+BY_IT.push(
+  /(^|[\s،.!])(و)?((أنا|انا|رح)\s+)?(أحدّ?ث|احدّ?ث|بحدّ?ث)(ه|ها)?(\s+(لك|الك|إلك)|لك)/,
+  /(^|[\s،.!])(و)?((رح\s+)(أ|ا)تواصل مع(هم|اهم|ه)|بساوي مع(اهم|هم))/
+);
+// "لغيته": the chat cancels nothing
+BY_IT.push(/(^|[\s،.!])(و)?(لغيته|لغيتها|ألغيته|ألغيتها|الغيته|الغيتها|كنسلته|كنسلتها|لغيتلك)/, /\bi(?:'ve| have)? cancell?ed (?:it|that)\b/i);
 // Said of a booking: true only when the provider has accepted one
 const CONFIRMED = [
   /(^|[\s،.!])(و)?(تم(ت)?\s+(ال)?(حجز|تأكيد)|حجزك\s+(مؤكد|تأكد))/,
@@ -47,6 +54,7 @@ const MOVED = [
 ];
 // True only once the user has cancelled one
 const CANCELLED = [
+  /(^|[\s،.!])(و)?(تم(ت)?\s+(ال)?(إلغاء|الغاء)(ه)?)(?![\u0621-\u064A])/,
   /(^|[\s،.!])(و)?(تم(ت)?\s+(إلغاء|الغاء|تعديل|تغيير|تأجيل)\s+(ال)?(حجز|طلب|موعد)|(حجزك|طلبك)\s+(انلغى|الغي|ملغي))/,
   /\b(?:booking|reservation|request) (?:has been |was |is now |is )(?:cancell?ed|changed|updated|moved|rescheduled)\b/i,
 ];

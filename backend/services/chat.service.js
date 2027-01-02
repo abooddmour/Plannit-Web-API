@@ -6,13 +6,13 @@ const { trimHistory, systemPrompt, MAX_MESSAGES } = require("./ai/prompt");
 const { inventsPrice } = require("./ai/priceGuard");
 const { claimsBooking, deniesWhatExists } = require("./ai/bookingGuard");
 const { readGuests } = require("./ai/named");
-const { spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
+const { fold, spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic, languageOf, spokenLanguage, SERVICES, STARTER_SERVICES } = require("./ai/details");
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
-const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS } = require("./ai/facts");
+const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL } = require("./ai/facts");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -34,7 +34,6 @@ const PLAN_INTRO = {
 };
 
 // The user's own requests, written by the server with the business named
-const STATUS_INTRO = { ar: "هاي آخر طلبات الحجز تبعتك، والتفاصيل في «حجوزاتي».", en: "Here are your latest booking requests; details are in My bookings." };
 const NO_REQUESTS = { ar: "ما عندك طلبات حجز لسا. لما تطلعلك الخدمة اكبس «احجز».", en: "You have no booking requests yet. Press Book on a service when it shows." };
 const STATUS = {
   PENDING: { ar: "بانتظار الرد", en: "waiting for a reply" },
@@ -42,6 +41,12 @@ const STATUS = {
   DECLINED: { ar: "مرفوض", en: "declined" },
   CANCELLED: { ar: "ملغى", en: "cancelled" },
 };
+
+// How the newest request stands, without naming the business
+const latest = (b, language) =>
+  language === "ar"
+    ? `آخر طلب إلك (بتاريخ ${b.date}): ${STATUS[b.status].ar}. التفاصيل في «حجوزاتي».`
+    : `Your latest request (for ${b.date}) is ${STATUS[b.status].en}. Details are in My bookings.`;
 
 // The names go in a note under the reply, not in the reply: the model reads replies, not notes
 function statusGroups(bookings, language) {
@@ -258,6 +263,7 @@ async function answer(messages, language, known, bookings, picked = {}) {
         }
         readBareNumber(messages.at(-1).content, known, updates);
         readFixedNumber(messages.at(-1).content, messages.slice(0, -1), updates);
+        readHeadCount(messages.at(-1).content, updates);
         const day = !updates.date && spokenDay(messages.at(-1).content);
         if (day) updates.date = day;
         // "just the hall and a cake": everything else leaves the plan
@@ -265,6 +271,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
           updates.addServices = request.services;
           updates.removeServices = SERVICES.filter((slug) => !request.services.includes(slug));
         }
+        const foreign = foreignBudget(messages.at(-1).content);
+        if (foreign) updates.budget = foreign.jod;
         Object.assign(updates, picked); // what was tapped wins over what the model read
         const occasion = !known.eventType && !("eventType" in updates) && readEvent(messages.at(-1).content);
         if (occasion) updates.eventType = occasion;
@@ -282,6 +290,8 @@ async function answer(messages, language, known, bookings, picked = {}) {
         // A run of English in an Arabic conversation is the model's own notes
         if (isArabic(messages.at(-1).content) && /(?:\b[a-z]{2,}\b[\s,.?'()-]+){5,}/i.test(reply)) return false;
         if (deniesWhatExists(reply)) return false;
+        // "3000 ضيف" when 3000 is the money
+        if (details.budget && details.budget !== details.guests && new RegExp(`(?<![0-9])${details.budget}\\s*(?:ضيف|معزوم|معازيم|شخص|guests|people)`).test(reply)) return false;
         if (claimsBooking(reply, bookings)) {
           claimed = true;
           return false;
@@ -302,8 +312,14 @@ async function answer(messages, language, known, bookings, picked = {}) {
 }
 
 // Questions with one true answer, whatever was said before
-async function plainAnswer(message, lang) {
+async function plainAnswer(message, lang, known) {
+  const alone = !readRequest(message).services.length;
   const said =
+    (asksFuneral(message) && NO_FUNERALS[lang]) ||
+    recall(message, known, lang) ||
+    (asksCommission(message) && COMMISSION_ANSWER[lang]) ||
+    (asksPayment(message) && alone && PAYMENT_ANSWER[lang]) ||
+    (asksVenueRules(message) && VENUE_RULES_ANSWER[lang]) ||
     (asksPriceGuarantee(message) && PRICES_APPROXIMATE[lang]) ||
     (asksDeposit(message) && DEPOSIT_TERMS[lang]) ||
     (halfPerson(message) && WHOLE_PEOPLE[lang]) ||
@@ -333,14 +349,16 @@ async function reply(userId, { message, language, picks }) {
   // Said by the server alone: a model has claimed a change, a date or a certainty here
   const lang = languageOf(message, language);
   const wrongDate = !picks && impossibleDate(message);
-  const change = !picks && (asksToChange(message) || (onFile && asksNewDate(message)));
+  const change = !picks && (asksToChange(message) || (onFile && (asksNewDate(message) || asksCancelIt(message))));
   const fixed = change
     ? { said: CHANGE_BOOKING[lang], suggestions: statusGroups(bookings, lang) }
     : wrongDate
       ? { said: BAD_DATE[wrongDate][lang], suggestions: [] }
+      : !picks && !onFile && asksCancelIt(message)
+        ? { said: NOTHING_TO_CANCEL[lang], suggestions: statusGroups(bookings, lang) }
       : !picks && bookings.length && asksAnswered(message)
-        ? { said: STATUS_INTRO[lang], suggestions: statusGroups(bookings, lang) }
-        : picks ? null : await plainAnswer(message, lang);
+        ? { said: latest(bookings[0], lang), suggestions: statusGroups(bookings, lang) }
+        : picks ? null : await plainAnswer(message, lang, known);
   if (fixed) {
     const now = Date.now();
     await prisma.chatMessage.createMany({
@@ -358,13 +376,14 @@ async function reply(userId, { message, language, picks }) {
     if (status) {
       const lang = languageOf(message, language);
       const suggestions = statusGroups(bookings, lang);
-      return { reply: (suggestions.length ? STATUS_INTRO : NO_REQUESTS)[lang], mode: "live", details: known, suggestions };
+      return { reply: suggestions.length ? latest(bookings[0], lang) : NO_REQUESTS[lang], mode: "live", details: known, suggestions };
     }
     // The listings asked for do not depend on a model
     const request = readRequest(message);
     const wanted = picks ? picked : request.services.length ? { addServices: request.services } : {};
     // Numbers and the occasion said plainly are kept even when no model could read them
-    const facts = picks ? {} : plainFacts(message);
+    const foreign = foreignBudget(message);
+    const facts = picks ? {} : { ...plainFacts(message), ...(foreign && { budget: foreign.jod }) };
     const details = applyUpdates(known, { ...facts, ...wanted }, new Date(), message);
     const starter = starterFor(wanted, details, Boolean(picks));
     if (starter) details.services = starter;
@@ -400,9 +419,9 @@ async function reply(userId, { message, language, picks }) {
   // A tapped plan, or a model that recites the list again, gets the short line
   const recited = picks || text.length > 220 || /\n\s*[-•*\d]/.test(text);
   const planned = !named && suggestions.length > 2 && !empty && recited ? PLAN_INTRO[replyIn] : written;
-  let said = status ? (bookings.length ? STATUS_INTRO : NO_REQUESTS)[replyIn] : planned;
+  let said = status ? (bookings.length ? latest(bookings[0], replyIn) : NO_REQUESTS[replyIn]) : planned;
   const summed = total && !named && totalAnswer(suggestions, details, replyIn);
-  const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn);
+  const lowest = cheapest && !named && suggestions.length > 1 && cheapestAnswer(suggestions, replyIn, details.budget);
   // The cards changed: the model tends to send people elsewhere instead of pointing at them
   if (others && !named && !empty && suggestions.length) said = replyIn === "ar" ? "هاي خيارات تانية تحت." : "Here are some other options below.";
   const howToBook = replyIn === "ar" && !named && !status && !readRequest(message).services.length && suggestions.length > 0 && !empty && asksToBook(message);
@@ -429,6 +448,10 @@ async function reply(userId, { message, language, picks }) {
       said = suggestions.length > 1 ? PLAN_INTRO[replyIn] : SHOWN_BELOW[replyIn];
     }
   }
+  // Money given in another currency: the conversion is the server's, never the model's
+  const foreign = !status && foreignBudget(message);
+  if (foreign) said = `${converted(foreign, replyIn)}\n${suggestions.length && !empty ? PLAN_INTRO[replyIn] : await nothingShown({ reply: "", message, updates: updates || {}, details, language: replyIn, failed: true })}`;
+  else if (!status && !named && suggestions.length && !empty && asksNear(message)) said = NOT_BY_DISTANCE[replyIn];
   // A first plan that just appeared is said, not only shown
   if (replyIn === "ar" && starter && !named && suggestions.length && !empty && !/تحت|خطه|خطة|اقتراح/.test(said)) {
     said = `${said}\nوهاي خطة أولية تحت، بدّل فيها اللي بدك ياه.`;
