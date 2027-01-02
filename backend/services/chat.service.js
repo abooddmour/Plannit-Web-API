@@ -12,6 +12,7 @@ const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
+const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal } = require("./ai/facts");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -313,18 +314,28 @@ async function reply(userId, { message, language, picks }) {
   const known = picks ? applyUpdates(saved, picked) : saved;
   // With a request on file, "move the date to Thursday" is about that request too
   const onFile = bookings.some((b) => b.status === "PENDING" || b.status === "ACCEPTED");
-  if (!picks && (asksToChange(message) || (onFile && asksNewDate(message)))) {
-    const lang = languageOf(message, language);
-    const said = CHANGE_BOOKING[lang];
-    const suggestions = statusGroups(bookings, lang);
+  // Said by the server alone: a model has claimed a change, a date or a certainty here
+  const lang = languageOf(message, language);
+  const wrongDate = !picks && impossibleDate(message);
+  const change = !picks && (asksToChange(message) || (onFile && asksNewDate(message)));
+  const fixed = change
+    ? { said: CHANGE_BOOKING[lang], suggestions: statusGroups(bookings, lang) }
+    : wrongDate
+      ? { said: BAD_DATE[wrongDate][lang], suggestions: [] }
+      : !picks && bookings.length && asksAnswered(message)
+        ? { said: STATUS_INTRO[lang], suggestions: statusGroups(bookings, lang) }
+        : !picks && asksPriceGuarantee(message)
+          ? { said: PRICES_APPROXIMATE[lang], suggestions: [] }
+          : null;
+  if (fixed) {
     const now = Date.now();
     await prisma.chatMessage.createMany({
       data: [
         { userId, role: "USER", content: message, createdAt: new Date(now) },
-        { userId, role: "ASSISTANT", content: said, suggestions, createdAt: new Date(now + 1) },
+        { userId, role: "ASSISTANT", content: fixed.said, suggestions: fixed.suggestions, createdAt: new Date(now + 1) },
       ],
     });
-    return { reply: said, mode: "live", details: known, suggestions };
+    return { reply: fixed.said, mode: "live", details: known, suggestions: fixed.suggestions };
   }
   const result = await answer([...earlier, { role: "user", content: message }], language, known, bookings, picked);
   const status = !picks && !readRequest(message).services.length && asksStatus(message);
@@ -386,6 +397,7 @@ async function reply(userId, { message, language, picks }) {
   if (howToBook) said = HOW_TO_BOOK;
   else if (onlyDropped) said = removedLine(updates.removeServices.map((slug) => SERVICE_NAMES[slug]));
   else if (summed || lowest) said = summed || lowest;
+  else if (!status && !named && asksTotal(message) && cateringTotal(suggestions, details, replyIn)) said = cateringTotal(suggestions, details, replyIn);
   else if (asksTotal(message) && !details.eventType && !details.services?.length) {
     said = replyIn === "ar" ? "لسا ما في خطة أجمعها. شو المناسبة؟" : "There is no plan to add up yet. What is the occasion?";
   }
