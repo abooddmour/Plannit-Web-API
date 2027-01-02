@@ -1,6 +1,7 @@
 // What the server answers itself because models get it wrong: impossible dates,
 // whether prices are certain, how a request was answered, and catering totals.
 const { fold } = require("./details");
+const { readRequest } = require("./intent");
 
 const digits = (text) => text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) % 16));
 
@@ -60,4 +61,36 @@ function cateringTotal(groups, details, language) {
     : `For ${details.guests} guests catering comes to about ${low} to ${high} JOD, depending on the restaurant.`;
 }
 
-module.exports = { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal };
+const DEPOSIT = /عربون|استرداد|بيرجع(?:وا|و)?(?:لي|لنا)? (?:المصاري|الفلوس|مصرياتي)|(?:سياسه|شروط) (?:ال)?(?:الغاء|استرجاع)|\b(?:deposit|refund\w*|cancellation (?:policy|fee|terms))\b/;
+const asksDeposit = (message) => DEPOSIT.test(fold(message).toLowerCase());
+const DEPOSIT_TERMS = {
+  ar: "ما في دفع ولا عربون على الموقع. طلبك بتقدر تلغيه من «حجوزاتي» وهو معلّق أو مقبول. أما العربون واسترجاعه فبينك وبين المحل، اسأله قبل ما تدفع إشي.",
+  en: "There is no payment or deposit on the site. You can cancel a pending or accepted request in My bookings. Deposits and refunds are between you and the business, so ask before you pay anything.",
+};
+
+const HALF = /(?:نص|نصف) (?:شخص|زلمه|واحد|معزوم)|(?:معازيم|معزوم|عدد)\S*(?: \S+)? سالب|\bhalf (?:a )?(?:person|guest)\b|\bnegative\b.{0,15}\b(?:guests?|people)\b/;
+const halfPerson = (message) => HALF.test(fold(message).toLowerCase());
+const WHOLE_PEOPLE = {
+  ar: "عدد المعازيم لازم يكون رقم صحيح، واحد أو أكتر. قديش العدد؟",
+  en: "The number of guests has to be a whole number, one or more. How many are coming?",
+};
+
+const NO_MONEY = /(?:صفر) (?:دينار|ليره)|(?:ميزانيتي|ميزانيتنا|الميزانيه|معي|معنا) (?:صفر|0)(?![0-9])|ما (?:معي|معنا) (?:ولا|اي) (?:قرش|دينار|ليره|شي|اشي|مصاري)|(?:^|[^0-9.])0 ?(?:دينار|jod|jd|dinars?)\b|\b(?:zero|no) (?:budget|money)\b/;
+const noMoney = (message) => NO_MONEY.test(digits(fold(message)).toLowerCase());
+const nothingFree = (lowest, language) =>
+  language === "ar"
+    ? `ما في خدمة مجانية على الموقع. أرخص إشي بيبدأ من حوالي ${lowest} دينار. قديش ممكن ترصد؟`
+    : `Nothing on the site is free. The cheapest services start at about ${lowest} JOD. How much can you set aside?`;
+
+const ENTERTAINER = /مهرج|بهلوان|ساحر|\b(?:clown|magician)s?\b/;
+// Only when that is all the message asks for: anything else in it still needs an answer
+const asksEntertainer = (message) => ENTERTAINER.test(fold(message).toLowerCase()) && !readRequest(message).services.length;
+const NO_ENTERTAINERS = {
+  ar: "ما في مهرجين ولا سحرة على الموقع. الموجود دي جي وفرق، ومنظمين حفلات ممكن تسألهم.",
+  en: "There are no clowns or magicians on the site. There are DJs and bands, and event planners you can ask.",
+};
+
+module.exports = {
+  impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal,
+  asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS,
+};

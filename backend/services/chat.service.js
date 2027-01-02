@@ -12,7 +12,7 @@ const { introFor, asksCheaper } = require("./ai/named");
 const { offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
 const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
-const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal } = require("./ai/facts");
+const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS } = require("./ai/facts");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -301,6 +301,22 @@ async function answer(messages, language, known, bookings, picked = {}) {
   return { details: known, ...rejected, reply: fallback[replyIn], failed: fallback === TRY_AGAIN };
 }
 
+// Questions with one true answer, whatever was said before
+async function plainAnswer(message, lang) {
+  const said =
+    (asksPriceGuarantee(message) && PRICES_APPROXIMATE[lang]) ||
+    (asksDeposit(message) && DEPOSIT_TERMS[lang]) ||
+    (halfPerson(message) && WHOLE_PEOPLE[lang]) ||
+    (asksEntertainer(message) && NO_ENTERTAINERS[lang]) ||
+    (noMoney(message) && nothingFree(await lowestPrice(), lang));
+  return said ? { said, suggestions: [] } : null;
+}
+
+async function lowestPrice() {
+  const { _min } = await prisma.listing.aggregate({ where: { ...PUBLIC_LISTING_WHERE, pricingType: { not: "PER_PERSON" } }, _min: { priceAmount: true } });
+  return Number(_min.priceAmount || 0);
+}
+
 async function reply(userId, { message, language, picks }) {
   const picked = fromPicks(picks);
   const [earlier, saved, bookings] = await Promise.all([
@@ -324,9 +340,7 @@ async function reply(userId, { message, language, picks }) {
       ? { said: BAD_DATE[wrongDate][lang], suggestions: [] }
       : !picks && bookings.length && asksAnswered(message)
         ? { said: STATUS_INTRO[lang], suggestions: statusGroups(bookings, lang) }
-        : !picks && asksPriceGuarantee(message)
-          ? { said: PRICES_APPROXIMATE[lang], suggestions: [] }
-          : null;
+        : picks ? null : await plainAnswer(message, lang);
   if (fixed) {
     const now = Date.now();
     await prisma.chatMessage.createMany({
