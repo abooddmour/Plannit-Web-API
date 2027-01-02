@@ -49,3 +49,11 @@ test("moving a request's date is never claimed, and the site is not denied", () 
   for (const reply of ["ما عنا سيارات", "We don't have transportation.", "ما في أرقام تليفونات"]) assert.equal(deniesWhatExists(reply), true, reply);
   assert.equal(deniesWhatExists("ما في قاعة بتوسع هالعدد"), false);
 });
+
+test("moving a request without the word date is caught, both ways", () => {
+  for (const message of ["خلينا نأجلها للخميس", "بدي الموعد يصير يوم الخميس مش السبت", "قدملي الحجز يومين", "ممكن تأخر موعد القاعة لأسبوع كمان؟", "الخميس احسن، عدلها", "make it thursday instead", "push my booking back a week"]) assert.equal(asksNewDate(message), true, message);
+  for (const message of ["اخر خميس بشهر ٣", "عدلها ل ١٢٠ شخص", "make it 120 guests", "قدملي عرض", "move the decor off my plan", "العرس يوم الخميس"]) assert.equal(asksNewDate(message), false, message);
+  const pending = [{ status: "PENDING" }];
+  for (const reply of ["تمام، أجلتها للخميس.", "ولا يهمك، عدلتها للخميس.", "قدمتلك الحجز يومين.", "Done, I made it Thursday.", "No problem, I pushed your booking back a week."]) assert.equal(claimsBooking(reply, pending), true, reply);
+  for (const reply of ["عدلتها لـ ١٢٠ شخص.", "I've made it 120 guests.", "ما أجلتها للخميس."]) assert.equal(claimsBooking(reply, pending), false, reply);
+});

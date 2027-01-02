@@ -144,7 +144,14 @@ const asksToChange = (message) => ASKS_TO_CHANGE.test(fold(message));
 const NEW_DATE = new RegExp(
   `${ar("خلي|خليه|خليها|خلينا|حط|غير|غيرلي|اغير|نغير|تغير|تغيرلي|عدل|عدلي|بدل|بدلي|اجل|اجلي|ااجل|ناجل|تاجيل|تغيير")}.{0,20}?${ar("تاريخ|تاريخي|موعد|موعدي")}|\\b(?:change|move|postpone|reschedule|edit)\\b.{0,20}?\\bdate\\b`
 );
-const asksNewDate = (message) => NEW_DATE.test(fold(message));
+// The same ask with no word for "date": a verb of moving together with a day, a span of days or the booking
+const WHEN = ar("سبت|احد|اثنين|تنين|ثلاثا|تلاتا|اربعا|خميس|جمعه|يومين|اسبوع|اسبوعين|حجز|حجزي|موعد|موعدي");
+const SHIFT = ar("اجلها|اجله|ناجلها|ناجله|تاجلها|تاخر|تاخرلي|ناخر|اخرلي|اخرها|قدملي|نقدم|قدمها|عدلها|عدله|غيرها|بدلها");
+const MOVE_IT = new RegExp(
+  `${SHIFT}.{0,25}?${WHEN}|${WHEN}.{0,25}?${SHIFT}|${ar("موعد|موعدي")}.{0,10}?${ar("يصير")}` +
+    `|\\b(?:make it|move (?:it|my|the)|push (?:it|my|the)|postpone|reschedule|bring (?:it|my|the)|delay|shift)\\b.{0,30}?\\b(?:booking|reservation|monday|tuesday|wednesday|thursday|friday|saturday|sunday|(?:a|one|two) (?:day|week)s?)\\b`
+);
+const asksNewDate = (message) => [NEW_DATE, MOVE_IT].some((pattern) => pattern.test(fold(message)));
 // A short question about what the plan already holds: price, place, which is best
 const FOLLOWS_UP = new RegExp(
   `${ar("كم|قديش|بكم|بكلف|بتكلف|السعر|الاسعار|اسعارهم|سعرهم|وين|مكانهم|احسن|تقييم|شو اعمل")}|\\b(?:how much|prices?|where|best|rated|what now)\\b`

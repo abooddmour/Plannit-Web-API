@@ -42,6 +42,8 @@ BY_IT.push(
 const MOVED = [
   /(^|[\s،.!])(و)?(صار(ت)?|غيرت(لك)?|غيّرت(لك)?|عدلت(لك)?|عدّلت(لك)?|أجلت(لك)?|أجّلت(لك)?)\s+(ال)?(موعد|تاريخ)/,
   /\b(?:i(?:'ve| have)? (?:moved|changed|updated) (?:the|your) date|the date is now)\b/i,
+  /(^|[\s،.!])(و)?(أجلتها|أجّلتها|أجلتلك|قدمتها|قدمتلك|أخرتها|أخرتلك|عدلتها|عدّلتها|غيرتها|غيّرتها|نقلتها)[^.!؟?\n]{0,25}(سبت|أحد|اثنين|تنين|ثلاثا|تلاتا|أربعا|خميس|جمعة|يومين|أسبوع|حجز|موعد|تاريخ)/,
+  /\bi(?:'ve| have)? (?:made|pushed|moved|shifted|postponed|rescheduled|changed) (?:it|your (?:booking|reservation|request))\b[^.!?\n]{0,30}\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|days|week|weeks)\b/i,
 ];
 // True only once the user has cancelled one
 const CANCELLED = [
