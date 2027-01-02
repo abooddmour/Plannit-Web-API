@@ -10,9 +10,9 @@ const { fold, spokenDay, applyUpdates, parseModelOutput, isArabic, mostlyArabic,
 const { listingsFor } = require("./ai/suggestions");
 const { introFor, asksCheaper } = require("./ai/named");
 const { namesUnshown, offersWhatIsShown, nothingShown, planProblem, totalAnswer, cheapestAnswer, occasionChanged, EVENT_NAMES } = require("./ai/honest");
-const { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
+const { newOccasion, readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan } = require("./ai/intent");
 const { tidyReply, dropPointer, askForService } = require("./ai/tidy");
-const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL, asksCapacity } = require("./ai/facts");
+const { impossibleDate, BAD_DATE, asksPriceGuarantee, PRICES_APPROXIMATE, asksAnswered, cateringTotal, asksDeposit, DEPOSIT_TERMS, halfPerson, WHOLE_PEOPLE, noMoney, nothingFree, asksEntertainer, NO_ENTERTAINERS, asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER, asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL, asksCapacity, asksServings, SERVINGS_UNKNOWN } = require("./ai/facts");
 const { PUBLIC_LISTING_WHERE } = require("./marketplace.service");
 const { ApiError } = require("../utils/ApiError");
 
@@ -280,6 +280,11 @@ async function answer(messages, language, known, bookings, picked = {}) {
         const corrected = readCorrection(messages.at(-1).content);
         if (corrected) updates.eventType = corrected;
         const details = applyUpdates(known, updates, now, messages.at(-1).content);
+        // Another occasion starts clean: the last one's cake and flowers do not come along
+        if (newOccasion(messages.at(-1).content, known.eventType, details.eventType)) {
+          details.services = (details.services || []).filter((slug) => request.services.includes(slug) || (named.includes(slug) && !known.services?.includes(slug)));
+          if (!updates.date) delete details.date;
+        }
         rejected = { details, updates };
         const reply = tidyReply(output.reply, updates.addServices);
         // The user's budget may have been said in words ("ألف ونص"), so it counts as theirs
@@ -320,6 +325,7 @@ async function plainAnswer(message, lang, known) {
   const said =
     (asksFuneral(message) && NO_FUNERALS[lang]) ||
     recall(message, known, lang) ||
+    (asksServings(message) && SERVINGS_UNKNOWN[lang]) ||
     (asksCommission(message) && COMMISSION_ANSWER[lang]) ||
     (asksPayment(message) && alone && PAYMENT_ANSWER[lang]) ||
     (asksVenueRules(message) && VENUE_RULES_ANSWER[lang]) ||

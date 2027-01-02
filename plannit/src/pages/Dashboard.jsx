@@ -208,12 +208,11 @@ export default function Dashboard() {
                   <h3 className="text-xl font-extrabold truncate">
                     {t.hello} {name}!
                   </h3>
-                  <span className="bg-amber-400 text-amber-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shrink-0">
-                    {isProvider ? t.providerBadge : t.pro}
-                  </span>
+                  {isProvider && (
+                    <span className="bg-amber-400 text-amber-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shrink-0">{t.providerBadge}</span>
+                  )}
                 </div>
                 <p className="text-xs text-purple-100/90 mt-0.5 truncate">{user?.email}</p>
-                <p className="text-[11px] text-purple-200/80 mt-0.5">{t.planMember}</p>
               </div>
             </div>
 

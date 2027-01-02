@@ -133,9 +133,7 @@ export default function AppShell({ title, subtitle, showMobileLogo = false, chil
                 <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                   {user?.name || "Reem"}
                 </p>
-                <p className="text-[11px] text-gray-500 dark:text-purple-300/70 truncate">
-                  {isProvider ? t.providerBadge : t.pro}
-                </p>
+                {isProvider && <p className="text-[11px] text-gray-500 dark:text-purple-300/70 truncate">{t.providerBadge}</p>}
               </div>
             </button>
             <button

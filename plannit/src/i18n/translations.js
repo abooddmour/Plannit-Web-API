@@ -58,8 +58,6 @@ export const translations = {
     clearFilters: "Clear Filters",
     // Dashboard
     dashTitle: "My Account",
-    pro: "Pro",
-    planMember: "Platinum Plan Member",
     providerBadge: "Partner",
     savedStats: "Saved",
     requestsStats: "Requests",
@@ -229,8 +227,6 @@ export const translations = {
     clearFilters: "مسح الفلاتر",
     // Dashboard
     dashTitle: "حسابي",
-    pro: "برو",
-    planMember: "عضو الخطة البلاتينية",
     providerBadge: "شريك معتمد",
     savedStats: "المحفوظات",
     requestsStats: "الطلبات",

@@ -112,6 +112,7 @@ function totalAnswer(groups, details, language) {
     );
   } else lines.push(".");
   if (unpriced.length) lines.push(ar ? ` بدون ${unpriced.join(" و")} لأنه سعرها مش محدد.` : ` Not counted (no price): ${unpriced.join(", ")}.`);
+  if (groups.some((g) => g.listings[0]?.oneCake)) lines.push(ar ? " الكيك محسوب كيكة وحدة بس." : " The cake is counted as one cake only.");
   return lines.join("") + otherLevels(groups, ar);
 }
 

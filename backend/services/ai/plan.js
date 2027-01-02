@@ -96,4 +96,16 @@ function levels(groups, budget) {
   return { saver: ids(choose(groups, 0)), balanced: ids(choose(groups, budget)), best: topRated(groups) };
 }
 
-module.exports = { priceFor, choose, levels };
+// A cake's price buys one cake, and no listing says how many it serves: say so to a crowd
+const SMALL_PARTY = 20;
+function oneCake({ what, tier, pricingType, services }, guests) {
+  if (!(guests > SMALL_PARTY) || tier || pricingType === "PER_PERSON" || !/كيك|قالب|جاتو/.test(what || "")) return null;
+  const each = Number((services || []).find((s) => s.unit === "للشخص" && Number(s.min) > 0)?.min) || null;
+  const all = each && Math.round(each * guests);
+  return {
+    ar: `هاد سعر كيكة وحدة، والإعلان ما بيقول لكم شخص بتكفي، فاسأل المحل.${each ? ` ضيافة الحلو عندهم من ${each} دينار للشخص، يعني حوالي ${all} دينار لـ${guests}.` : ""}`,
+    en: `This is the price of one cake, and the listing does not say how many it serves, so ask them.${each ? ` Their sweets per guest start at ${each} JOD, about ${all} JOD for ${guests}.` : ""}`,
+  };
+}
+
+module.exports = { priceFor, choose, levels, oneCake };

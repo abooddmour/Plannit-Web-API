@@ -77,6 +77,12 @@ function readEvent(message) {
   return found.length === 1 ? found[0][0] : null;
 }
 
+// "لا خطوبة", "بطلنا، بدنا عرس": the same event corrected, so its services stay
+const CHANGED_MIND = /(^|[\s،,.])(لا|مش|قصدي|غلط|بطلنا|بطلت|بل|عفوا|غيرنا|غيرت)(?=$|[\s،,.])|\b(no|not|sorry|actually|meant|instead|changed)\b/;
+/** Another occasion, named outright: not a correction of the one in hand. */
+const newOccasion = (message, before, after) =>
+  Boolean(before && after && before !== after && readEvent(message) === after && !CHANGED_MIND.test(fold(message)));
+
 // "What happened with my booking?": the user's own requests, asked about rather than changed
 const MY_REQUESTS = new RegExp(`${ar("حجزي|حجوزاتي|حجوزاتنا|طلبي|طلباتي|طلب الحجز|طلبات الحجز")}|${en("my (?:bookings?|booking requests?|requests?|reservations?)")}`);
 // "Did they accept?", "has the hall replied?": the same question without the word booking
@@ -162,4 +168,4 @@ const FOLLOWS_UP = new RegExp(
 );
 const followsUpPlan = (message) => FOLLOWS_UP.test(fold(message));
 
-module.exports = { readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan };
+module.exports = { newOccasion, readRequest, readEvent, asksStatus, readCorrection, asksTotal, asksToBook, asksOthers, asksToChange, asksNewDate, followsUpPlan };

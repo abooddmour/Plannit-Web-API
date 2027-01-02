@@ -181,7 +181,20 @@ const NOTHING_TO_CANCEL = {
 const CAPACITY = /(?:بتوسع|بتساع|بتكفي|بتساعي?) |\bcan (?:it|the hall|this hall) (?:fit|hold|take)\b/;
 const asksCapacity = (message) => /[?؟]\s*$/.test(message) && !/بدي|بدنا|\b(?:need|want)\b/i.test(message) && CAPACITY.test(fold(message).toLowerCase());
 
+// "الكيكة بتكفي الكل؟": no listing states servings, and a model makes them up
+const CAKE = /كيك|قالب|جاتو|\bcakes?\b/;
+const ENOUGH = /بتكفي|بتكف?ّ?ي|تكفي|يكفي|كافي|كم (?:شخص|واحد|حصه|حصة)|لكم (?:شخص|واحد)|\benough\b|\bhow many\b[^?]*\b(?:serves?|feeds?|slices)\b|\b(?:serves?|feeds?) how many\b/;
+const asksServings = (message) => {
+  const said = fold(message).toLowerCase();
+  return CAKE.test(said) && ENOUGH.test(said) && !/بدي|بدنا|\b(?:need|want)\b/.test(said);
+};
+const SERVINGS_UNKNOWN = {
+  ar: "ما بقدر أأكدلك: إعلانات الكيك اللي عنا ما بتقول لكم شخص بتكفي الكيكة، والسعر المكتوب لكيكة وحدة. اسأل المحل قبل ما تحجز، أو اكتبله عدد المعازيم بالملاحظة.",
+  en: "I cannot confirm that: the cake listings do not say how many a cake serves, and the price shown is for one cake. Ask the shop before booking, or write your guest count in the request note.",
+};
+
 module.exports = {
+  asksServings, SERVINGS_UNKNOWN,
   asksCapacity, readHeadCount, asksCancelIt, NOTHING_TO_CANCEL,
   asksVenueRules, VENUE_RULES_ANSWER, asksPayment, PAYMENT_ANSWER, asksCommission, COMMISSION_ANSWER,
   asksFuneral, NO_FUNERALS, foreignBudget, converted, recall, asksNear, NOT_BY_DISTANCE,

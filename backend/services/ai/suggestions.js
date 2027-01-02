@@ -4,7 +4,7 @@ const { prisma } = require("../../lib/prisma");
 const { searchPublicListings, listActiveCategories } = require("../marketplace.service");
 const { cityKey, resolveDate } = require("./details");
 const { rank, wantedServices, noteFor, costOf, totalNote, extrasFor } = require("./recommend");
-const { priceFor, choose, levels } = require("./plan");
+const { priceFor, choose, levels, oneCake } = require("./plan");
 const { english } = require("./english");
 const { priceAnswer } = require("./prices");
 const { namedIn, factsAbout, readDate, readGuests, asksCheaper, cheaperThan, asksContact, followsUp } = require("./named");
@@ -37,7 +37,7 @@ const priceList = (services) =>
   }));
 
 // One card of the plan. `what` says what the price pays for, in both languages when known
-function card({ services, cost, what, tier, suitable, over, otherEvent, ...listing }, budget) {
+function card({ services, cost, what, tier, suitable, over, otherEvent, ...listing }, budget, guests) {
   const row = (services || []).find((s) => s.name === what);
   return {
     ...listing,
@@ -49,6 +49,7 @@ function card({ services, cost, what, tier, suitable, over, otherEvent, ...listi
     otherEvent: Boolean(otherEvent),
     over: budget && cost > budget ? cost - budget : null,
     prices: priceList(services),
+    oneCake: oneCake({ what, tier, pricingType: listing.pricingType, services }, guests),
   };
 }
 
@@ -162,7 +163,7 @@ async function suggestionsFor(updates, request, details, language) {
       guests: details.guests || null,
       level,
       levels: own,
-      listings: shown.map((l) => card(l, details.budget)),
+      listings: shown.map((l) => card(l, details.budget, details.guests)),
     };
   });
   // The total counts every service of the event, not only the ones shown now, and only
